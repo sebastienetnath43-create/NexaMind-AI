@@ -96,6 +96,8 @@ Les parcours ci-dessous traduisent les fonctions du challenge en vérifications 
 - Choix final de fournisseur IA, schéma de base de données, contrats d’API, maquettes d’écrans et exigences détaillées par fonctionnalité. Ces décisions appartiennent aux documents de conception et aux PRD d’épic.
 - Construire un assistant généraliste qui répond sans lien avec les ressources de NexaWorks.
 
+**Documents UX associés au PRD :** [expérience et parcours](../../docs/EXPERIENCE.md), [principes visuels](../../docs/DESIGN.md) et [maquettes HTML](../../docs/maquettes/accueil.html) (avec les autres écrans liés depuis ces documents). Ils détaillent la présentation des fonctions du MVP sans modifier leur périmètre.
+
 ## Règles à respecter
 
 - **INV-1 — Accès protégé :** Le système doit protéger les fonctions et contenus du MVP contre les utilisateurs non authentifiés.
@@ -165,7 +167,7 @@ CAP-5. Enregistre et rend consultables les recherches ou échanges antérieurs. 
 
 | ID | Décision / question | Responsable proposé | Quand la trancher |
 |---|---|---|---|
-| OQ-6 | Qui utilisera directement le MVP : seulement l’équipe NexaWorks ou aussi ses clients ? Hypothèse actuelle : collaborateurs et nouvelles recrues. | Produit / demandeur | Avant la conception des comptes et des espaces |
+| OQ-6 | Utilisateurs directs : collaborateurs et nouvelles recrues de NexaWorks. Les clients accompagnés sont des bénéficiaires indirects et ne sont pas inclus dans les comptes du MVP. Décision confirmée par le demandeur pendant la validation UX. | Produit / demandeur | Résolue le 2026-12-23 |
 
 **Décisions confirmées par le demandeur :** formats `.txt`, `.md` et PDF texte sans OCR ; espace commun de démonstration ; gestion par tout utilisateur authentifié sans rôles dédiés ; résumé automatique ; seuils OKR avec plancher « Acceptable » et cible sur le jeu figé de 10 questions avec réponse présente et 5 sans réponse. La revue d’isolation précède tout usage multi-équipes.
 

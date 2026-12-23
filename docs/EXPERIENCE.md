@@ -49,6 +49,8 @@ Menu Historique → parcourir les conversations et recherches récentes → sél
 
 ### Connexion
 
+Maquette : [connexion.html](maquettes/connexion.html).
+
 - Titre : « Connectez-vous à NexaMind AI ».
 - Champs : adresse e-mail et mot de passe ; action principale « Se connecter ».
 - Liens secondaires : « Créer un compte » et « Mot de passe oublié ? ».
@@ -57,10 +59,13 @@ Menu Historique → parcourir les conversations et recherches récentes → sél
 
 ### Création de compte
 
+Maquette : [inscription.html](maquettes/inscription.html).
+
 - Titre : « Créer votre compte NexaMind AI » ; champs nom, adresse e-mail, mot de passe et confirmation du mot de passe.
 - Action principale « Créer mon compte », lien « J’ai déjà un compte » vers la connexion.
 - États : validation des champs, création en cours, compte créé (accès à l’accueil) et erreur (adresse déjà utilisée ou service indisponible) avec correction ou reprise.
 - Lien « Mot de passe oublié ? » depuis la connexion : demander l’adresse e-mail, confirmer l’envoi sans révéler si le compte existe, puis afficher les états d’envoi et d’échec.
+- Maquette de récupération : [recuperation-mot-de-passe.html](maquettes/recuperation-mot-de-passe.html).
 
 ### Accueil — maquette : [accueil.html](maquettes/accueil.html)
 
@@ -82,6 +87,8 @@ Menu Historique → parcourir les conversations et recherches récentes → sél
 
 ### Recherche documentaire et résultats
 
+Maquette : [recherche.html](maquettes/recherche.html).
+
 - Champ de recherche en langage simple, bouton « Rechercher », et exemples de requêtes.
 - Résultats classés avec titre, extrait pertinent, type et action « Ouvrir » ; possibilité d’ouvrir l’assistant avec la question déjà saisie.
 - Requête vide : ne pas lancer la recherche et expliquer quoi saisir. Chargement : « Recherche dans vos ressources… ». Aucun résultat : proposer une reformulation ou l’ajout de ressources. Erreur : conserver la requête et proposer « Réessayer ». Résultat complet : liste de résultats ou message explicite d’absence.
@@ -94,15 +101,20 @@ Menu Historique → parcourir les conversations et recherches récentes → sél
 - Après sélection d’un fichier, montrer son nom et proposer « Ajouter à l’espace » ou « Annuler ».
 - Ouvrir une ressource pour consulter son contenu et choisir « Résumer ».
 - Détail : nom et contenu du document, état de préparation, action de résumé et retour à la liste. Une ressource pas encore prête explique qu’elle n’est pas encore disponible pour la recherche.
+- Maquette du détail et du résumé : [detail-ressource.html](maquettes/detail-ressource.html).
 - État vide : dire qu’aucun document n’a encore été ajouté et donner une action claire.
 
 ### Historique
+
+Maquette : [historique.html](maquettes/historique.html).
 
 - Liste des échanges et recherches triés du plus récent au plus ancien ; chaque ligne montre le sujet, une date et ouvre le fil complet ou les résultats correspondants.
 - Conserver questions, réponses et sources ensemble pour que le contexte soit compréhensible.
 - État vide : « Vos conversations apparaîtront ici après votre première question. » avec action pour commencer.
 
 ## États communs
+
+Exemples visuels : [états de l’interface](maquettes/etats.html).
 
 | État | Présentation attendue |
 |---|---|

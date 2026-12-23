@@ -64,8 +64,15 @@ La zone de lecture principale reste centrée et limitée à environ 1200 px. Un 
 
 ## Maquettes
 
-Les trois pages HTML illustrent les écrans clés et sont des exemples statiques :
+Les pages HTML illustrent les écrans clés et sont des exemples statiques :
 
 - [Accueil et tableau de bord](maquettes/accueil.html)
 - [Assistant et réponse sourcée](maquettes/assistant.html)
 - [Ajout et ressources](maquettes/ressources.html)
+- [Création de compte](maquettes/inscription.html)
+- [Connexion](maquettes/connexion.html)
+- [Recherche et résultats](maquettes/recherche.html)
+- [Détail d’une ressource et résumé](maquettes/detail-ressource.html)
+- [Historique](maquettes/historique.html)
+- [Récupération du mot de passe](maquettes/recuperation-mot-de-passe.html)
+- [États vide, chargement, erreur et terminé](maquettes/etats.html)
