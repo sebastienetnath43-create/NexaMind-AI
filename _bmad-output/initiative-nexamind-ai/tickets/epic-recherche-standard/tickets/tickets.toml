@@ -1,0 +1,31 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Rechercher par mots-clés"
+description = "Une personne connectée retrouve une ressource par des mots présents dans son contenu."
+verify = "Saisir des mots présents dans un document prêt, vérifier son résultat puis l’ouvrir."
+covers = ["E03-REQ-01", "E03-REQ-02", "E03-REQ-05"]
+okrs = ["OKR-1"]
+invariants = ["INV-1", "INV-RES-1"]
+context = ["docs/DESIGN.md", "docs/EXPERIENCE.md", "docs/maquettes/recherche.html", "docs/architecture-technique.md"]
+references = ["design — docs/DESIGN.md, docs/EXPERIENCE.md, docs/maquettes/recherche.html", "architecture — docs/architecture-technique.md (AD-1, AD-7)"]
+after = ["epic-ressources"]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Comprendre les résultats de recherche"
+description = "Une personne sait quoi faire quand une recherche est vide, sans résultat ou en erreur."
+verify = "Essayer une requête vide, une requête sans correspondance et relancer une recherche en erreur."
+covers = ["E03-REQ-03", "E03-REQ-04"]
+okrs = ["OKR-1"]
+invariants = ["INV-1", "INV-RES-1"]
+context = ["docs/DESIGN.md", "docs/EXPERIENCE.md", "docs/maquettes/recherche.html", "docs/maquettes/etats.html", "docs/architecture-technique.md"]
+references = ["design — docs/DESIGN.md, docs/EXPERIENCE.md, docs/maquettes/recherche.html, docs/maquettes/etats.html", "architecture — docs/architecture-technique.md (AD-1, AD-7)"]
+after = [1]
+hitl = false
+risk = "low"
+refine = true

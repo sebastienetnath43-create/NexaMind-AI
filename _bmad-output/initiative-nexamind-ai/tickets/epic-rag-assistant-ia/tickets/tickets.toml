@@ -1,0 +1,188 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Préparer le texte d’un document"
+description = "Un document accepté est converti en texte utilisable et montre clairement son état de préparation."
+verify = "Ajouter chaque format pris en charge puis vérifier l’état prêt ou le message d’échec."
+covers = ["E04-REQ-01"]
+okrs = ["OKR-2"]
+invariants = ["INV-1"]
+context = ["docs/DESIGN.md", "docs/EXPERIENCE.md", "docs/maquettes/ressources.html", "docs/architecture-technique.md"]
+references = ["design — docs/DESIGN.md, docs/EXPERIENCE.md, docs/maquettes/ressources.html", "architecture — docs/architecture-technique.md (AD-1, AD-2)"]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Découper le texte en passages"
+description = "Le texte préparé est divisé en passages ordonnés prêts à être indexés."
+verify = "Préparer un document de plusieurs paragraphes, vérifier l’ordre et le nombre des passages ; un document vide ne passe pas à l’état prêt."
+covers = ["E04-REQ-02"]
+okrs = ["OKR-1"]
+invariants = ["INV-1"]
+context = ["docs/architecture-technique.md"]
+references = ["architecture — docs/architecture-technique.md (AD-2, AD-4, AD-6)"]
+after = [1]
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 11
+type = "story"
+title = "Indexer les passages"
+description = "Les passages découpés reçoivent leurs vecteurs et deviennent disponibles à la recherche par sens."
+verify = "Indexer un document, vérifier l’état prêt et les passages trouvables ; relancer l’indexation et vérifier l’absence de doublons."
+covers = ["E04-REQ-02"]
+okrs = ["OKR-1"]
+invariants = ["INV-1", "INV-RES-1"]
+context = ["docs/architecture-technique.md"]
+after = [2]
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Rechercher les passages par sens"
+description = "Une question retrouve des passages proches même si elle n’emploie pas exactement les mots du document."
+verify = "Chercher une question reformulée et vérifier le passage et le nom de sa ressource."
+covers = ["E04-REQ-03"]
+okrs = ["OKR-1"]
+invariants = ["INV-1"]
+context = ["docs/DESIGN.md", "docs/EXPERIENCE.md", "docs/maquettes/recherche.html", "docs/architecture-technique.md"]
+references = ["design — docs/DESIGN.md, docs/EXPERIENCE.md, docs/maquettes/recherche.html", "architecture — docs/architecture-technique.md (AD-2, AD-7)"]
+after = [11]
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 12
+type = "story"
+title = "Combiner les recherches par mots et par sens"
+description = "Les résultats exacts et sémantiques sont réunis et dédupliqués pour retrouver les ressources pertinentes."
+verify = "Exécuter une requête qui correspond par mots et une requête reformulée ; vérifier que les ressources attendues apparaissent une fois et qu’une requête sans correspondance affiche un état vide."
+covers = ["E04-REQ-14"]
+okrs = ["OKR-1"]
+invariants = ["INV-1", "INV-RES-1"]
+context = ["docs/EXPERIENCE.md", "docs/architecture-technique.md"]
+after = [3, 11]
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "Filtrer les passages peu pertinents"
+description = "Les passages trop éloignés sont écartés avant de produire une réponse."
+verify = "Poser une question couverte puis une requête volontairement hors sujet et vérifier que cette dernière ne renvoie aucun résultat."
+covers = ["E04-REQ-04"]
+okrs = ["OKR-1"]
+invariants = ["INV-1", "INV-4"]
+context = ["docs/DESIGN.md", "docs/EXPERIENCE.md", "docs/architecture-technique.md"]
+references = ["design — docs/DESIGN.md, docs/EXPERIENCE.md", "architecture — docs/architecture-technique.md (AD-4, AD-7)"]
+after = [12]
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "Répondre avec les sources"
+description = "L’assistant répond à partir des passages retrouvés et permet d’ouvrir les documents cités."
+verify = "Poser une question couverte et vérifier réponse, nom de source, extrait et ouverture du document."
+covers = ["E04-REQ-05", "E04-REQ-06"]
+okrs = ["OKR-1"]
+invariants = ["INV-1", "INV-3"]
+context = ["docs/DESIGN.md", "docs/EXPERIENCE.md", "docs/maquettes/assistant.html", "docs/architecture-technique.md"]
+references = ["design — docs/DESIGN.md, docs/EXPERIENCE.md, docs/maquettes/assistant.html", "architecture — docs/architecture-technique.md (AD-4, AD-5)"]
+after = [4]
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 6
+type = "story"
+title = "Reprendre une conversation"
+description = "Une personne retrouve ses échanges et leurs sources après rechargement."
+verify = "Créer une conversation, recharger, la rouvrir et vérifier les messages, sources et confidentialité par compte."
+covers = ["E04-REQ-07", "E04-REQ-13"]
+okrs = ["OKR-2"]
+invariants = ["INV-1", "INV-5"]
+context = ["docs/DESIGN.md", "docs/EXPERIENCE.md", "docs/maquettes/historique.html", "docs/maquettes/assistant.html", "docs/architecture-technique.md"]
+references = ["design — docs/DESIGN.md, docs/EXPERIENCE.md, docs/maquettes/historique.html, docs/maquettes/assistant.html", "architecture — docs/architecture-technique.md (AD-3, AD-5)"]
+after = [5]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 7
+type = "story"
+title = "Résumer un document"
+description = "Une personne demande et lit un résumé rattaché à un document choisi."
+verify = "Ouvrir une ressource prête, demander son résumé puis simuler une erreur et réessayer."
+covers = ["E04-REQ-08"]
+okrs = ["OKR-1"]
+invariants = ["INV-1", "INV-3"]
+context = ["docs/DESIGN.md", "docs/EXPERIENCE.md", "docs/maquettes/detail-ressource.html", "docs/architecture-technique.md"]
+references = ["design — docs/DESIGN.md, docs/EXPERIENCE.md, docs/maquettes/detail-ressource.html", "architecture — docs/architecture-technique.md (AD-4, AD-5)"]
+after = [2]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 8
+type = "story"
+title = "Signaler une information absente"
+description = "L’assistant dit clairement quand les ressources ne contiennent pas de réponse."
+verify = "Poser une question sans réponse dans les ressources et vérifier le refus et la suggestion suivante."
+covers = ["E04-REQ-09"]
+okrs = ["OKR-1"]
+invariants = ["INV-1", "INV-4"]
+context = ["docs/DESIGN.md", "docs/EXPERIENCE.md", "docs/maquettes/assistant.html", "docs/architecture-technique.md"]
+references = ["design — docs/DESIGN.md, docs/EXPERIENCE.md, docs/maquettes/assistant.html", "architecture — docs/architecture-technique.md (AD-4)"]
+after = [4, 5]
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 9
+type = "story"
+title = "Reprendre après une panne IA"
+description = "Une panne ou une limite de service garde la saisie et permet une nouvelle tentative sans doublon."
+verify = "Provoquer une erreur de service, vérifier que la question reste visible puis réessayer."
+covers = ["E04-REQ-10"]
+okrs = ["OKR-2"]
+invariants = ["INV-1", "INV-4"]
+context = ["docs/DESIGN.md", "docs/EXPERIENCE.md", "docs/maquettes/etats.html", "docs/architecture-technique.md"]
+references = ["design — docs/DESIGN.md, docs/EXPERIENCE.md, docs/maquettes/etats.html", "architecture — docs/architecture-technique.md (AD-5, AD-6)"]
+after = [5, 7]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 10
+type = "story"
+title = "Vérifier la qualité sur le jeu d’essai"
+description = "Le jeu figé du MVP mesure les réponses appuyées et les refus corrects avant la démonstration."
+verify = "Exécuter les 10 questions avec réponse et 5 sans réponse, puis comparer aux seuils 7/10 et 4/5."
+covers = ["E04-REQ-11", "E04-REQ-12"]
+okrs = ["OKR-1"]
+invariants = ["INV-3", "INV-4"]
+context = ["_bmad-output/nexamind-ai/prd-nexamind-ai.md", "docs/architecture-technique.md", "docs/jeu-essai-rag.md"]
+references = ["prd — _bmad-output/nexamind-ai/prd-nexamind-ai.md (OKR-1)", "architecture — docs/architecture-technique.md (AD-4, AD-6)"]
+after = [6, 7, 8, 9]
+hitl = true
+risk = "high"
+refine = true

@@ -1,5 +1,7 @@
 # DESIGN — NexaMind AI
 
+**Statut de validation :** le document sert de référence visuelle ; son contenu n’a pas de validation formelle globale consignée. La palette est indiquée comme validée dans le document. La typographie système reste une proposition de présentation, pas une exigence fonctionnelle.
+
 ## But et périmètre
 
 Ce document décrit une direction visuelle pour le MVP, à partir du [PRD validé](../_bmad-output/nexamind-ai/prd-nexamind-ai.md). Il concerne les collaborateurs et nouvelles recrues qui cherchent des connaissances, importent des ressources ou reprennent une conversation.

@@ -1,0 +1,77 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Page de départ NexaMind"
+description = "Un visiteur découvre NexaMind et trouve les accès à la connexion et à l’inscription."
+verify = "Ouvrir la page d’accueil sur ordinateur et mobile, puis suivre les deux liens vers les bons écrans."
+covers = ["E01-REQ-01"]
+okrs = ["OKR-2"]
+invariants = ["INV-1"]
+context = ["docs/DESIGN.md", "docs/EXPERIENCE.md", "docs/maquettes/accueil.html", "docs/architecture-technique.md"]
+references = ["design — docs/DESIGN.md, docs/EXPERIENCE.md, docs/maquettes/accueil.html", "architecture — docs/architecture-technique.md (AD-1)"]
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Créer un compte"
+description = "Un visiteur crée un compte et voit une explication claire si l’inscription échoue."
+verify = "Créer un compte avec une confirmation de mot de passe concordante puis non concordante ; vérifier une erreur de service et le comportement de session selon le réglage de confirmation d’adresse Supabase Auth."
+covers = ["E01-REQ-02", "E01-REQ-03"]
+okrs = ["OKR-2"]
+invariants = ["INV-1"]
+context = ["docs/DESIGN.md", "docs/EXPERIENCE.md", "docs/maquettes/inscription.html", "docs/architecture-technique.md"]
+references = ["design — docs/DESIGN.md, docs/EXPERIENCE.md, docs/maquettes/inscription.html", "architecture — docs/architecture-technique.md (AD-1, AD-5)"]
+after = [1]
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "Se connecter"
+description = "Un utilisateur inscrit ouvre une session avec ses identifiants."
+verify = "Se connecter avec un compte existant puis essayer un mot de passe incorrect."
+covers = ["E01-REQ-03", "E01-REQ-07"]
+okrs = ["OKR-2"]
+invariants = ["INV-1"]
+context = ["docs/DESIGN.md", "docs/EXPERIENCE.md", "docs/maquettes/connexion.html", "docs/architecture-technique.md"]
+references = ["design — docs/DESIGN.md, docs/EXPERIENCE.md, docs/maquettes/connexion.html", "architecture — docs/architecture-technique.md (AD-1, AD-5)"]
+after = [2]
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Tableau de bord protégé"
+description = "Une session valide ouvre le tableau de bord et une personne déconnectée reste à l’extérieur des pages internes."
+verify = "Ouvrir le tableau de bord connecté, vérifier les accès et les états récents/vides, essayer la largeur mobile, se déconnecter puis tenter de rouvrir son URL."
+covers = ["E01-REQ-04", "E01-REQ-05", "E01-REQ-06"]
+okrs = ["OKR-2"]
+invariants = ["INV-1"]
+context = ["docs/DESIGN.md", "docs/EXPERIENCE.md", "docs/maquettes/accueil.html", "docs/architecture-technique.md"]
+references = ["design — docs/DESIGN.md, docs/EXPERIENCE.md, docs/maquettes/accueil.html", "architecture — docs/architecture-technique.md (AD-1, AD-5)"]
+after = [4]
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "Récupérer l’accès au compte"
+description = "Une personne qui a oublié son mot de passe demande un lien de récupération sans révéler si le compte existe."
+verify = "Demander un lien pour une adresse existante puis inconnue, vérifier la même confirmation, puis vérifier un échec d’envoi récupérable."
+covers = ["E01-REQ-08"]
+okrs = ["OKR-2"]
+invariants = ["INV-1"]
+context = ["docs/EXPERIENCE.md", "docs/maquettes/recuperation-mot-de-passe.html", "docs/architecture-technique.md"]
+after = [4]
+hitl = false
+risk = "medium"
+refine = true

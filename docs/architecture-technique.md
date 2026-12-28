@@ -101,8 +101,8 @@ Les parcours « retrouver une réponse », « rechercher », « ajouter une ress
 
 | Donnée | Contenu | Liens |
 |---|---|---|
-| Compte | Identité et connexion; l’identifiant est fourni par Supabase Auth. | Un compte peut être auteur de plusieurs messages et recherches. Les ressources du MVP sont communes. |
-| Profil | Nom d’affichage facultatif associé au compte. | Sert à personnaliser l’accueil; l’identité de connexion reste gérée par Supabase Auth. |
+| Compte | Identité et connexion; l’identifiant est fourni par Supabase Auth. | Un compte peut être auteur de plusieurs messages, recherches et ressources. Pour une ressource, l’auteur est une métadonnée d’audit ; il ne détermine pas les droits de lecture, modification ou retrait. |
+| Profil | Nom d’affichage fourni à l’inscription et associé au compte. | Sert à personnaliser l’accueil; l’identité de connexion reste gérée par Supabase Auth. |
 | Ressource | Nom, format, chemin Storage, état (`en cours`, `prête`, `échec`), dates et compte ayant ajouté le fichier. | Une ressource contient plusieurs passages. |
 | Passage | Texte extrait, position dans le document et vecteur pgvector. | Chaque passage appartient à une ressource et peut être cité par plusieurs réponses. |
 | Conversation | Titre et dates de création/mise à jour. | Une conversation appartient à un compte et contient plusieurs messages. |
@@ -116,25 +116,37 @@ erDiagram
   COMPTE ||--o{ CONVERSATION : possède
   CONVERSATION ||--o{ MESSAGE : contient
   COMPTE ||--o{ RECHERCHE : effectue
-  COMPTE ||--o{ RESSOURCE : ajoute
+  COMPTE ||--o{ RESSOURCE : auteur_audit
   RESSOURCE ||--o{ PASSAGE : contient
   MESSAGE ||--o{ SOURCE_REPONSE : cite
   PASSAGE ||--o{ SOURCE_REPONSE : justifie
 ```
 
-Les noms sont des concepts, pas une migration SQL prête à exécuter. Les types exacts, contraintes et index seront définis pendant la conception de la fonctionnalité d’import et de recherche.
+Les noms sont des concepts, pas une migration SQL prête à exécuter. Les types exacts, contraintes et index seront définis pendant la conception de la fonctionnalité d’import et de recherche. Le lien auteur–ressource sert à l’audit ; la ressource reste commune et ses droits ne sont pas filtrés sur cet auteur.
 
 ## Règles communes
 
 ### Comptes et droits
 
 - Supabase Auth est la source de vérité pour l’identité et la session.
+- Le réglage Supabase Auth de confirmation d’adresse est la source de vérité pour l’inscription : si la confirmation est active, aucune session interne n’est accordée avant le lien de confirmation ; sinon, l’inscription peut ouvrir l’accueil.
 - Toutes les pages internes et actions serveur refusent les personnes sans session valide.
 - Les tables privées activent RLS (Row Level Security : des règles SQL qui filtrent les lignes selon l’identité connectée).
 - Pour le MVP de démonstration, les ressources sont lisibles par toute personne connectée et modifiables par toute personne connectée, conformément au PRD.
+- L’auteur de la ressource est conservé à titre d’audit uniquement. Les règles RLS de PostgreSQL et Supabase Storage doivent autoriser les opérations prévues à toute session valide et refuser toute session absente ; aucune règle ne doit limiter une ressource à son auteur.
+- Quand une personne confirme le retrait, le serveur supprime le fichier de Storage ainsi que la ressource, ses passages et ses vecteurs. Les sources déjà enregistrées gardent leur titre et extrait en copie et signalent le retrait ; les résultats d’anciennes recherches indiquent que la ressource est indisponible.
 - Les conversations, messages et recherches restent privés à leur compte propriétaire.
 - Le navigateur ne reçoit jamais la clé de service Supabase ni la clé Gemini. Les opérations sensibles passent par le serveur; les règles RLS restent actives même si le serveur valide déjà la session.
 - Avant toute ouverture à plusieurs équipes ou données confidentielles, remplacer le partage commun par une isolation testée par espace ou équipe. Ce MVP n’est pas conçu pour séparer des clients entre eux.
+
+| Données / opérations | Session absente | Toute session valide | Propriétaire de l’historique seulement |
+|---|---|---|---|
+| Ressources, fichiers Storage, passages et vecteurs | Refus lecture/écriture | Lecture, ajout, renommage et retrait autorisés | Sans rôle particulier ; l’auteur sert uniquement à l’audit |
+| Recherches enregistrées | Refus lecture/écriture | Création autorisée pour le compte courant | Lecture, reprise et suppression limitées au compte courant |
+| Conversations et messages | Refus lecture/écriture | Création autorisée pour le compte courant | Lecture et poursuite limitées au compte courant |
+| Sources de réponses enregistrées | Refus | Pas d’accès direct non rattaché à une conversation | Visibles uniquement avec la conversation du propriétaire |
+
+Les actions serveur qui utilisent une clé privilégiée doivent refaire les mêmes contrôles de session et de propriétaire, car cette clé peut contourner RLS. Vérifications de sécurité à faire pendant la réalisation : requête directe anonyme refusée pour chaque catégorie ; deux comptes peuvent gérer la même ressource ; un compte ne peut ni lire ni modifier les recherches, conversations et messages de l’autre.
 
 ### Erreurs et reprises
 
@@ -156,8 +168,22 @@ Chaque action serveur vérifie les entrées, la session, les droits et les limit
 3. **AD-3 — Documents communs, historiques privés.** Binds : ressources, conversations et recherches. Rule : l’accès aux ressources est partagé entre comptes connectés; un compte ne lit et ne modifie que son historique. Why : cela suit le parcours de démo sans imposer des rôles supplémentaires.
 4. **AD-4 — Récupération avant génération.** Binds : Q&A et résumé. Rule : le serveur fournit à Gemini seulement le contenu extrait et autorisé; sans passage jugé pertinent, il indique l’absence de source. Why : cette règle réduit les réponses inventées et rend chaque réponse vérifiable.
 5. **AD-5 — Clés privées côté serveur.** Binds : tous appels Supabase privilégiés et Gemini. Rule : seules les clés publiques prévues pour le navigateur y sont présentes; clés de service et Gemini restent dans les variables d’environnement serveur de Vercel. Why : un visiteur ne peut pas récupérer ces clés depuis les fichiers envoyés à son navigateur.
-6. **AD-6 — Limites d’usage explicites.** Binds : import, recherche, résumé et Q&A. Rule : fixer une taille maximale de fichier, un nombre de passages par appel, un plafond de contexte Gemini et un nombre de tentatives; mesurer les erreurs de quota. Why : les services gratuits ont des limites et les appels IA peuvent coûter de l’argent.
+6. **AD-6 — Limites d’usage explicites.** Binds : import, recherche, résumé et Q&A. Rule : appliquer les valeurs par défaut acceptées dans la section « Paramètres RAG » ; le jeu d’évaluation sert à calibrer le seuil de pertinence. Why : les services gratuits ont des limites et les appels IA peuvent coûter de l’argent.
 7. **AD-7 — Recherche hybride dans PostgreSQL.** Binds : CAP-3, CAP-4 et les résultats affichés. Rule : combiner la recherche plein texte PostgreSQL avec la similarité pgvector. Why : les mots exacts et le sens des formulations différentes doivent tous deux retrouver une ressource.
+
+### Paramètres RAG retenus et éléments à valider
+
+Le demandeur a accepté ces valeurs par défaut le 28 décembre 2026 :
+
+- embeddings texte avec `gemini-embedding-001` en 768 dimensions ; génération avec `gemini-3.5-flash-lite` ;
+- taille maximale d’un fichier de 10 Mio ; les PDF scannés et l’OCR restent exclus ;
+- passages d’environ 700 tokens avec 100 tokens de chevauchement ;
+- au plus 5 passages fournis pour une réponse ; reprise manuelle après erreur ;
+- fusion des résultats lexicaux et vectoriels par ressource, sans doublon ; calibrer le seuil de pertinence sur le jeu d’essai, sans fixer de score avant cette calibration.
+
+La règle de jugement acceptée est : une réponse compte si sa source contient la preuve attendue sans la contredire ; un refus compte si l’assistant signale l’absence sans présenter de fait inventé. Les seuils restent ceux du PRD : acceptable 7/10 et 4/5, cible 9/10 et 5/5.
+
+Le jeu d’évaluation synthétique de `docs/jeu-essai-rag.md` est validé par le demandeur le 28 décembre 2026. Il s’agit d’un corpus fictif de démonstration, pas de connaissances réelles de NexaWorks. Les identifiants de modèles ont été confrontés à la [liste Gemini](https://ai.google.dev/gemini-api/docs/models) et à la [documentation embeddings](https://ai.google.dev/gemini-api/docs/embeddings) consultées le 28 décembre 2026 ; les recontrôler au début du sprint IA.
 
 ## Hébergement et coûts
 

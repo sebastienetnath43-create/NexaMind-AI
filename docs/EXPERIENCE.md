@@ -1,5 +1,7 @@
 # EXPERIENCE — Parcours et contenu des écrans
 
+**Statut de validation :** les parcours et écrans de ce document sont validés par le demandeur pour le MVP le 28 décembre 2026, y compris l’inscription, la connexion et la récupération du mot de passe, les ressources, la recherche, l’assistant avec ses sources, le résumé et l’historique. Aucun parcours décrit ici ne constitue une preuve de construction ou de test.
+
 ## Repères
 
 Ce document complète le [PRD validé](../_bmad-output/nexamind-ai/prd-nexamind-ai.md) et le [système visuel](DESIGN.md). Le MVP vise les collaborateurs et nouvelles recrues authentifiés dans un espace commun de démonstration. Toute personne connectée peut gérer les ressources.
@@ -35,7 +37,7 @@ Accueil ou Ressources → ouvrir la recherche documentaire → saisir un mot, un
 
 Accueil ou Ressources → sélectionner ou déposer un `.txt`, `.md` ou PDF texte → vérifier le nom → confirmer l’ajout → voir l’état « En cours » → voir « Prêt » → consulter, renommer ou retirer le document depuis sa ligne ou son détail.
 
-Les PDF scannés ne sont pas pris en charge dans le MVP. En cas d’échec, expliquer le format attendu et permettre de réessayer. **[HYPOTHÈSE]** Renommer et retirer sont les actions simples retenues pour rendre « organiser » concret ; le PRD ne précise pas de classement en dossiers ou catégories.
+Les PDF scannés ne sont pas pris en charge dans le MVP. En cas d’échec, expliquer le format attendu et permettre de réessayer. Renommer et retirer sont les actions simples retenues pour rendre « organiser » concret ; les dossiers et catégories restent hors périmètre.
 
 ### 4. Résumer un document
 
@@ -63,7 +65,7 @@ Maquette : [inscription.html](maquettes/inscription.html).
 
 - Titre : « Créer votre compte NexaMind AI » ; champs nom, adresse e-mail, mot de passe et confirmation du mot de passe.
 - Action principale « Créer mon compte », lien « J’ai déjà un compte » vers la connexion.
-- États : validation des champs, création en cours, compte créé (accès à l’accueil) et erreur (adresse déjà utilisée ou service indisponible) avec correction ou reprise.
+- États : validation des champs, création en cours, puis compte créé. Si la confirmation d’adresse e-mail Supabase est activée, indiquer qu’il faut confirmer l’adresse avant l’ouverture de session ; sinon, ouvrir l’accueil. Une adresse déjà utilisée ou un service indisponible affiche une erreur corrigeable ou récupérable.
 - Lien « Mot de passe oublié ? » depuis la connexion : demander l’adresse e-mail, confirmer l’envoi sans révéler si le compte existe, puis afficher les états d’envoi et d’échec.
 - Maquette de récupération : [recuperation-mot-de-passe.html](maquettes/recuperation-mot-de-passe.html).
 
@@ -139,8 +141,7 @@ Exemples visuels : [états de l’interface](maquettes/etats.html).
 ## Hypothèses encore à confirmer
 
 - **Typographie :** `Inter` si disponible, sinon police système `system-ui` ; choix proposé, pas une contrainte du PRD.
-- **Organisation des ressources :** renommer et retirer sont proposés comme actions minimales. Dossiers, catégories et règles de suppression ne sont pas définis dans le PRD.
-- **Récupération du mot de passe :** écran et messages proposés pour compléter l’accès aux comptes ; le PRD demande création/connexion sans détailler ce parcours.
+- **Retrait d’une ressource :** la confirmation supprime le fichier et ses passages/vecteurs ; les citations déjà enregistrées gardent leur titre et extrait avec l’indication « ressource retirée », et les résultats de recherche historiques sont indiqués comme indisponibles.
 - **Recherche dans l’historique :** les recherches antérieures y figurent car le PRD parle d’historique des recherches ou échanges ; le format de reprise reste une proposition UX.
 
 ## Accessibilité et petits écrans

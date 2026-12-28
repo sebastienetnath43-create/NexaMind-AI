@@ -1,0 +1,79 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Ajouter un document"
+description = "Un utilisateur connecté ajoute un fichier pris en charge et voit son état de préparation."
+verify = "Ajouter un fichier .txt, .md et PDF texte, puis essayer un format refusé."
+covers = ["E02-REQ-01", "E02-REQ-02"]
+okrs = ["OKR-2"]
+invariants = ["INV-1", "INV-RES-1"]
+context = ["docs/DESIGN.md", "docs/EXPERIENCE.md", "docs/maquettes/ressources.html", "docs/architecture-technique.md"]
+references = ["design — docs/DESIGN.md, docs/EXPERIENCE.md, docs/maquettes/ressources.html", "architecture — docs/architecture-technique.md (AD-1, AD-3, AD-5)"]
+after = ["epic-acces-tableau-de-bord"]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Parcourir les ressources"
+description = "Une personne connectée voit la liste commune et ouvre un document depuis celle-ci."
+verify = "Ouvrir la liste avec et sans document, puis ouvrir une ligne de ressource."
+covers = ["E02-REQ-03"]
+okrs = ["OKR-2"]
+invariants = ["INV-1", "INV-RES-1"]
+context = ["docs/DESIGN.md", "docs/EXPERIENCE.md", "docs/maquettes/ressources.html", "docs/architecture-technique.md"]
+references = ["design — docs/DESIGN.md, docs/EXPERIENCE.md, docs/maquettes/ressources.html", "architecture — docs/architecture-technique.md (AD-1, AD-3)"]
+after = [1]
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Lire le détail d’une ressource"
+description = "Une personne connectée consulte le contenu et l’état d’un document choisi."
+verify = "Ouvrir une ressource prête, une ressource en cours et revenir à la liste."
+covers = ["E02-REQ-04", "E02-REQ-06"]
+okrs = ["OKR-2"]
+invariants = ["INV-1", "INV-RES-1"]
+context = ["docs/DESIGN.md", "docs/EXPERIENCE.md", "docs/maquettes/detail-ressource.html", "docs/architecture-technique.md"]
+references = ["design — docs/DESIGN.md, docs/EXPERIENCE.md, docs/maquettes/detail-ressource.html", "architecture — docs/architecture-technique.md (AD-1, AD-3)"]
+after = [2]
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "Renommer une ressource"
+description = "Une personne connectée met à jour le nom d’un document de l’espace commun."
+verify = "Renommer un document et vérifier son nouveau nom dans la liste et le détail."
+covers = ["E02-REQ-05"]
+okrs = ["OKR-2"]
+invariants = ["INV-1", "INV-RES-1"]
+context = ["docs/DESIGN.md", "docs/EXPERIENCE.md", "docs/maquettes/ressources.html", "docs/maquettes/detail-ressource.html", "docs/architecture-technique.md"]
+references = ["design — docs/DESIGN.md, docs/EXPERIENCE.md, docs/maquettes/ressources.html, docs/maquettes/detail-ressource.html", "architecture — docs/architecture-technique.md (AD-1, AD-3)"]
+after = [3]
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "Retirer une ressource"
+description = "Une personne connectée retire un document après avoir confirmé son choix."
+verify = "Annuler un retrait puis le confirmer ; vérifier la suppression du fichier et des passages, la disparition de la recherche et la conservation signalée des citations historiques."
+covers = ["E02-REQ-07", "E02-REQ-08"]
+okrs = ["OKR-2"]
+invariants = ["INV-1", "INV-RES-1"]
+context = ["docs/DESIGN.md", "docs/EXPERIENCE.md", "docs/maquettes/ressources.html", "docs/maquettes/detail-ressource.html", "docs/architecture-technique.md"]
+references = ["design — docs/DESIGN.md, docs/EXPERIENCE.md, docs/maquettes/ressources.html, docs/maquettes/detail-ressource.html", "architecture — docs/architecture-technique.md (AD-1, AD-3)"]
+after = [4]
+hitl = false
+risk = "low"
+refine = true
