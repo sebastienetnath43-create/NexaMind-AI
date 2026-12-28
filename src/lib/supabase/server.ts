@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 
 export async function createClient() {
@@ -22,4 +23,20 @@ export async function createClient() {
       },
     },
   });
+}
+
+export async function requireAuthenticatedClient(nextPath: string) {
+  const safePath = nextPath.startsWith("/") && !nextPath.startsWith("//") && !nextPath.includes("\\")
+    ? nextPath
+    : "/espace";
+
+  try {
+    const supabase = await createClient();
+    const { data, error } = await supabase.auth.getClaims();
+    if (!error && data?.claims?.sub) return supabase;
+  } catch {
+    // Fail closed when the session cannot be verified.
+  }
+
+  redirect(`/connexion?next=${encodeURIComponent(safePath)}`);
 }

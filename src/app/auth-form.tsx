@@ -57,7 +57,7 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
         if (data.user?.identities?.length === 0) {
           setError("Cette adresse e-mail est déjà associée à un compte. Connectez-vous ou essayez une autre adresse.");
         } else if (data.session) {
-          router.replace("/");
+          router.replace("/espace");
           router.refresh();
         } else if (data.user) {
           setNotice("Votre compte a été créé. Consultez votre boîte mail et confirmez votre adresse avant de vous connecter.");
@@ -70,7 +70,9 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
           password,
         });
         if (authError) throw authError;
-        router.replace("/");
+        const requested = new URLSearchParams(window.location.search).get("next");
+        const destination = requested && requested.startsWith("/") && !requested.startsWith("//") && !requested.includes("\\") ? requested : "/espace";
+        router.replace(destination);
         router.refresh();
       }
     } catch (caught) {
@@ -110,6 +112,7 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
           {notice && <p className="form-message form-success" role="status">{notice}</p>}
           <button className="button button-primary auth-submit" type="submit" disabled={pending}>{pending ? (isSignup ? "Création en cours…" : "Connexion…") : (isSignup ? "Créer mon compte" : "Se connecter")}</button>
         </form>
+        {!isSignup && <p className="auth-switch"><Link href="/recuperation">Mot de passe oublié ?</Link></p>}
         <p className="auth-switch">{isSignup ? "Vous avez déjà un compte ?" : "Pas encore de compte ?"} <Link href={isSignup ? "/connexion" : "/inscription"}>{isSignup ? "Se connecter" : "Créer un compte"}</Link></p>
         <div className="auth-security"><span aria-hidden="true">⌑</span> Connexion sécurisée par Supabase</div>
       </section>
