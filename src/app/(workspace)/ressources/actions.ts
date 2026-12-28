@@ -1,0 +1,80 @@
+"use server";
+
+import { DocumentTextError, extractDocumentText } from "@/lib/document-text";
+import { buildResourceName, isResourceId, RESOURCE_BUCKET } from "@/lib/resources";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { requireAuthenticatedClient } from "@/lib/supabase/server";
+
+export type ActionResult = { ok: true } | { ok: false; error: string };
+
+const NOT_FOUND = "Cette ressource n’existe plus. Revenez à la liste.";
+const UNAVAILABLE = "Le service n’a pas répondu. Réessayez dans un instant.";
+
+function failure(error: string): ActionResult {
+  return { ok: false, error };
+}
+
+/** Extrait le texte du fichier puis passe la ressource à « Prêt » ou « Échec ». Peut être relancée. */
+export async function prepareResource(id: string): Promise<ActionResult> {
+  const supabase = await requireAuthenticatedClient("/ressources");
+  if (!isResourceId(id)) return failure(NOT_FOUND);
+
+  const { data: resource, error } = await supabase.from("resources").select("name,storage_path,status").eq("id", id).maybeSingle();
+  if (error) return failure(UNAVAILABLE);
+  if (!resource) return failure(NOT_FOUND);
+  if (resource.status === "ready") return { ok: true };
+
+  const admin = createAdminClient();
+  if (!admin) {
+    console.error("SUPABASE_SECRET_KEY est absente : la préparation des documents est impossible.");
+    return failure("La préparation des documents n’est pas encore configurée sur le serveur.");
+  }
+
+  try {
+    const { data: file, error: downloadError } = await supabase.storage.from(RESOURCE_BUCKET).download(resource.storage_path);
+    if (downloadError) throw downloadError;
+
+    const content = await extractDocumentText(resource.name, new Uint8Array(await file.arrayBuffer()));
+    const { data: saved, error: saveError } = await admin.from("resources").update({ status: "ready", content }).eq("id", id).select("id").maybeSingle();
+    if (saveError) throw saveError;
+    return saved ? { ok: true } : failure(NOT_FOUND);
+  } catch (caught) {
+    // Ne pas écraser un succès obtenu entre-temps par une autre tentative.
+    await admin.from("resources").update({ status: "failed" }).eq("id", id).neq("status", "ready");
+    if (caught instanceof DocumentTextError) return failure(caught.message);
+    console.error("Préparation du document impossible", caught);
+    return failure("La préparation du document n’a pas abouti. Réessayez dans un instant.");
+  }
+}
+
+export async function renameResource(id: string, requestedName: string): Promise<ActionResult> {
+  const supabase = await requireAuthenticatedClient("/ressources");
+  if (!isResourceId(id)) return failure(NOT_FOUND);
+
+  const { data: resource, error } = await supabase.from("resources").select("name").eq("id", id).maybeSingle();
+  if (error) return failure(UNAVAILABLE);
+  if (!resource) return failure(NOT_FOUND);
+
+  const result = buildResourceName(requestedName, resource.name);
+  if ("error" in result) return failure(result.error);
+
+  const { data: renamed, error: updateError } = await supabase.from("resources").update({ name: result.name }).eq("id", id).select("id").maybeSingle();
+  if (updateError) return failure("Le nom n’a pas pu être modifié. Réessayez dans un instant.");
+  return renamed ? { ok: true } : failure(NOT_FOUND);
+}
+
+export async function removeResource(id: string): Promise<ActionResult> {
+  const supabase = await requireAuthenticatedClient("/ressources");
+  if (!isResourceId(id)) return failure(NOT_FOUND);
+
+  const { data: resource, error } = await supabase.from("resources").select("storage_path").eq("id", id).maybeSingle();
+  if (error) return failure(UNAVAILABLE);
+  if (!resource) return { ok: true };
+
+  // Le fichier d'abord : si la suite échoue, la ligne reste visible et le retrait peut être relancé.
+  const { error: fileError } = await supabase.storage.from(RESOURCE_BUCKET).remove([resource.storage_path]);
+  if (fileError) return failure("Le document n’a pas pu être retiré. Réessayez dans un instant.");
+
+  const { error: deleteError } = await supabase.from("resources").delete().eq("id", id);
+  return deleteError ? failure("Le retrait n’est pas terminé. Réessayez dans un instant.") : { ok: true };
+}

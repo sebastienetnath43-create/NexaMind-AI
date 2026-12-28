@@ -24,7 +24,7 @@ export default function RecoveryPage() {
     try {
       const supabase = createClient();
       const { error: requestError } = await supabase.auth.resetPasswordForEmail(address, {
-        redirectTo: `${window.location.origin}/recuperation`,
+        redirectTo: `${window.location.origin}/nouveau-mot-de-passe`,
       });
       if (requestError) throw requestError;
       setNotice("Si un compte est associé à cette adresse, un e-mail de récupération va être envoyé.");

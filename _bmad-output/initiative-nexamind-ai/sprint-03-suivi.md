@@ -1,0 +1,24 @@
+# Suivi — Étape 3 : texte des documents et gestion des ressources
+
+**État : codée ; extraction d’un PDF vérifiée sur le vrai Supabase par la personne le 2026-12-28.**
+
+**Décision du demandeur (2026-12-28) :** l’extraction du texte (E04-S1, prévue au sprint 5) est avancée ici, car la recherche par mots-clés (E03-S1) a besoin de documents « Prêts ». L’écran de nouveau mot de passe, reporté au sprint 1, est ajouté. Le découpage et les vecteurs restent à l’étape 5.
+
+| Story | État | Fichiers |
+|---|---|---|
+| E04-S1 — Préparer le texte | Codée, avec reprise après échec | `src/lib/document-text.ts`, `src/app/(workspace)/ressources/actions.ts` |
+| E02-S4 — Renommer | Codée ; l’extension est conservée | `resource-actions.tsx`, `src/lib/resources.ts` |
+| E02-S5 — Retirer | Codée pour le fichier et la ressource ; passages, citations et anciens résultats seront traités quand ils existeront | `resource-actions.tsx`, `actions.ts` |
+| E01-S5 — Nouveau mot de passe | Codée | `src/app/nouveau-mot-de-passe/page.tsx` |
+
+## Vérifications réalisées
+
+- Tests, lint et build réussis.
+- Parcours complet dans Edge avec un faux Supabase local : ajout MD et PDF, PDF illisible, reprise, renommage, retrait, largeur mobile, nouveau mot de passe.
+
+## À vérifier sur le vrai Supabase
+
+- [x] Clé serveur renseignée ; un PDF passe de « En cours » à « Prêt » et son texte s’affiche.
+- Renommer et retirer un document.
+- Autoriser l’adresse `/nouveau-mot-de-passe` dans les redirections Supabase Auth, puis essayer un lien reçu par e-mail.
+- Vérifier le partage avec un second compte.

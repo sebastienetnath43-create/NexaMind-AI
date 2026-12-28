@@ -1,15 +1,14 @@
 export type ResourceStatus = "processing" | "ready" | "failed";
 
-export type Resource = {
+/** Colonnes affichées dans les listes ; le contenu n'est chargé que dans le détail. */
+export type ResourceSummary = {
   id: string;
   name: string;
-  storage_path: string;
-  mime_type: string;
-  size_bytes: number;
   status: ResourceStatus;
-  content: string | null;
   created_at: string;
 };
+
+export type Resource = ResourceSummary & { content: string | null };
 
 export const MAX_RESOURCE_SIZE = 10 * 1024 * 1024;
 export const RESOURCE_BUCKET = "resources";
@@ -27,9 +26,31 @@ export function getResourceStatus(status: ResourceStatus) {
   return "En cours";
 }
 
-export function isAcceptedResource(file: File) {
-  const extension = file.name.split(".").pop()?.toLowerCase();
-  return ["txt", "md", "pdf"].includes(extension ?? "") && file.size > 0 && file.size <= MAX_RESOURCE_SIZE;
+/** Type déduit de l'extension : celui du navigateur varie selon le système, surtout pour Markdown. */
+export function getResourceMimeType(name: string) {
+  const extension = name.split(".").pop()?.toLowerCase();
+  if (extension === "pdf") return "application/pdf";
+  return extension === "md" ? "text/markdown" : "text/plain";
+}
+
+export function isResourceId(id: string) {
+  return /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id);
+}
+
+export function splitResourceName(name: string) {
+  const dot = name.lastIndexOf(".");
+  return dot < 0 ? { base: name, extension: "" } : { base: name.slice(0, dot), extension: name.slice(dot) };
+}
+
+/** Valide un nouveau nom en gardant l'extension d'origine, qui décrit le contenu du fichier. */
+export function buildResourceName(requested: string, currentName: string): { name: string } | { error: string } {
+  const { extension } = splitResourceName(currentName);
+  let base = requested.trim();
+  if (base.toLowerCase().endsWith(extension.toLowerCase())) base = base.slice(0, base.length - extension.length).trim();
+  if (!base) return { error: "Saisissez un nom pour ce document." };
+  if (/[\u0000-\u001f\u007f]/.test(base)) return { error: "Ce nom contient des caractères non autorisés." };
+  if (Array.from(base + extension).length > 255) return { error: "Ce nom est trop long. Limitez-le à 255 caractères." };
+  return { name: base + extension };
 }
 
 export async function getResourceValidationError(file: File): Promise<string | null> {
@@ -37,6 +58,7 @@ export async function getResourceValidationError(file: File): Promise<string | n
   if (!["txt", "md", "pdf"].includes(extension ?? "")) {
     return "Ce format n’est pas pris en charge. Choisissez un fichier TXT, Markdown ou PDF texte.";
   }
+  if (Array.from(file.name.trim()).length > 255) return "Le nom du fichier est trop long. Limitez-le à 255 caractères.";
   if (file.size === 0) return "Ce fichier est vide. Choisissez un document lisible.";
   if (file.size > MAX_RESOURCE_SIZE) return "Le fichier dépasse la limite de 10 Mio.";
   if (extension === "pdf") return null;

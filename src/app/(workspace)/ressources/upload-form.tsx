@@ -3,14 +3,22 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { getResourceValidationError, MAX_RESOURCE_SIZE, RESOURCE_BUCKET } from "@/lib/resources";
+import { getResourceMimeType, getResourceValidationError, MAX_RESOURCE_SIZE, RESOURCE_BUCKET } from "@/lib/resources";
+import { prepareResource } from "./actions";
 
 export function ResourceUploadForm() {
   const router = useRouter();
   const [file, setFile] = useState<File | null>(null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-  const [pending, setPending] = useState(false);
+  const [step, setStep] = useState<"idle" | "upload" | "prepare">("idle");
+  const pending = step !== "idle";
+
+  function selectFile(selected: File | null) {
+    setError("");
+    setNotice("");
+    setFile(selected);
+  }
 
   async function upload() {
     setError("");
@@ -18,41 +26,52 @@ export function ResourceUploadForm() {
     if (!file) return setError("Choisissez un fichier à ajouter.");
     const validationError = await getResourceValidationError(file);
     if (validationError) return setError(validationError);
-    setPending(true);
+    setStep("upload");
+    let added = false;
     try {
       const supabase = createClient();
       const { data: userData, error: userError } = await supabase.auth.getUser();
       if (userError || !userData.user) throw new Error("session");
       const extension = file.name.split(".").pop()?.toLowerCase() ?? "txt";
+      const mimeType = getResourceMimeType(file.name);
       const path = `${crypto.randomUUID()}.${extension}`;
-      const { error: uploadError } = await supabase.storage.from(RESOURCE_BUCKET).upload(path, file, { contentType: file.type || "application/octet-stream", upsert: false });
+      const { error: uploadError } = await supabase.storage.from(RESOURCE_BUCKET).upload(path, file, { contentType: mimeType, upsert: false });
       if (uploadError) throw uploadError;
 
-      const { error: insertError } = await supabase.from("resources").insert({
-        name: file.name.trim(), storage_path: path, mime_type: file.type || "application/octet-stream",
+      const { data: resource, error: insertError } = await supabase.from("resources").insert({
+        name: file.name.trim(), storage_path: path, mime_type: mimeType,
         size_bytes: file.size,
-      });
+      }).select("id").single();
       if (insertError) {
         await supabase.storage.from(RESOURCE_BUCKET).remove([path]);
         throw insertError;
       }
+      added = true;
       setFile(null);
-      setNotice("Document ajouté. Son état est « En cours » jusqu’à la préparation du contenu.");
+      setStep("prepare");
+      router.refresh();
+
+      const result = await prepareResource(resource.id);
+      if (result.ok) setNotice("Document ajouté et prêt à être consulté.");
+      else setError(`Document ajouté, mais pas encore prêt. ${result.error}`);
       router.refresh();
     } catch {
-      setError("L’ajout n’a pas abouti. Vérifiez votre connexion puis réessayez.");
+      setError(added
+        ? "Document ajouté, mais sa préparation a été interrompue. Ouvrez-le pour la relancer."
+        : "L’ajout n’a pas abouti. Vérifiez votre connexion puis réessayez.");
     } finally {
-      setPending(false);
+      setStep("idle");
     }
   }
 
   return <section className="upload-card" aria-label="Ajouter un document">
     <div className="upload-mark" aria-hidden="true">↑</div>
-    <div className="upload-copy"><strong>Ajoutez un document à l’espace commun</strong><p>Formats acceptés : TXT, Markdown et PDF texte. Taille maximale : {MAX_RESOURCE_SIZE / 1024 / 1024} Mio. Les PDF restent en cours de préparation.</p>
-      <label className="file-picker">{file ? "Choisir un autre fichier" : "Choisir un fichier"}<input type="file" accept=".txt,.md,.pdf,text/plain,text/markdown,application/pdf" onChange={(event) => { setError(""); setNotice(""); setFile(event.target.files?.[0] ?? null); }} /></label>
+    <div className="upload-copy"><strong>Ajoutez un document à l’espace commun</strong><p>Formats acceptés : TXT, Markdown et PDF texte. Taille maximale : {MAX_RESOURCE_SIZE / 1024 / 1024} Mio. Les PDF scannés ne sont pas pris en charge.</p>
+      <label className="file-picker">{file ? "Choisir un autre fichier" : "Choisir un fichier"}<input type="file" accept=".txt,.md,.pdf,text/plain,text/markdown,application/pdf" disabled={pending} onChange={(event) => { selectFile(event.target.files?.[0] ?? null); event.target.value = ""; }} /></label>
       {file && <span className="selected-file">{file.name} · {(file.size / (1024 * 1024)).toFixed(2)} Mio</span>}
     </div>
-    <button className="button button-primary upload-submit" type="button" onClick={upload} disabled={pending || !file}>{pending ? "Ajout en cours…" : "Ajouter à l’espace"}</button>
+    {file && !pending && <button className="button button-secondary" type="button" onClick={() => selectFile(null)}>Annuler</button>}
+    <button className="button button-primary upload-submit" type="button" onClick={upload} disabled={pending || !file}>{step === "upload" ? "Ajout en cours…" : step === "prepare" ? "Préparation du document…" : "Ajouter à l’espace"}</button>
     {error && <p className="form-message form-error upload-message" role="alert">{error}</p>}
     {notice && <p className="form-message form-success upload-message" role="status">{notice}</p>}
   </section>;
