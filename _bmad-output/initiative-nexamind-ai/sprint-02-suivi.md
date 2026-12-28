@@ -31,3 +31,11 @@ Permettre à une personne connectée d’ajouter un fichier TXT, Markdown ou PDF
 - Vérifier l’accès partagé entre deux comptes si des sessions sont disponibles.
 - Exécuter la migration uniquement dans une étape explicitement autorisée.
 - La suppression de fichier après échec d’insertion de métadonnée est tentée côté client ; confirmer le comportement Storage dans l’environnement Supabase.
+
+## Mise à jour — réparations de l’étape 1 (2026-12-28)
+
+- Le build noté réussi plus haut datait d’avant la dernière modification des pages : il échouait sur `/espace`, `/ressources` et `/ressources/[id]` (session lue hors de `<Suspense>`). Il réussit de nouveau, avec Turbopack.
+- La redirection après connexion n’accepte plus que des chemins internes (`src/lib/safe-path.ts`).
+- La migration limite les droits par colonne : auteur, état et contenu ne sont pas modifiables par un compte connecté. Elle n’est toujours pas exécutée sur Supabase ; ses droits sont testés sur un PostgreSQL local.
+- Commandes : `npm test`, `npm run lint`, `npm run typecheck` et `npm run build` réussissent.
+- Restent à faire : exécuter la migration, puis vérifier les parcours dans le navigateur avec deux comptes.

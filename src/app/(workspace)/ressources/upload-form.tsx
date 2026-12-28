@@ -30,7 +30,7 @@ export function ResourceUploadForm() {
 
       const { error: insertError } = await supabase.from("resources").insert({
         name: file.name.trim(), storage_path: path, mime_type: file.type || "application/octet-stream",
-        size_bytes: file.size, status: "processing", created_by: userData.user.id,
+        size_bytes: file.size,
       });
       if (insertError) {
         await supabase.storage.from(RESOURCE_BUCKET).remove([path]);

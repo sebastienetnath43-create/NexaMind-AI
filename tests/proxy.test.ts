@@ -1,0 +1,32 @@
+import { NextRequest } from "next/server";
+import { beforeEach, expect, test, vi } from "vitest";
+import { updateSession } from "@/lib/supabase/proxy";
+
+const getClaims = vi.hoisted(() => vi.fn());
+vi.mock("@supabase/ssr", () => ({ createServerClient: () => ({ auth: { getClaims } }) }));
+
+beforeEach(() => {
+  vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://projet.invalid");
+  vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "cle-de-test");
+});
+
+const visit = (path: string) => updateSession(new NextRequest(`http://localhost:3000${path}`));
+
+test("renvoie une personne déconnectée vers la connexion en gardant la page demandée", async () => {
+  getClaims.mockResolvedValue({ data: null, error: null });
+  const response = await visit("/ressources/abc?x=1");
+  expect(response.status).toBe(307);
+  const location = new URL(response.headers.get("location")!);
+  expect(location.pathname).toBe("/connexion");
+  expect(location.searchParams.get("next")).toBe("/ressources/abc?x=1");
+});
+
+test.each(["/", "/connexion", "/recuperation", "/espace-public"])("laisse %s accessible sans session", async (path) => {
+  getClaims.mockResolvedValue({ data: null, error: null });
+  expect((await visit(path)).headers.get("location")).toBeNull();
+});
+
+test("laisse passer une session valide", async () => {
+  getClaims.mockResolvedValue({ data: { claims: { sub: "alice" } }, error: null });
+  expect((await visit("/espace")).headers.get("location")).toBeNull();
+});

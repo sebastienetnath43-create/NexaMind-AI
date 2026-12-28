@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
+import { getSafeInternalPath } from "@/lib/safe-path";
 import { createClient } from "@/lib/supabase/client";
 
 type AuthMode = "signup" | "login";
@@ -71,8 +72,7 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
         });
         if (authError) throw authError;
         const requested = new URLSearchParams(window.location.search).get("next");
-        const destination = requested && requested.startsWith("/") && !requested.startsWith("//") && !requested.includes("\\") ? requested : "/espace";
-        router.replace(destination);
+        router.replace(getSafeInternalPath(requested));
         router.refresh();
       }
     } catch (caught) {
