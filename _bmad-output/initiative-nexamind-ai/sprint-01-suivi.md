@@ -1,8 +1,11 @@
 # Suivi — Sprint 1
 
-**État du sprint : À démarrer**  
+**État du sprint : En cours**
 **Périmètre :** E01-S1, E01-S2, E01-S4, E01-S5 et E01-S3.  
-**Note :** ce document organise le travail futur. Aucune story n’est développée ou vérifiée ici.
+**Note :** ce document suit l’implémentation et les vérifications du sprint ; les cases non cochées correspondent à des contrôles encore à effectuer.
+
+**Lot en cours :** E01-S2 uniquement. E01-S1 est implémentée avec vérification navigateur encore à faire ; E01-S4 sera traitée dans une session distincte. E01-S5 et E01-S3 restent à faire.
+Le workflow BMAD `bmad-build` est disponible. L’accès à PyPI a été autorisé pour son rendu temporaire ; aucune dépendance n’a été installée dans le dépôt.
 
 Le workflow `bmad-sprint-planning` n’étant pas installé dans ce projet, ce suivi est préparé manuellement à partir des stories retenues et de leurs dépendances.
 
@@ -14,9 +17,9 @@ Une personne découvre NexaMind, crée un compte ou se connecte, peut demander �
 
 | Ordre | Story | Dépendance | Responsable | État | Début | Fin | Preuve / lien | Blocage |
 |---:|---|---|---|---|---|---|---|---|
-| 1 | E01-S1 — Première page NexaMind | Aucune | À attribuer | À faire | — | — | — | — |
-| 2 | E01-S2 — Créer un compte | E01-S1 | À attribuer | À faire | — | — | — | — |
-| 3 | E01-S4 — Se connecter | E01-S2 | À attribuer | À faire | — | — | — | — |
+| 1 | E01-S1 — Première page NexaMind | Aucune | Codex | Implémentée, revue navigateur à faire | 2026-12-28 | — | `src/app/page.tsx`, `src/app/globals.css` ; lint ciblé et build Webpack réussis ; état de session visible sur `/`, lien mort retiré | Vérifier les liens, l’état avec session et la largeur mobile dans le navigateur |
+| 2 | E01-S2 — Créer un compte | E01-S1 | Codex | Implémentée, parcours Supabase réel à vérifier | 2026-12-28 | — | `src/app/inscription/page.tsx`, `src/app/auth-form.tsx` ; validation des champs, détection de réponse obfusquée, lint et build vérifiés | Essai navigateur à faire avec l’adresse de la personne, sans compte automatisé |
+| 3 | E01-S4 — Se connecter | E01-S2 | Codex | Implémentée, parcours Supabase à vérifier | 2026-12-28 | — | `src/app/connexion/page.tsx`, `src/app/auth-form.tsx` ; erreurs de connexion et reprise codées | Essai navigateur à faire sans compte automatisé |
 | 4 | E01-S5 — Récupérer l’accès au compte | E01-S4 | À attribuer | À faire | — | — | — | — |
 | 5 | E01-S3 — Tableau de bord protégé | E01-S4 | À attribuer | À faire | — | — | — | — |
 
@@ -26,25 +29,29 @@ E01-S5 et E01-S3 dépendent toutes deux du socle d’authentification de E01-S4 
 
 ### E01-S1 — Première page NexaMind
 
-- [ ] Le nom NexaMind et les accès inscription et connexion sont visibles.
-- [ ] Chaque accès ouvre le bon écran.
-- [ ] La page reste lisible sur une fenêtre mobile, sans défilement horizontal.
-- **Preuve observée :** à consigner pendant le sprint.
+- [x] Le nom NexaMind et les accès inscription et connexion sont visibles dans l’implémentation.
+- [x] Chaque accès pointe vers le bon écran (`/inscription`, `/connexion`).
+- [x] Une session Supabase valide affiche « Compte connecté — votre session est active » sur `/` ; aucun contenu privé n’est affiché.
+- [ ] La page reste lisible sur une fenêtre mobile, sans défilement horizontal (à vérifier dans le navigateur).
+- [x] Le lien mort vers la récupération du mot de passe est retiré ; aucune route de récupération n’est créée.
+- **Preuve observée :** lint ciblé et build Webpack réussis ; comportement conditionnel codé avec les informations d’identité vérifiées par Supabase. Validation visuelle et parcours réel à faire dans le navigateur.
 
 ### E01-S2 — Créer un compte
 
-- [ ] Nom, adresse e-mail, mot de passe et confirmation concordante permettent de créer le compte.
-- [ ] Une confirmation de mot de passe différente bloque l’envoi et affiche l’erreur près du champ.
-- [ ] Les erreurs de saisie, adresse déjà utilisée ou service indisponible sont compréhensibles et permettent une reprise.
-- [ ] Le comportement suit le réglage Supabase Auth : si la confirmation d’adresse est active, l’interface indique qu’il faut confirmer avant l’ouverture de session ; sinon, l’inscription réussie ouvre l’accueil.
-- **Preuve observée :** à consigner pendant le sprint.
+- [x] Nom, adresse e-mail, mot de passe et confirmation concordante sont validés avant l’appel à Supabase Auth.
+- [x] Une confirmation différente bloque l’envoi et affiche une erreur près du formulaire.
+- [x] Les erreurs de saisie, adresse existante et service indisponible ont un message compréhensible et une reprise possible.
+- [x] Le code suit le réglage Supabase Auth : session immédiate vers l’accueil ou confirmation d’adresse annoncée.
+- [ ] Parcours réels avec Supabase à vérifier dans le navigateur ; aucun compte de test n’a été utilisé.
+- **Preuve observée :** lint ciblé et build Webpack réussis ; flux Auth non soumis.
 
 ### E01-S4 — Se connecter
 
-- [ ] Des identifiants valides ouvrent une session et l’accueil.
-- [ ] Des identifiants invalides affichent une explication et permettent de réessayer.
-- [ ] Le lien vers l’inscription reste accessible.
-- **Preuve observée :** à consigner pendant le sprint.
+- [x] Le code ouvre une session avec Supabase Auth puis revient à l’accueil.
+- [x] Des identifiants invalides affichent une explication et permettent de réessayer sans effacer l’adresse.
+- [x] Le lien vers l’inscription reste accessible.
+- [ ] Parcours réel avec Supabase à vérifier dans le navigateur ; aucun compte de test n’a été utilisé.
+- **Preuve observée :** lint ciblé et build Webpack réussis ; flux Auth non soumis.
 
 ### E01-S5 — Récupérer l’accès au compte
 
@@ -68,6 +75,15 @@ E01-S5 et E01-S3 dépendent toutes deux du socle d’authentification de E01-S4 
 - [ ] Les cas d’erreur et de refus d’accès pertinents sont vérifiés.
 - [ ] Les stories non terminées ou non vérifiées gardent leur état ouvert et leurs blocages sont notés.
 - [ ] La revue du sprint décrit uniquement les comportements effectivement observés.
+
+## Vérifications du lot E01-S1 / S2 / S4
+
+- `npm.cmd exec -- eslint src` : réussi.
+- `npm.cmd exec -- next build --webpack` : réussi (compilation, TypeScript et génération des routes).
+- `npm.cmd run lint` : bloqué par un répertoire `_bmad/render/...` auquel ESLint n’a pas accès.
+- `npm.cmd run build` (Turbopack par défaut) : bloqué par le même accès refusé ; le build Webpack de repli passe.
+- `npm.cmd test` : impossible, aucun script `test` n’est défini.
+- Aucune configuration Vitest/Jest/Playwright n’est présente dans le projet. Aucun compte de test n’a été utilisé ; les parcours Supabase restent à vérifier manuellement dans l’application.
 
 ## Première story prête
 
