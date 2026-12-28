@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { hasSupabaseEnv } from "@/lib/supabase/env";
 import { SignOutButton } from "@/app/sign-out-button";
@@ -17,6 +18,7 @@ async function hasActiveSession() {
 }
 
 async function SessionIndicator() {
+  await connection();
   const isSignedIn = await hasActiveSession();
   if (!isSignedIn) return null;
 

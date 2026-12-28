@@ -60,6 +60,7 @@ context:
 - `src/app/globals.css` ajoute un indicateur compact et lisible pour l’état connecté.
 - `src/app/auth-form.tsx` retire uniquement le lien vers la route de récupération inexistante ; les champs, validations, appels Supabase et redirections des formulaires restent inchangés.
 - `_bmad-output/initiative-nexamind-ai/sprint-01-suivi.md` suit uniquement l’avancement d’E01-S1 pour cette session et laisse les vérifications navigateur ouvertes.
+- Après le test navigateur, Next.js 16 a signalé l’usage de `Date.now()` pendant le prérendu de la vérification Supabase. `SessionIndicator` attend maintenant `connection()` à l’intérieur de sa limite `Suspense` pour effectuer cette lecture à la requête.
 
 ## Résultats de vérification
 
