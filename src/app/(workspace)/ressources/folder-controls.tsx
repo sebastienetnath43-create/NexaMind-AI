@@ -6,7 +6,7 @@ import type { Folder } from "@/lib/folders";
 import type { ActionResult } from "./actions";
 import { createFolder, moveResource, removeFolder, renameFolder } from "./folder-actions";
 import { useNotice } from "./notice";
-import { useResourceAction } from "./use-resource-action";
+import { lockDialog, useResourceAction } from "./use-resource-action";
 
 type NameDialogProps = { trigger: string; triggerClass: string; title: string; initial?: string; submit: string; done: string; action: (name: string) => Promise<ActionResult> };
 
@@ -35,7 +35,7 @@ function FolderNameDialog({ trigger, triggerClass, title, initial = "", submit, 
 
   return <>
     <button className={triggerClass} type="button" onClick={open}>{trigger}</button>
-    <dialog className="dialog" ref={dialog} aria-labelledby={`${id}-title`} onCancel={(event) => { if (pending) event.preventDefault(); }}>
+    <dialog className="dialog" ref={dialog} aria-labelledby={`${id}-title`} {...lockDialog(pending)}>
       <form onSubmit={save} noValidate>
         <h2 id={`${id}-title`}>{title}</h2>
         <div className="form-field"><label htmlFor={`${id}-name`}>Nom du dossier</label><input id={`${id}-name`} value={name} onChange={(event) => setName(event.target.value)} autoComplete="off" /></div>
@@ -72,7 +72,7 @@ export function FolderActions({ folder, count }: { folder: Folder; count: number
   return <div className="resource-actions">
     <FolderNameDialog trigger="Renommer le dossier" triggerClass="text-button" title="Renommer le dossier" initial={folder.name} submit="Enregistrer" done="Le dossier a été renommé." action={(name) => renameFolder(folder.id, name)} />
     <button className="text-button text-button-danger" type="button" onClick={() => { setError(""); dialog.current?.showModal(); }}>Supprimer le dossier</button>
-    <dialog className="dialog" ref={dialog} aria-labelledby={`${id}-remove`} onCancel={(event) => { if (pending) event.preventDefault(); }}>
+    <dialog className="dialog" ref={dialog} aria-labelledby={`${id}-remove`} {...lockDialog(pending)}>
       <h2 id={`${id}-remove`}>Supprimer ce dossier ?</h2>
       <p>{count === 0 ? `« ${folder.name} » est vide.` : `Vos documents ne seront pas supprimés : ${count === 1 ? "celui de" : `les ${count} de`} « ${folder.name} » ${count === 1 ? "ira" : "iront"} dans « Sans dossier ».`}</p>
       {error && <p className="form-message form-error" role="alert">{error}</p>}
@@ -110,7 +110,7 @@ export function MoveButton({ id, name, folderId, folders }: { id: string; name: 
 
   return <>
     <button className="text-button" type="button" onClick={open} aria-label={`Ranger ${name}`}>Ranger</button>
-    <dialog className="dialog" ref={dialog} aria-labelledby={`${fieldId}-move`} onCancel={(event) => { if (pending) event.preventDefault(); }}>
+    <dialog className="dialog" ref={dialog} aria-labelledby={`${fieldId}-move`} {...lockDialog(pending)}>
       <form onSubmit={move}>
         <h2 id={`${fieldId}-move`}>Ranger le document</h2>
         <p>{folders.length ? `Choisissez où ranger « ${name} ».` : "Vous n’avez pas encore de dossier. Créez-en un avec « Nouveau dossier »."}</p>

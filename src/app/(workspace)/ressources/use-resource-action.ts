@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { type DialogHTMLAttributes, useState } from "react";
 import type { ActionResult } from "./actions";
 
 const NETWORK_ERROR = "La demande n’a pas abouti. Vérifiez votre connexion puis réessayez.";
@@ -25,4 +25,15 @@ export function useResourceAction() {
   }
 
   return { error, setError, pending, run };
+}
+
+/**
+ * Empêche la touche Échap de fermer une fenêtre pendant l'opération lancée. « closedby » bloque
+ * aussi un second appui, que « cancel » seul laisse passer ; « cancel » sert aux navigateurs sans « closedby ».
+ */
+export function lockDialog(pending: boolean): DialogHTMLAttributes<HTMLDialogElement> {
+  return {
+    closedby: pending ? "none" : "closerequest",
+    onCancel: (event) => { if (pending) event.preventDefault(); },
+  };
 }

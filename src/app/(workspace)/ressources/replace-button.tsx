@@ -6,7 +6,7 @@ import { getResourceValidationError, RESOURCE_ACCEPT } from "@/lib/resources";
 import { useNotice } from "./notice";
 import { replaceResourceFile } from "./replace-action";
 import { uploadFile } from "./upload-file";
-import { useResourceAction } from "./use-resource-action";
+import { lockDialog, useResourceAction } from "./use-resource-action";
 
 export function ReplaceButton({ id, name }: { id: string; name: string }) {
   const router = useRouter();
@@ -53,7 +53,7 @@ export function ReplaceButton({ id, name }: { id: string; name: string }) {
 
   return <>
     <button className="text-button" type="button" onClick={open} aria-label={`Mettre à jour ${name}`}>Mettre à jour</button>
-    <dialog className="dialog" ref={dialog} aria-labelledby={`${fieldId}-replace`} onCancel={(event) => { if (pending) event.preventDefault(); }}>
+    <dialog className="dialog" ref={dialog} aria-labelledby={`${fieldId}-replace`} {...lockDialog(pending)}>
       <form onSubmit={replace}>
         <h2 id={`${fieldId}-replace`}>Mettre à jour le document</h2>
         <p>Choisissez la nouvelle version de « {name} ». Son nom et son dossier sont conservés ; l’ancien fichier est supprimé définitivement. Vos anciennes recherches gardent leurs extraits.</p>

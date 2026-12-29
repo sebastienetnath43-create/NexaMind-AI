@@ -7,7 +7,7 @@ import { getIndexingLabel, indexDocument } from "./index-document";
 import { useNotice } from "./notice";
 import { ReplaceButton } from "./replace-button";
 import { prepareResource, removeResource, renameResource } from "./actions";
-import { useResourceAction } from "./use-resource-action";
+import { lockDialog, useResourceAction } from "./use-resource-action";
 
 /** « children » : actions propres à l'écran, affichées avant les autres. */
 export function ResourceActions({ id, name, returnToList = false, children }: { id: string; name: string; returnToList?: boolean; children?: React.ReactNode }) {
@@ -55,7 +55,7 @@ export function ResourceActions({ id, name, returnToList = false, children }: { 
     <button className="text-button" type="button" onClick={openRename} aria-label={`Renommer ${name}`}>Renommer</button>
     <button className="text-button text-button-danger" type="button" onClick={openRemove} aria-label={`Retirer ${name}`}>Retirer</button>
 
-    <dialog className="dialog" ref={renameDialog} aria-labelledby={`${fieldId}-rename`} onCancel={(event) => { if (pending) event.preventDefault(); }}>
+    <dialog className="dialog" ref={renameDialog} aria-labelledby={`${fieldId}-rename`} {...lockDialog(pending)}>
       <form onSubmit={rename} noValidate>
         <h2 id={`${fieldId}-rename`}>Renommer le document</h2>
         <div className="form-field">
@@ -70,7 +70,7 @@ export function ResourceActions({ id, name, returnToList = false, children }: { 
       </form>
     </dialog>
 
-    <dialog className="dialog" ref={removeDialog} aria-labelledby={`${fieldId}-remove`} onCancel={(event) => { if (pending) event.preventDefault(); }}>
+    <dialog className="dialog" ref={removeDialog} aria-labelledby={`${fieldId}-remove`} {...lockDialog(pending)}>
       <h2 id={`${fieldId}-remove`}>Retirer ce document ?</h2>
       <p>« {name} » sera supprimé de votre espace. Cette action est définitive ; seul son nom restera dans vos anciennes recherches.</p>
       {error && <p className="form-message form-error" role="alert">{error}</p>}
