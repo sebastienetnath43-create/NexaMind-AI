@@ -29,7 +29,7 @@ export default async function ResourceDetailPage({ params }: { params: Promise<{
       <IndexButton id={resource.id} />
     </section>}
     <article className="resource-content">
-      {resource.status === "ready" && resource.content ? <><h2>Contenu du document</h2><pre>{resource.content}</pre></> : <><ResourceStatusBadge resource={resource} /><h2>{resource.status === "failed" ? "La préparation du document a échoué" : "Le document n’est pas encore préparé"}</h2><p>{resource.status === "failed" ? "Son texte n’a pas pu être lu. Il est peut-être endommagé, protégé ou scanné ; réessayez, ou utilisez « Mettre à jour » pour choisir un autre fichier." : "Son contenu sera consultable et disponible pour la recherche une fois le texte extrait. Si la préparation a été interrompue, lancez-la ici."}</p><PrepareButton id={resource.id} label={resource.status === "failed" ? "Réessayer la préparation" : "Préparer le document"} /></>}
+      {resource.status === "ready" && resource.content ? <><h2>Contenu du document</h2><pre>{resource.content}</pre></> : <><ResourceStatusBadge resource={resource} /><h2>{resource.status === "failed" ? "La préparation du document a échoué" : "Le document n’est pas encore préparé"}</h2><p>{resource.status === "failed" ? "Son texte n’a pas pu être lu : il n’est pas disponible pour la recherche. Le fichier est peut-être endommagé, protégé ou scanné ; réessayez, ou utilisez « Mettre à jour » pour choisir un autre fichier." : "Son contenu sera consultable et disponible pour la recherche une fois le texte extrait. Si la préparation a été interrompue, lancez-la ici."}</p><PrepareButton id={resource.id} label={resource.status === "failed" ? "Réessayer la préparation" : "Préparer le document"} /></>}
     </article>
   </>;
 }
