@@ -74,6 +74,8 @@ export function ResourceUploadForm({ folder }: { folder: Folder | null }) {
       }).select("id").single();
       if (insertError) {
         await supabase.storage.from(RESOURCE_BUCKET).remove([path]);
+        // 23503 : le dossier ouvert a été supprimé entre-temps, dans un autre onglet par exemple.
+        if (folder && insertError.code === "23503") return setError(`Le dossier « ${folder.name} » n’existe plus. Rechargez la page, puis ajoutez de nouveau le document.`);
         throw insertError;
       }
       added = true;
