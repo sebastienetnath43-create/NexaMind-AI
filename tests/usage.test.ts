@@ -39,6 +39,7 @@ test("sous le plafond, la recherche utilise Gemini", async () => {
   usage = { data: true, error: null };
   expect(await searchResources("repas")).toEqual({ ok: true, id: ID });
   expect(searchVector()).toBe("[1]");
+  expect(rpc).toHaveBeenCalledWith("search_resources", expect.objectContaining({ min_similarity: 0.63 }));
 });
 
 test.each([

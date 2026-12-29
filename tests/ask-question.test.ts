@@ -117,7 +117,7 @@ test("une question complémentaire tient compte du fil, avec un seul appel pour 
   mocks.recent.mockResolvedValue({ data: earlier, error: null });
   expect(await askQuestion(ID, "Et avant quand ?", THREAD)).toEqual({ ok: true });
   expect(mocks.embedTexts.mock.calls).toEqual([[["Et avant quand ?", "Quel plafond pour un repas ? Et avant quand ?"], "RETRIEVAL_QUERY"]]);
-  expect(calls("find_question_passages")).toMatchObject([{ question: "Et avant quand ?", query_embedding: "[0]" }, { question: "Quel plafond pour un repas ? Et avant quand ?", query_embedding: "[1]" }]);
+  expect(calls("find_question_passages")).toMatchObject([{ question: "Et avant quand ?", query_embedding: "[0]", min_similarity: 0.63 }, { question: "Quel plafond pour un repas ? Et avant quand ?", query_embedding: "[1]", min_similarity: 0.63 }]);
   const input = JSON.parse(mocks.generateJson.mock.calls[0][1]);
   expect(input.echanges_precedents).toEqual([{ question: "Quel plafond pour un repas ?", reponse: "30 euros." }]);
   // Le même passage trouvé deux fois n'est envoyé qu'une fois.

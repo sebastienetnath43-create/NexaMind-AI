@@ -64,7 +64,7 @@ test("demande une réponse JSON en séparant les consignes du contenu", async ()
   expect(JSON.parse(options.body)).toMatchObject({
     systemInstruction: { parts: [{ text: "consignes" }] },
     contents: [{ role: "user", parts: [{ text: "contenu" }] }],
-    generationConfig: { responseFormat: { text: { mimeType: "APPLICATION_JSON", schema: { type: "object" } } } },
+    generationConfig: { maxOutputTokens: 4096, responseFormat: { text: { mimeType: "APPLICATION_JSON", schema: { type: "object" } } } },
   });
 });
 

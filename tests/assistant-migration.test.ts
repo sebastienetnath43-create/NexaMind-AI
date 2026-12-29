@@ -133,6 +133,12 @@ test("un nom de document d'un seul mot ne contourne pas le seuil de pertinence",
   await t.as("authenticated", ALICE, `delete from public.resources where id = '${id}'`);
 });
 
+test("les plafonds livrés sont ceux de l'architecture", async () => {
+  expect((await t.db.query("select kind, per_day from public.usage_limits order by kind")).rows).toEqual([
+    { kind: "passage", per_day: 500 }, { kind: "question", per_day: 50 }, { kind: "search", per_day: 100 }, { kind: "summary", per_day: 20 },
+  ]);
+});
+
 test("les résumés ont leur propre plafond", async () => {
   await t.db.exec("update public.usage_limits set per_day = 1 where kind = 'summary'");
   const consume = async () => (await t.as("authenticated", ALICE, "select public.consume_daily_usage('summary') as ok")).rows[0].ok;
