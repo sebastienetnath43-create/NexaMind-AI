@@ -72,11 +72,14 @@ export function buildAnswerInput(question: string, passages: Passage[], history:
   });
 }
 
-/** Regroupe les messages d'une conversation, du plus récent au plus ancien, en échanges dans l'ordre de lecture. */
+/**
+ * Regroupe les messages d'une conversation, du plus récent au plus ancien, en échanges dans l'ordre de lecture.
+ * Une question écrite directement dans la base peut dépasser la limite de l'écran : elle est coupée.
+ */
 export function toExchanges(messages: { role: string; content: string }[]): Exchange[] {
   const exchanges: Exchange[] = [];
   for (const { role, content } of messages.toReversed()) {
-    if (role === "user") exchanges.push({ question: content, answer: "" });
+    if (role === "user") exchanges.push({ question: Array.from(content).slice(0, MAX_QUESTION_LENGTH).join(""), answer: "" });
     else if (exchanges.length) exchanges[exchanges.length - 1].answer = content;
   }
   return exchanges;

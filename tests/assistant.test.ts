@@ -110,6 +110,10 @@ test("regroupe les messages en échanges, dans l'ordre de lecture", () => {
   expect(toExchanges(messages)).toEqual([{ question: "q1", answer: "r1" }, { question: "q2", answer: "r2" }]);
 });
 
+test("coupe une ancienne question plus longue que la limite", () => {
+  expect(toExchanges([{ role: "user", content: "a".repeat(20_000) }])).toEqual([{ question: "a".repeat(500), answer: "" }]);
+});
+
 test("une première question est cherchée seule, une suite l'est aussi avec les questions récentes", () => {
   expect(getSearchTexts("q", [])).toEqual(["q"]);
   expect(getSearchTexts("q4", ["q1", "q2", "q3"].map((question) => ({ question, answer: "r" })))).toEqual(["q4", "q2 q3 q4"]);
