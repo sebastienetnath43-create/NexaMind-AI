@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { splitResourceName } from "@/lib/resources";
 import { getIndexingLabel, indexDocument } from "./index-document";
 import { useNotice } from "./notice";
+import { ReplaceButton } from "./replace-button";
 import { prepareResource, removeResource, renameResource } from "./actions";
 import { useResourceAction } from "./use-resource-action";
 
@@ -50,6 +51,7 @@ export function ResourceActions({ id, name, returnToList = false, children }: { 
 
   return <div className="resource-actions">
     {children}
+    <ReplaceButton id={id} name={name} />
     <button className="text-button" type="button" onClick={openRename} aria-label={`Renommer ${name}`}>Renommer</button>
     <button className="text-button text-button-danger" type="button" onClick={openRemove} aria-label={`Retirer ${name}`}>Retirer</button>
 

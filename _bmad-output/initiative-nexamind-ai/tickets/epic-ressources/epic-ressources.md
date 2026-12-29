@@ -34,6 +34,9 @@ Les ressources utiles sont visibles et consultables par les personnes connectée
 - **E02-REQ-08 :** WHEN une personne confirme le retrait, le système shall supprimer le fichier et ses passages/vecteurs, garder les extraits des citations historiques et signaler les anciens résultats comme indisponibles.
 - **E02-REQ-09 :** WHEN une personne crée, renomme ou supprime un dossier, le système shall mettre la liste à jour et garder les documents d’un dossier supprimé.
 - **E02-REQ-10 :** WHEN une personne range un document, le système shall l’afficher dans le dossier choisi et dans aucun autre.
+- **E02-REQ-11 :** WHEN une personne remplace le fichier d’un document, le système shall garder son nom, son dossier et son adresse, remplacer son texte et afficher la date de mise à jour.
+- **E02-REQ-12 :** IF le nouveau fichier est refusé ou illisible, THEN le système shall l’expliquer et garder l’ancienne version intacte.
+- **E02-REQ-13 :** Le projet shall fournir le corpus fictif validé en fichiers `.txt`, `.md` et PDF texte, sans vecteurs.
 
 ## Story Coverage Matrix
 | Story | Slice | Requirements Covered | Binding Invariants | OKRs Moved |
@@ -45,13 +48,15 @@ Les ressources utiles sont visibles et consultables par les personnes connectée
 | E02-S5 | Retirer avec confirmation | 07–08 | INV-1, INV-RES-1 | OKR-2 |
 | E02-S6 | Gérer des dossiers | 09 | INV-1, INV-RES-1 | OKR-2 |
 | E02-S7 | Ranger un document | 10 | INV-1, INV-RES-1 | OKR-2 |
+| E02-S8 | Mettre à jour un document | 11–12 | INV-1, INV-RES-1 | OKR-2 |
+| E02-S9 | Préparer le jeu de démonstration | 13 | INV-RES-1 | OKR-2 |
 
 ## Done when
 - Les formats `.txt`, `.md` et PDF texte sont ajoutables et consultables.
-- Le renommage et le retrait sont visibles dans l’interface.
+- Le renommage, la mise à jour et le retrait sont visibles dans l’interface.
 
 ## Boundaries
-- Non-goal : OCR, sous-dossiers et catégories. Les actions d’organisation sont renommer, retirer et ranger dans un dossier.
+- Non-goal : OCR, sous-dossiers et catégories. Les actions d’organisation sont renommer, retirer et ranger dans un dossier. Mettre à jour remplace le fichier ; les versions précédentes ne sont pas conservées.
 
 ## References
 - prd — `_bmad-output/nexamind-ai/prd-nexamind-ai.md`, CAP-2

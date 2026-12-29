@@ -109,3 +109,35 @@ after = [6]
 hitl = false
 risk = "low"
 refine = true
+
+[[entry]]
+id = 8
+type = "story"
+title = "Mettre à jour un document"
+description = "En tant qu’utilisateur connecté, je veux remplacer le fichier d’un document par une nouvelle version afin de garder mes ressources à jour."
+verify = "Un document garde son nom, son dossier et son adresse quand son fichier est remplacé, et sa date de mise à jour s’affiche ; le nouveau texte remplace l’ancien dans la recherche par mots ; un fichier refusé ou illisible est expliqué et laisse l’ancienne version intacte ; un autre compte ne peut pas mettre à jour ce document."
+covers = ["E02-REQ-11", "E02-REQ-12"]
+okrs = ["OKR-2"]
+invariants = ["INV-1", "INV-RES-1"]
+context = ["docs/DESIGN.md", "docs/EXPERIENCE.md", "docs/architecture-technique.md"]
+references = ["design — docs/EXPERIENCE.md", "architecture — docs/architecture-technique.md (AD-1, AD-3)"]
+after = [7]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 9
+type = "story"
+title = "Préparer le jeu de démonstration"
+description = "En tant que responsable du MVP, je veux des documents fictifs prêts à ajouter afin de montrer et vérifier l’application sans données réelles."
+verify = "Les cinq documents fictifs validés existent en fichiers dans les trois formats acceptés, avec les textes de preuve inchangés ; chacun peut être ajouté et son texte est lisible ; le jeu ne contient aucun vecteur et ne répond pas aux cinq questions sans réponse ; un fichier d’essai illisible permet de vérifier le refus."
+covers = ["E02-REQ-13"]
+okrs = ["OKR-2"]
+invariants = ["INV-1", "INV-RES-1"]
+context = ["docs/jeu-essai-rag.md"]
+references = ["design — docs/EXPERIENCE.md", "architecture — docs/architecture-technique.md (AD-1, AD-3)"]
+after = [8]
+hitl = false
+risk = "low"
+refine = true

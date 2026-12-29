@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { NO_FOLDER, selectFolder, type Folder } from "@/lib/folders";
 import { requireAuthenticatedClient } from "@/lib/supabase/server";
-import { type FiledResource, getResourceType } from "@/lib/resources";
+import { type FiledResource, getResourceDate, getResourceType } from "@/lib/resources";
 import { FolderActions, MoveButton, NewFolderButton } from "./folder-controls";
 import { ResourceActions } from "./resource-actions";
 import { ResourceStatusBadge } from "./resource-status";
@@ -16,7 +16,7 @@ export default async function ResourcesPage({ searchParams }: { searchParams: Pr
   const requested = (Array.isArray(dossier) ? dossier[0] : dossier) || undefined;
   const supabase = await requireAuthenticatedClient(requested ? `/ressources?dossier=${encodeURIComponent(requested)}` : "/ressources");
   const [resourceQuery, folderQuery] = await Promise.all([
-    supabase.from("resources").select("id,name,status,indexed,created_at,folder_id").order("created_at", { ascending: false }),
+    supabase.from("resources").select("id,name,status,indexed,created_at,updated_at,folder_id").order("created_at", { ascending: false }),
     supabase.from("folders").select("id,name").order("name"),
   ]);
   const error = resourceQuery.error ?? folderQuery.error;
@@ -45,7 +45,7 @@ export default async function ResourcesPage({ searchParams }: { searchParams: Pr
             : resources.length === 0 ? <div className="state-card"><span className="empty-icon">▤</span><h3>{folder ? "Ce dossier est vide" : "Tous vos documents sont rangés"}</h3><p>{folder ? "Ajoutez un fichier ci-dessus, ou utilisez « Ranger » sur un document existant." : "Les documents sans dossier apparaîtront ici."}</p></div>
             : <div className="resource-list">{resources.map((resource) => <div className="resource-row" key={resource.id}>
               <span className="resource-file-icon">{resource.name.split(".").pop()?.toUpperCase()}</span>
-              <span className="resource-name"><Link href={`/ressources/${resource.id}`}>{resource.name}</Link><small>{getResourceType(resource.name)} · Ajouté le {new Date(resource.created_at).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}{!requested && resource.folder_id && ` · ${folderNames.get(resource.folder_id)}`}</small></span>
+              <span className="resource-name"><Link href={`/ressources/${resource.id}`}>{resource.name}</Link><small>{getResourceType(resource.name)} · {getResourceDate(resource)}{!requested && resource.folder_id && ` · ${folderNames.get(resource.folder_id)}`}</small></span>
               <ResourceStatusBadge resource={resource} />
               <ResourceActions id={resource.id} name={resource.name}><MoveButton id={resource.id} name={resource.name} folderId={resource.folder_id} folders={folders} /></ResourceActions>
             </div>)}</div>}

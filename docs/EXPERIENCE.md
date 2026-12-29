@@ -37,7 +37,7 @@ Accueil ou Ressources → ouvrir la recherche documentaire → saisir un mot, un
 
 Accueil ou Ressources → sélectionner ou déposer un `.txt`, `.md` ou PDF texte → vérifier le nom → confirmer l’ajout → voir l’état « En cours » → voir « Prêt » → consulter, renommer ou retirer le document depuis sa ligne ou son détail.
 
-Les PDF scannés ne sont pas pris en charge dans le MVP. En cas d’échec, expliquer le format attendu et permettre de réessayer. « Organiser » signifie renommer, retirer et ranger dans des dossiers à un seul niveau (décision du 29 décembre 2026) ; les sous-dossiers et les catégories restent hors périmètre.
+Les PDF scannés ne sont pas pris en charge dans le MVP. En cas d’échec, expliquer le format attendu et permettre de réessayer. « Organiser » signifie renommer, retirer et ranger dans des dossiers à un seul niveau (décision du 29 décembre 2026) ; les sous-dossiers et les catégories restent hors périmètre. « Mettre à jour » remplace le fichier d’un document en gardant son nom et son dossier ; l’ancienne version est supprimée.
 
 ### 4. Résumer un document
 
@@ -99,7 +99,7 @@ Maquette : [recherche.html](maquettes/recherche.html).
 
 - Titre « Vos ressources », explication indiquant qu’elles alimentent les recherches et les réponses.
 - Action « Ajouter un document » et formats `.txt`, `.md`, PDF texte.
-- Liste avec nom, type, date d’ajout et état (« En cours », « Prêt », « Échec ») ; actions pour ouvrir, renommer et retirer.
+- Liste avec nom, type, date d’ajout et état (« En cours », « Prêt », « Échec ») ; actions pour ouvrir, ranger, mettre à jour, renommer et retirer. Après une mise à jour, la date affichée devient « Mis à jour le ».
 - Dossiers : « Tous les documents », « Sans dossier », puis chaque dossier avec son nombre de documents. Supprimer un dossier garde ses documents.
 - Après sélection d’un fichier, montrer son nom et proposer « Ajouter à l’espace » ou « Annuler ».
 - Ouvrir une ressource pour consulter son contenu et choisir « Résumer ».

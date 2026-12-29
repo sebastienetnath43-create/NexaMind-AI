@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { buildResourceName, getResourceMimeType, getResourceValidationError, isResourceId, MAX_RESOURCE_SIZE } from "@/lib/resources";
+import { buildResourceName, getResourceDate, getResourceMimeType, getResourceValidationError, isResourceId, MAX_RESOURCE_SIZE } from "@/lib/resources";
 
 test.each(["note.txt", "guide.MD", "dossier.pdf"])("accepte %s", async (name) => {
   expect(await getResourceValidationError(new File(["Bonjour"], name))).toBeNull();
@@ -30,4 +30,10 @@ test.each(["", "   ", ".pdf", "a\nb", "x".repeat(252)])("refuse le nom %j", (inp
 test("reconnaît un identifiant de ressource", () => {
   expect(isResourceId("00000000-0000-0000-0000-00000000000a")).toBe(true);
   expect(isResourceId("abc")).toBe(false);
+});
+
+test("affiche la date de mise à jour quand le fichier a été remplacé", () => {
+  const created_at = "2026-12-28T12:00:00Z";
+  expect(getResourceDate({ created_at, updated_at: null })).toBe("Ajouté le 28 décembre 2026");
+  expect(getResourceDate({ created_at, updated_at: "2026-12-29T12:00:00Z" })).toBe("Mis à jour le 29 décembre 2026");
 });

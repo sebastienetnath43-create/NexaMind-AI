@@ -68,6 +68,8 @@ flowchart TD
 
 **Traitement d’un document :** le serveur vérifie le compte et autorise un envoi limité vers Storage; le navigateur y envoie le fichier. Le serveur vérifie ensuite le format et la taille, extrait le texte, le découpe en passages, demande leurs vecteurs à Gemini et enregistre le texte et les vecteurs dans PostgreSQL. L’état passe à « prêt » après ces opérations. En cas d’échec, l’état devient « échec » et l’utilisateur peut relancer le traitement.
 
+**Mise à jour d’un document :** le navigateur envoie le nouveau fichier à une nouvelle adresse de Storage. Le serveur en extrait le texte, puis remplace en une seule écriture le texte et l’adresse du fichier ; l’ancien fichier est supprimé ensuite. Si le nouveau fichier est illisible, il est supprimé et l’ancienne version reste en place. Les passages sont recréés sans vecteurs : le document repasse à « À indexer ». Les recherches passées gardent leurs extraits.
+
 **Traitement d’une question :** le serveur vérifie la session, transforme la question en vecteur avec Gemini, cherche les passages autorisés dans pgvector, puis transmet à Gemini uniquement ces passages. Il enregistre question, réponse et références de sources dans PostgreSQL. Si le score de recherche est inférieur à un seuil à régler lors des essais, il renvoie le message « information non trouvée » sans demander une réponse libre à Gemini.
 
 **Recherche de ressources :** le serveur lance la recherche par mots et la recherche par sens dans PostgreSQL; il combine et classe les résultats avant de renvoyer les titres et extraits. Cela couvre les requêtes exactes comme les formulations différentes qui ont un sens proche.
@@ -105,7 +107,7 @@ Les parcours « retrouver une réponse », « rechercher », « ajouter une ress
 | Profil | Nom d’affichage fourni à l’inscription et associé au compte. | Sert à personnaliser l’accueil; l’identité de connexion reste gérée par Supabase Auth. |
 | Espace | Propriétaire et date de création. | Un compte possède un seul espace, créé à l’inscription ; un espace contient ses ressources. |
 | Dossier | Nom, unique dans l’espace, et date de création. | Un dossier appartient à un espace et contient des ressources ; une ressource est dans un dossier au plus. Supprimer un dossier garde ses ressources. |
-| Ressource | Nom, format, chemin Storage, état (`en cours`, `prête`, `échec`), dates et compte ayant ajouté le fichier. | Une ressource contient plusieurs passages. |
+| Ressource | Nom, format, chemin Storage, état (`en cours`, `prête`, `échec`), dates d’ajout et de mise à jour, et compte ayant ajouté le fichier. | Une ressource contient plusieurs passages. |
 | Passage | Texte extrait, position dans le document et vecteur pgvector. | Chaque passage appartient à une ressource et peut être cité par plusieurs réponses. |
 | Conversation | Titre et dates de création/mise à jour. | Une conversation appartient à un compte et contient plusieurs messages. |
 | Message | Rôle (`utilisateur` ou `assistant`), texte et date. | Un message appartient à une conversation; une réponse assistant peut avoir plusieurs sources. |

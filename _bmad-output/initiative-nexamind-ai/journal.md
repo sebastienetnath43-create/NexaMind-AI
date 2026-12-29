@@ -2,6 +2,14 @@
 
 Une entrée par lot validé, la plus récente en premier. Le détail est dans les fichiers `sprint-0X-suivi.md` ; les lots antérieurs au 29 décembre 2026 au soir sont dans ces suivis et dans l’historique Git.
 
+## 2026-12-29 — Mise à jour des documents et jeu de démonstration
+
+- **Fait :** remplacer le fichier d’un document en gardant son nom, son dossier et son historique (E02-S8) ; corpus fictif en fichiers TXT, Markdown et PDF dans `docs/jeu-demo` (E02-S9). L’epic E02 est terminée.
+- **Base de données :** `20261229233000_resource_updates.sql` exécutée par le demandeur.
+- **Vérifié :** 188 tests, lint, types et build réussis ; lot validé par le demandeur (confirmation globale).
+- **Décisions :** les versions précédentes ne sont pas conservées ; un document mis à jour repasse à « À indexer » ; 30 stories au lieu de 28.
+- **Suite :** assistant IA (sprints 7 et 8), à la séquence 9 ; y fermer aussi le cas rare d’un remplacement pendant l’enregistrement des vecteurs.
+
 ## 2026-12-29 — Dossiers
 
 - **Fait :** créer, renommer et supprimer des dossiers ; ranger un document ; filtrer la liste par dossier (E02-S6 et E02-S7).

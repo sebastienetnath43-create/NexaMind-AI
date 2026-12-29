@@ -89,3 +89,25 @@ Confirmation globale : « J’ai testé et c’est bon. » Le détail de chaque 
 - Créer un dossier, y ranger un document, puis ouvrir le dossier.
 - Supprimer le dossier : le document reste dans « Sans dossier ».
 - Avec un second compte : aucun dossier visible. Non confirmé séparément ; ce cas est couvert par le test d’isolation.
+
+## Mise à jour — mise à jour des documents et jeu de démonstration (2026-12-29)
+
+**État : terminée ; lot validé par le demandeur le 2026-12-29. L’epic E02 est terminée (S1 à S9).** Plan : [plan-mise-a-jour-document.md](plan-mise-a-jour-document.md).
+
+| Story | État | Fichiers |
+|---|---|---|
+| E02-S8 — Mettre à jour un document | Codée | `supabase/migrations/20261229233000_resource_updates.sql`, `ressources/replace-action.ts`, `ressources/replace-button.tsx`, `ressources/upload-file.ts`, `src/lib/resources.ts` |
+| E02-S9 — Préparer le jeu de démonstration | Codée | `docs/jeu-demo/`, `tests/demo-corpus.test.ts` |
+
+- Aucune nouvelle table : la migration ajoute la date de mise à jour aux ressources. L’isolation de cette colonne et du texte remplacé est testée dans `tests/resource-updates-migration.test.ts`.
+- Aucune nouvelle fonction d’indexation, de recherche ou d’assistant. Un document mis à jour passe à « À indexer ».
+
+### Vérifications réalisées
+
+- Tests (188), lint, types et build réussis.
+- Parcours dans Edge avec un faux Supabase local : format refusé, PDF illisible, remplacement, réparation d’un document en échec, session expirée ; liste sans débordement à 375 px.
+
+### Validation du demandeur (2026-12-29)
+
+- [x] `20261229233000_resource_updates.sql` exécutée sur le vrai Supabase.
+- [x] Lot validé (confirmation globale). Le détail de chaque essai n’a pas été précisé ; la liste proposée était : ajouter le corpus, mettre à jour D2 avec la version 2, refuser `pdf-illisible.pdf`, remettre D2 d’origine.

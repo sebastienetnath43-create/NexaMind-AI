@@ -14,6 +14,7 @@ export type IndexResult = { ok: true; remaining: number } | { ok: false; error: 
 /** Environ 14 000 tokens : l'offre gratuite de Gemini limite le nombre de tokens par minute. */
 const INDEX_BATCH_SIZE = 20;
 const NOT_FOUND = "Cette ressource n’existe plus. Revenez à la liste.";
+const CHANGED = "Ce document a été modifié ou retiré entre-temps. Rechargez la page.";
 const UNAVAILABLE = "Le service n’a pas répondu. Réessayez dans un instant.";
 
 function failure(error: string) {
@@ -41,12 +42,12 @@ export async function prepareResource(id: string): Promise<ActionResult> {
     if (downloadError) throw downloadError;
 
     const content = await extractDocumentText(resource.name, new Uint8Array(await file.arrayBuffer()));
-    const { data: saved, error: saveError } = await admin.from("resources").update({ status: "ready", content }).eq("id", id).select("id").maybeSingle();
+    const { data: saved, error: saveError } = await admin.from("resources").update({ status: "ready", content }).eq("id", id).eq("storage_path", resource.storage_path).select("id").maybeSingle();
     if (saveError) throw saveError;
-    return saved ? { ok: true } : failure(NOT_FOUND);
+    return saved ? { ok: true } : failure(CHANGED);
   } catch (caught) {
     // Ne pas écraser un succès obtenu entre-temps par une autre tentative.
-    await admin.from("resources").update({ status: "failed" }).eq("id", id).neq("status", "ready");
+    await admin.from("resources").update({ status: "failed" }).eq("id", id).eq("storage_path", resource.storage_path).neq("status", "ready");
     if (caught instanceof DocumentTextError) return failure(caught.message);
     console.error("Préparation du document impossible", caught);
     return failure("La préparation du document n’a pas abouti. Réessayez dans un instant.");
@@ -59,7 +60,7 @@ export async function indexResource(id: string): Promise<IndexResult> {
   if (!isResourceId(id)) return failure(NOT_FOUND);
 
   // Lu avec les droits de la personne : un autre compte ne trouve pas ce document.
-  const { data: resource, error } = await supabase.from("resources").select("status,indexed").eq("id", id).maybeSingle();
+  const { data: resource, error } = await supabase.from("resources").select("status,indexed,storage_path").eq("id", id).maybeSingle();
   if (error) return failure(UNAVAILABLE);
   if (!resource) return failure(NOT_FOUND);
   if (resource.indexed) return { ok: true, remaining: 0 };
@@ -80,6 +81,10 @@ export async function indexResource(id: string): Promise<IndexResult> {
 
   try {
     const vectors = passages.length ? await embedTexts(passages.map((passage) => passage.content), "RETRIEVAL_DOCUMENT") : [];
+    // Le fichier a pu être remplacé pendant le calcul : ne pas associer ces vecteurs au nouveau texte.
+    const { data: latest, error: latestError } = await supabase.from("resources").select("storage_path").eq("id", id).maybeSingle();
+    if (latestError) throw latestError;
+    if (latest?.storage_path !== resource.storage_path) return failure(CHANGED);
     const { data: remaining, error: saveError } = await admin.rpc("save_passage_embeddings", {
       target_resource: id,
       embeddings: passages.map((passage, index) => ({ position: passage.position, embedding: vectors[index] })),
