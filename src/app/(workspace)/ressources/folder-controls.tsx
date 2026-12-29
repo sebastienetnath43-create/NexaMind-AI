@@ -35,13 +35,13 @@ function FolderNameDialog({ trigger, triggerClass, title, initial = "", submit, 
 
   return <>
     <button className={triggerClass} type="button" onClick={open}>{trigger}</button>
-    <dialog className="dialog" ref={dialog} aria-labelledby={`${id}-title`}>
+    <dialog className="dialog" ref={dialog} aria-labelledby={`${id}-title`} onCancel={(event) => { if (pending) event.preventDefault(); }}>
       <form onSubmit={save} noValidate>
         <h2 id={`${id}-title`}>{title}</h2>
         <div className="form-field"><label htmlFor={`${id}-name`}>Nom du dossier</label><input id={`${id}-name`} value={name} maxLength={MAX_FOLDER_NAME} onChange={(event) => setName(event.target.value)} autoComplete="off" /></div>
         {error && <p className="form-message form-error" role="alert">{error}</p>}
         <div className="dialog-actions">
-          <button className="button button-secondary" type="button" onClick={() => dialog.current?.close()}>Annuler</button>
+          <button className="button button-secondary" type="button" onClick={() => dialog.current?.close()} disabled={pending}>Annuler</button>
           <button className="button button-primary" type="submit" disabled={pending}>{pending ? "Enregistrement…" : submit}</button>
         </div>
       </form>
@@ -72,12 +72,12 @@ export function FolderActions({ folder, count }: { folder: Folder; count: number
   return <div className="resource-actions">
     <FolderNameDialog trigger="Renommer le dossier" triggerClass="text-button" title="Renommer le dossier" initial={folder.name} submit="Enregistrer" done="Le dossier a été renommé." action={(name) => renameFolder(folder.id, name)} />
     <button className="text-button text-button-danger" type="button" onClick={() => { setError(""); dialog.current?.showModal(); }}>Supprimer le dossier</button>
-    <dialog className="dialog" ref={dialog} aria-labelledby={`${id}-remove`}>
+    <dialog className="dialog" ref={dialog} aria-labelledby={`${id}-remove`} onCancel={(event) => { if (pending) event.preventDefault(); }}>
       <h2 id={`${id}-remove`}>Supprimer ce dossier ?</h2>
       <p>{count === 0 ? `« ${folder.name} » est vide.` : `Vos documents ne seront pas supprimés : ${count === 1 ? "celui de" : `les ${count} de`} « ${folder.name} » ${count === 1 ? "ira" : "iront"} dans « Sans dossier ».`}</p>
       {error && <p className="form-message form-error" role="alert">{error}</p>}
       <div className="dialog-actions">
-        <button className="button button-secondary" type="button" onClick={() => dialog.current?.close()}>Annuler</button>
+        <button className="button button-secondary" type="button" onClick={() => dialog.current?.close()} disabled={pending}>Annuler</button>
         <button className="button button-danger" type="button" onClick={remove} disabled={pending}>{pending ? "Suppression…" : "Confirmer la suppression"}</button>
       </div>
     </dialog>
@@ -110,7 +110,7 @@ export function MoveButton({ id, name, folderId, folders }: { id: string; name: 
 
   return <>
     <button className="text-button" type="button" onClick={open} aria-label={`Ranger ${name}`}>Ranger</button>
-    <dialog className="dialog" ref={dialog} aria-labelledby={`${fieldId}-move`}>
+    <dialog className="dialog" ref={dialog} aria-labelledby={`${fieldId}-move`} onCancel={(event) => { if (pending) event.preventDefault(); }}>
       <form onSubmit={move}>
         <h2 id={`${fieldId}-move`}>Ranger le document</h2>
         <p>{folders.length ? `Choisissez où ranger « ${name} ».` : "Vous n’avez pas encore de dossier. Créez-en un avec « Nouveau dossier »."}</p>
@@ -120,7 +120,7 @@ export function MoveButton({ id, name, folderId, folders }: { id: string; name: 
         </select></div>}
         {error && <p className="form-message form-error" role="alert">{error}</p>}
         <div className="dialog-actions">
-          <button className="button button-secondary" type="button" onClick={() => dialog.current?.close()}>{folders.length ? "Annuler" : "Fermer"}</button>
+          <button className="button button-secondary" type="button" onClick={() => dialog.current?.close()} disabled={pending}>{folders.length ? "Annuler" : "Fermer"}</button>
           {folders.length > 0 && <button className="button button-primary" type="submit" disabled={pending || target === (folderId ?? "")}>{pending ? "Rangement…" : "Ranger ici"}</button>}
         </div>
       </form>

@@ -55,7 +55,7 @@ export function ResourceActions({ id, name, returnToList = false, children }: { 
     <button className="text-button" type="button" onClick={openRename} aria-label={`Renommer ${name}`}>Renommer</button>
     <button className="text-button text-button-danger" type="button" onClick={openRemove} aria-label={`Retirer ${name}`}>Retirer</button>
 
-    <dialog className="dialog" ref={renameDialog} aria-labelledby={`${fieldId}-rename`}>
+    <dialog className="dialog" ref={renameDialog} aria-labelledby={`${fieldId}-rename`} onCancel={(event) => { if (pending) event.preventDefault(); }}>
       <form onSubmit={rename} noValidate>
         <h2 id={`${fieldId}-rename`}>Renommer le document</h2>
         <div className="form-field">
@@ -64,18 +64,18 @@ export function ResourceActions({ id, name, returnToList = false, children }: { 
         </div>
         {error && <p className="form-message form-error" role="alert">{error}</p>}
         <div className="dialog-actions">
-          <button className="button button-secondary" type="button" onClick={() => renameDialog.current?.close()}>Annuler</button>
+          <button className="button button-secondary" type="button" onClick={() => renameDialog.current?.close()} disabled={pending}>Annuler</button>
           <button className="button button-primary" type="submit" disabled={pending}>{pending ? "Enregistrement…" : "Enregistrer"}</button>
         </div>
       </form>
     </dialog>
 
-    <dialog className="dialog" ref={removeDialog} aria-labelledby={`${fieldId}-remove`}>
+    <dialog className="dialog" ref={removeDialog} aria-labelledby={`${fieldId}-remove`} onCancel={(event) => { if (pending) event.preventDefault(); }}>
       <h2 id={`${fieldId}-remove`}>Retirer ce document ?</h2>
       <p>« {name} » sera supprimé de votre espace. Cette action est définitive ; seul son nom restera dans vos anciennes recherches.</p>
       {error && <p className="form-message form-error" role="alert">{error}</p>}
       <div className="dialog-actions">
-        <button className="button button-secondary" type="button" onClick={() => removeDialog.current?.close()}>Annuler</button>
+        <button className="button button-secondary" type="button" onClick={() => removeDialog.current?.close()} disabled={pending}>Annuler</button>
         <button className="button button-danger" type="button" onClick={remove} disabled={pending}>{pending ? "Retrait en cours…" : "Retirer le document"}</button>
       </div>
     </dialog>
