@@ -3,7 +3,7 @@ title: 'Corriger les défauts trouvés à la relecture du commit 4cf8ec9'
 type: bugfix
 ticket: ''
 created: '2026-12-29'
-status: built
+status: done
 baseline_revision: '4cf8ec917be8527adcfb9872678316f3df98979d'
 route: 'full'
 route_source: auto

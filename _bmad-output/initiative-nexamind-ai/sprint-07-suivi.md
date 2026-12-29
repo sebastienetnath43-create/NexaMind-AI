@@ -62,7 +62,7 @@ Vérifié par le demandeur sur le vrai Supabase :
 
 ## Corrections après relecture indépendante — 2026-12-29
 
-**État : terminé et essayé par le demandeur le 2026-12-29, sauf le PDF avec un tableau.**
+**État : terminé et validé par le demandeur le 2026-12-29.** Le PDF avec un tableau n’a pas été essayé sur le vrai Supabase.
 
 Une relecture du commit 4cf8ec9, faite après sa validation, a trouvé 10 défauts. Deux plans les traitent, chacun relu à son tour : `plan-corrections-relecture-pdf-delais.md` et `plan-echec-indexation-visible.md`.
 

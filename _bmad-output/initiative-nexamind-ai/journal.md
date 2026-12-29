@@ -6,7 +6,7 @@ Une entrée par lot validé, la plus récente en premier. Le détail est dans le
 
 - **Fait :** PDF avec tableaux ou blocs côte à côte mieux lus, délais conformes, échec d’indexation visible après un rechargement.
 - **Base de données :** `20261231120000_index_failures.sql` exécutée par le demandeur.
-- **Vérifié :** 393 tests, lint, types et build réussis ; deux relectures indépendantes triées. Migration exécutée, échec et reprise de l’indexation essayés par le demandeur ; PDF avec tableau non essayé sur le vrai Supabase.
+- **Vérifié :** 393 tests, lint, types et build réussis ; deux relectures indépendantes triées. Migration exécutée, échec et reprise de l’indexation essayés par le demandeur ; PDF avec tableau non essayé sur le vrai Supabase. Lot validé par le demandeur.
 - **Suite :** mise en ligne (séquence 12), puis mesure de qualité (E04-S10, séquence 13).
 
 ## 2026-12-29 — Lecture des PDF et chargements bloqués
