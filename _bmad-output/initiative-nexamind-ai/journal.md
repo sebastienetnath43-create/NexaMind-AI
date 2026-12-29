@@ -2,6 +2,15 @@
 
 Une entrée par lot validé, la plus récente en premier. Le détail est dans les fichiers `sprint-0X-suivi.md` ; les lots antérieurs au 29 décembre 2026 au soir sont dans ces suivis et dans l’historique Git.
 
+## 2026-12-29 — Lecture des PDF et chargements bloqués
+
+- **Fait :** texte des PDF remis dans l’ordre de la page (affiches et colonnes), bouton « Voir le PDF d’origine », fin des chargements sans réponse. Aucune nouvelle story : toujours 29 sur 30.
+- **Base de données :** aucune migration.
+- **Vérifié :** 358 tests, lint, types et build réussis ; extrait de `Sécheresse_hivernale.pdf`, PDF d’origine et coupure du Wi-Fi essayés par le demandeur, tous conformes.
+- **Décisions :** l’application affiche le texte d’un PDF, sans sa mise en page ; une demande à Supabase est abandonnée après 10 secondes, 60 pour un fichier.
+- **À savoir :** un PDF déjà ajouté garde son ancien texte jusqu’à sa mise à jour.
+- **Suite :** mise en ligne (séquence 12), puis mesure de qualité (E04-S10, séquence 13).
+
 ## 2026-12-29 — Conversations, résumé et démonstration
 
 - **Fait :** poursuivre une conversation et la retrouver dans l’historique (E04-S6), résumer un document (E04-S7), charger les cinq documents fictifs avec un bouton (suite d’E02-S9), retrouver un document nommé dans une question. 29 stories sur 30.

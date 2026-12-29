@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { getSupabaseEnv, hasSupabaseEnv } from "@/lib/supabase/env";
+import { timedFetch } from "@/lib/supabase/timed-fetch";
 
 const PROTECTED_PATHS = ["/espace", "/ressources", "/recherche", "/assistant", "/historique"];
 
@@ -17,6 +18,7 @@ export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
 
   const supabase = createServerClient(url, publishableKey, {
+    global: { fetch: timedFetch },
     cookies: {
       getAll() {
         return request.cookies.getAll();

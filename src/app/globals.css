@@ -181,6 +181,8 @@ h1,h2,h3 { font-weight: 700; }
 .resource-content { padding: 23px; background: #fff; border: 1px solid var(--line); border-radius: 13px; }
 .resource-content h2 { margin: 13px 0 8px; font-size: 17px; }
 .resource-content p { max-width: 700px; color: #45536c; font-size: 14px; line-height: 1.7; }
+.original-file { margin-bottom: 18px; padding-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid var(--line); }
+.resource-content .original-file p { flex: 1 1 260px; margin: 0; font-size: 13px; }
 .resource-content pre { overflow-wrap: anywhere; white-space: pre-wrap; font: inherit; line-height: 1.7; }
 .resource-name a { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 700; text-decoration: none; }
 .resource-name a:hover { color: var(--blue); }
@@ -326,3 +328,7 @@ h1,h2,h3 { font-weight: 700; }
   .auth-card { padding: 26px 21px; }
 }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+
+/* Aide affichée quand un chargement dure plus de 15 secondes. */
+.slow-loading { animation: slow-loading 1ms 15s backwards; }
+@keyframes slow-loading { from, to { visibility: hidden; height: 0; overflow: hidden; } }

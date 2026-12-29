@@ -38,8 +38,28 @@ Reste après ce lot : E04-S10 (mesure de qualité, séquence 13) et la mise en l
 
 Le demandeur confirme : « J’ai fait les tests de 1 à 6. Tout est bon. » La coupure pendant une question est aussi montrée par ses captures : question gardée, puis un seul échange après « Réessayer ».
 
+## Corrections — 2026-12-29
+
+**État : terminé, essayé et validé par le demandeur le 2026-12-29.** Aucune migration.
+
+| Observation | Correction | Fichiers |
+|---|---|---|
+| Page restée sur « Chargement de votre espace… » (E03-S2, E05-S2) | Une demande à Supabase sans réponse est abandonnée après 10 secondes (60 pour un fichier) ; l’écran propose de réessayer. Après 15 secondes d’attente, l’écran de chargement propose de recharger la page. | `src/lib/supabase/timed-fetch.ts`, `workspace-loading.tsx` |
+| Extrait de PDF qui mélange deux phrases (E04-S1) | Les blocs enregistrés sans suivre leur place, comme dans une affiche, sont relus de haut en bas ; les colonnes enregistrées ligne par ligne sont remises dans l’ordre. | `src/lib/pdf-columns.ts`, `src/lib/document-text.ts` |
+| La mise en page d’un PDF n’est pas visible dans l’application (E02-S3) | Bouton « Voir le PDF d’origine », qui ouvre le fichier dans un nouvel onglet par un lien temporaire de 5 minutes, et phrase expliquant la limite du texte affiché. | `ressources/[id]/original/route.ts`, `ressources/[id]/page.tsx` |
+
+- Chargement : défaut reproduit avec un faux Supabase muet (toujours bloqué après 45 secondes), puis corrigé (réponse en 10 secondes). C’est la cause probable de l’observation, sans preuve que ce soit celle du jour.
+- PDF : dans `Sécheresse_hivernale.pdf`, indiqué par le demandeur, « 64 % » est enregistré avant le titre placé au-dessus, ce qui coupait la phrase. La première correction (colonnes) ne traitait pas ce cas ; la seconde le corrige, vérifiée en lisant ce fichier. `bulletin-deux-colonnes.pdf` sert d’essai pour les colonnes.
+- Un document déjà ajouté garde son ancien texte : utiliser « Mettre à jour » avec le même fichier, puis l’indexer.
+- 358 tests, lint, types et build réussis. Aucun appel à Gemini.
+
+Vérifié par le demandeur sur le vrai Supabase :
+
+- [x] Couper le Wi-Fi, ouvrir l’historique : un message remplace le chargement, puis la page revient avec le Wi-Fi.
+- [x] Ajouter `bulletin-deux-colonnes.pdf` : la colonne de gauche est lue avant celle de droite.
+- [x] « Voir le PDF d’origine » ouvre le fichier avec ses deux colonnes.
+- [x] Mettre à jour `Sécheresse_hivernale.pdf` et relire l’extrait concerné.
+
 ## Observations encore ouvertes
 
-- Extrait de `Sécheresse_hivernale.pdf` qui mélange deux phrases : non traité.
-- Page restée une fois sur « Chargement de votre espace… » après une coupure du Wi-Fi : non reproduit, cause non établie.
 - Avant E04-S10, retirer `remboursements.txt` du compte de test : la mesure est prévue avec D1 à D5 seulement.

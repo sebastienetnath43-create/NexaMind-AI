@@ -104,6 +104,7 @@ Maquette : [recherche.html](maquettes/recherche.html).
 - Après sélection d’un fichier, montrer son nom et proposer « Ajouter à l’espace » ou « Annuler ».
 - Ouvrir une ressource pour consulter son contenu et choisir « Résumer ».
 - Détail : nom et contenu du document, état de préparation, action de résumé et retour à la liste. Une ressource pas encore prête explique qu’elle n’est pas encore disponible pour la recherche.
+- Pour un PDF, le détail montre le texte seul, le dit, et propose « Voir le PDF d’origine » dans un nouvel onglet.
 - Maquette du détail et du résumé : [detail-ressource.html](maquettes/detail-ressource.html).
 - État vide : dire qu’aucun document n’a encore été ajouté et donner une action claire.
 - « Charger la démonstration » ajoute cinq documents fictifs ; le bouton disparaît quand ils sont tous prêts.

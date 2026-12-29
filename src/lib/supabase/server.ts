@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getSafeInternalPath } from "@/lib/safe-path";
 import { getSupabaseEnv } from "@/lib/supabase/env";
+import { timedFetch } from "@/lib/supabase/timed-fetch";
 
 export async function createClient() {
   const cookieStore = await cookies();
@@ -14,6 +15,7 @@ export async function createClient() {
   await io();
 
   return createServerClient(url, publishableKey, {
+    global: { fetch: timedFetch },
     cookies: {
       getAll() {
         return cookieStore.getAll();
