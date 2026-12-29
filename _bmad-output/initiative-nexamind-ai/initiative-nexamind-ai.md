@@ -86,5 +86,6 @@ Un collaborateur connecté peut ajouter et retrouver des ressources, puis obteni
 - Decision: 2026-12-28 — le retrait confirmé supprime le fichier et ses passages/vecteurs ; les citations gardent titre/extrait avec indication de retrait et les anciens résultats sont indiqués indisponibles.
 - Decision: 2026-12-28 — le demandeur retient le découpage de `docs/epics.md` à 26 stories ; les tickets et plans BMAD doivent rester alignés sur cette liste.
 - Decision: 2026-12-29 — un espace privé par compte remplace l’espace commun de démonstration ; ressources, recherches et conversations sont privées.
+- Decision: 2026-12-29 — les dossiers, à un seul niveau, entrent dans le MVP ; ils remplacent la décision du 2026-12-28 qui les excluait et ajoutent E02-S6 et E02-S7 (28 stories).
 - Decision: 2026-12-28 — le jeu synthétique de 10 questions avec preuve et 5 questions sans réponse dans `docs/jeu-essai-rag.md` est validé par le demandeur ; aucun résultat n’est mesuré avant l’exécution sur une application construite.
 - Décision de découpage: les fonctions IA sont réunies dans le dernier epic E04, avec les sprints dans l’ordre préparation des données, recherche des passages, réponses et sources, puis qualité et garde-fous.

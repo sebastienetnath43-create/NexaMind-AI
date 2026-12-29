@@ -104,6 +104,7 @@ Les parcours « retrouver une réponse », « rechercher », « ajouter une ress
 | Compte | Identité et connexion; l’identifiant est fourni par Supabase Auth. | Un compte peut être auteur de plusieurs messages, recherches et ressources. Pour une ressource, l’auteur est une métadonnée d’audit ; il ne détermine pas les droits de lecture, modification ou retrait. |
 | Profil | Nom d’affichage fourni à l’inscription et associé au compte. | Sert à personnaliser l’accueil; l’identité de connexion reste gérée par Supabase Auth. |
 | Espace | Propriétaire et date de création. | Un compte possède un seul espace, créé à l’inscription ; un espace contient ses ressources. |
+| Dossier | Nom, unique dans l’espace, et date de création. | Un dossier appartient à un espace et contient des ressources ; une ressource est dans un dossier au plus. Supprimer un dossier garde ses ressources. |
 | Ressource | Nom, format, chemin Storage, état (`en cours`, `prête`, `échec`), dates et compte ayant ajouté le fichier. | Une ressource contient plusieurs passages. |
 | Passage | Texte extrait, position dans le document et vecteur pgvector. | Chaque passage appartient à une ressource et peut être cité par plusieurs réponses. |
 | Conversation | Titre et dates de création/mise à jour. | Une conversation appartient à un compte et contient plusieurs messages. |
@@ -119,6 +120,8 @@ erDiagram
   COMPTE ||--o{ RECHERCHE : effectue
   COMPTE ||--|| ESPACE : possède
   ESPACE ||--o{ RESSOURCE : contient
+  ESPACE ||--o{ DOSSIER : contient
+  DOSSIER |o--o{ RESSOURCE : range
   COMPTE ||--o{ RESSOURCE : auteur_audit
   RESSOURCE ||--o{ PASSAGE : contient
   MESSAGE ||--o{ SOURCE_REPONSE : cite
@@ -144,7 +147,7 @@ Les noms sont des concepts, pas une migration SQL prête à exécuter. Les types
 
 | Données / opérations | Session absente | Toute session valide | Propriétaire de l’historique seulement |
 |---|---|---|---|
-| Ressources, fichiers Storage, passages et vecteurs | Refus lecture/écriture | Ajout dans son propre espace | Lecture, renommage et retrait limités au propriétaire de l’espace |
+| Ressources, dossiers, fichiers Storage, passages et vecteurs | Refus lecture/écriture | Ajout dans son propre espace | Lecture, renommage et retrait limités au propriétaire de l’espace |
 | Recherches enregistrées | Refus lecture/écriture | Création autorisée pour le compte courant | Lecture, reprise et suppression limitées au compte courant |
 | Conversations et messages | Refus lecture/écriture | Création autorisée pour le compte courant | Lecture et poursuite limitées au compte courant |
 | Sources de réponses enregistrées | Refus | Pas d’accès direct non rattaché à une conversation | Visibles uniquement avec la conversation du propriétaire |

@@ -2,6 +2,14 @@
 
 Une entrée par lot validé, la plus récente en premier. Le détail est dans les fichiers `sprint-0X-suivi.md` ; les lots antérieurs au 29 décembre 2026 au soir sont dans ces suivis et dans l’historique Git.
 
+## 2026-12-29 — Dossiers
+
+- **Fait :** créer, renommer et supprimer des dossiers ; ranger un document ; filtrer la liste par dossier (E02-S6 et E02-S7).
+- **Base de données :** `20261229230000_folders.sql` exécutée par le demandeur.
+- **Vérifié :** 155 tests, lint, types et build réussis ; lot testé par le demandeur sur le vrai Supabase (confirmation globale).
+- **Décisions :** dossiers à un seul niveau ; supprimer un dossier garde ses documents ; 28 stories au lieu de 26.
+- **Suite :** assistant IA (sprints 7 et 8), à la séquence 9.
+
 ## 2026-12-29 — Finitions du parcours des ressources
 
 - **Fait :** zone de dépôt, refus expliqué dès la sélection, retour à la connexion si la session expire pendant un ajout, reprise du détail, confirmation après renommage et retrait.

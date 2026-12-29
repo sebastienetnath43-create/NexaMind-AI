@@ -16,5 +16,5 @@ Ce plan présente, en termes simples, ce qui sera réalisé et montré à la fin
 ## Récapitulatif
 
 - **Nombre total de sprints :** 8.
-- **Nombre total de stories :** 26.
+- **Nombre total de stories :** 28, dont E02-S6 et E02-S7 (dossiers), lot ajouté le 2026-12-29 après le sprint 4.
 - **Point restant avant E04-S10 :** exécuter le jeu synthétique validé dans `docs/jeu-essai-rag.md` sur une application construite. Les valeurs RAG par défaut ont été acceptées ; aucun résultat n’est mesuré à ce stade.

@@ -1,6 +1,6 @@
 # NexaMind AI — Epics, stories et sprints MVP
 
-**Découpage retenu par le demandeur le 28 décembre 2026.** Ce document définit la liste de référence de 26 stories, alignée avec les tickets BMAD et les plans de sprint. Les paramètres RAG et le jeu synthétique sont acceptés ; E04-S10 reste à exécuter sur une application construite. Il ne décrit pas de travail de développement effectué.
+**Découpage retenu par le demandeur le 28 décembre 2026.** Ce document définit la liste de référence de 28 stories (26 à l’origine, puis E02-S6 et E02-S7 pour les dossiers, ajoutées le 29 décembre 2026), alignée avec les tickets BMAD et les plans de sprint. Les paramètres RAG et le jeu synthétique sont acceptés ; E04-S10 reste à exécuter sur une application construite. Il ne décrit pas de travail de développement effectué.
 
 ## Comment lire ce document
 
@@ -48,6 +48,8 @@ Une personne connectée ajoute, consulte et organise des fichiers `.txt`, `.md` 
 | E02-S3 — Lire le détail d’une ressource · Sprint 2 | En tant qu’utilisateur connecté, je veux lire le contenu d’un document afin de vérifier ce que j’ai ajouté. | Un document prêt affiche son contenu ; un document encore en préparation ou en échec affiche son état et explique qu’il n’est pas disponible pour la recherche. |
 | E02-S4 — Renommer une ressource · Sprint 3 | En tant qu’utilisateur connecté, je veux renommer un document afin de reconnaître son contenu dans la liste. | Un nouveau nom valide apparaît dans la liste et le détail ; un nom refusé est expliqué et peut être corrigé. |
 | E02-S5 — Retirer une ressource · Sprint 3 | En tant qu’utilisateur connecté, je veux retirer un document avec confirmation afin d’enlever une ressource devenue inutile. | Confirmer supprime le fichier et ses passages/vecteurs ; annuler garde la ressource ; les citations historiques gardent leur extrait avec une indication de retrait et les anciens résultats sont signalés indisponibles. |
+| E02-S6 — Gérer des dossiers · Ajout du 29 décembre 2026 | En tant qu’utilisateur connecté, je veux créer, renommer et supprimer des dossiers afin d’organiser mon espace. | Un nouveau dossier apparaît avec son nombre de documents ; un nom vide, trop long ou déjà pris est expliqué ; supprimer un dossier demande confirmation et garde ses documents dans « Sans dossier » ; un autre compte ne voit pas ces dossiers. |
+| E02-S7 — Ranger un document · Ajout du 29 décembre 2026 | En tant qu’utilisateur connecté, je veux ranger un document dans un dossier afin de le retrouver plus vite. | Un document peut être rangé, déplacé ou sorti d’un dossier depuis la liste et le détail ; ouvrir un dossier ne montre que ses documents ; un document ajouté depuis un dossier ouvert y est rangé ; un dossier supprimé affiche une explication. |
 
 ### E03 — Recherche standard
 
@@ -101,7 +103,7 @@ Dernier epic : l’application prépare les ressources, recherche les passages u
 
 ## Couverture du PRD
 
-**Total du découpage : 8 sprints et 26 stories.** Chaque sprint contient de 3 à 5 stories. Les quatre premiers sprints livrent les fonctions standard sans IA ; les quatre suivants portent sur la préparation des ressources, la recherche IA, les réponses sourcées, puis la qualité et les garde-fous.
+**Total du découpage : 8 sprints et 28 stories.** Chaque sprint contient de 3 à 5 stories ; E02-S6 et E02-S7 (dossiers) forment un lot ajouté après le sprint 4. Les quatre premiers sprints livrent les fonctions standard sans IA ; les quatre suivants portent sur la préparation des ressources, la recherche IA, les réponses sourcées, puis la qualité et les garde-fous.
 
 **Ordre en mots simples :** on met d’abord en place l’application et l’accès au compte ; ensuite on ajoute et consulte les documents ; puis on livre la recherche classique et son historique. Quand ces fonctions marchent sans IA, les sprints suivants préparent les documents pour l’IA, retrouvent les passages utiles, affichent les réponses avec leurs sources, puis vérifient les refus et les erreurs.
 
@@ -110,12 +112,12 @@ Dernier epic : l’application prépare les ressources, recherche les passages u
 | Capacité du PRD | Stories responsables | Couverture |
 |---|---|---|
 | CAP-1 — Compte, connexion et tableau de bord | E01-S1 à S5 | Page de départ, inscription, connexion, récupération, accès protégé, raccourcis, éléments récents et affichage utilisable sur petit écran. Architecture : AD-1, AD-5. |
-| CAP-2 — Gestion des ressources et indexation | E02-S1 à S5 ; E04-S1, S2, S11 | Ajout des formats MVP, liste, lecture, renommage, retrait, états d’erreur, découpage, vecteurs et état d’indexation. Architecture : AD-1 à AD-3, AD-5, AD-6. |
+| CAP-2 — Gestion des ressources et indexation | E02-S1 à S7 ; E04-S1, S2, S11 | Ajout des formats MVP, liste, lecture, renommage, retrait, dossiers, états d’erreur, découpage, vecteurs et état d’indexation. Architecture : AD-1 à AD-3, AD-5, AD-6. |
 | CAP-3 — Recherche | E03-S1, S2 ; E04-S3, S4, S12 | Recherche plein texte sans IA, recherche sémantique, combinaison, pertinence, résultats ouvrables et passage vers l’assistant. Architecture : AD-2, AD-3, AD-7. |
 | CAP-4 — Assistant et résumé | E04-S5 à S10 | Q&A contextualisé avec sources cliquables, questions complémentaires, résumé, refus sans preuve, reprise après panne et mesure de qualité. Architecture : AD-1, AD-2, AD-4 à AD-6. |
 | CAP-5 — Historique | E05-S1, S2 ; E04-S6 | Historique des recherches et conversations, reprise après rechargement, question complémentaire et confidentialité par compte. Architecture : AD-2, AD-3. |
 
-La revue confirme que chaque fonction du challenge est rattachée à au moins une story : comptes et accès protégé (E01-S2 à S4), tableau de bord (E01-S3), gestion des documents (E02-S1 à S5), pipeline RAG et base vectorielle (E04-S1, S2, S11), recherche (E03-S1, S2 et E04-S3, S4, S12), assistant conversationnel et résumé (E04-S5 à S10), historique (E05-S1, S2 et E04-S6). Les états d’attente, erreurs et reprises sont couverts par les critères des stories concernées.
+La revue confirme que chaque fonction du challenge est rattachée à au moins une story : comptes et accès protégé (E01-S2 à S4), tableau de bord (E01-S3), gestion des documents (E02-S1 à S7), pipeline RAG et base vectorielle (E04-S1, S2, S11), recherche (E03-S1, S2 et E04-S3, S4, S12), assistant conversationnel et résumé (E04-S5 à S10), historique (E05-S1, S2 et E04-S6). Les états d’attente, erreurs et reprises sont couverts par les critères des stories concernées.
 
 ## Limites du MVP
 

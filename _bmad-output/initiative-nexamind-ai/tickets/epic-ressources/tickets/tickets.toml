@@ -77,3 +77,35 @@ after = [4]
 hitl = false
 risk = "low"
 refine = true
+
+[[entry]]
+id = 6
+type = "story"
+title = "Gérer des dossiers"
+description = "En tant qu’utilisateur connecté, je veux créer, renommer et supprimer des dossiers afin d’organiser mon espace."
+verify = "Un nouveau dossier apparaît avec son nombre de documents ; un nom vide, trop long ou déjà pris est expliqué ; supprimer un dossier demande confirmation et garde ses documents dans « Sans dossier » ; un autre compte ne voit pas ces dossiers."
+covers = ["E02-REQ-09"]
+okrs = ["OKR-2"]
+invariants = ["INV-1", "INV-RES-1"]
+context = ["docs/DESIGN.md", "docs/EXPERIENCE.md", "docs/architecture-technique.md"]
+references = ["design — docs/EXPERIENCE.md", "architecture — docs/architecture-technique.md (AD-1, AD-3)"]
+after = [5]
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 7
+type = "story"
+title = "Ranger un document"
+description = "En tant qu’utilisateur connecté, je veux ranger un document dans un dossier afin de le retrouver plus vite."
+verify = "Un document peut être rangé, déplacé ou sorti d’un dossier depuis la liste et le détail ; ouvrir un dossier ne montre que ses documents ; un document ajouté depuis un dossier ouvert y est rangé ; un dossier supprimé affiche une explication."
+covers = ["E02-REQ-10"]
+okrs = ["OKR-2"]
+invariants = ["INV-1", "INV-RES-1"]
+context = ["docs/DESIGN.md", "docs/EXPERIENCE.md", "docs/architecture-technique.md"]
+references = ["design — docs/EXPERIENCE.md", "architecture — docs/architecture-technique.md (AD-1, AD-3)"]
+after = [6]
+hitl = false
+risk = "low"
+refine = true

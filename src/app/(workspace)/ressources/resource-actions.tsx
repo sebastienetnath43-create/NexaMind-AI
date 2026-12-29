@@ -5,34 +5,11 @@ import { useRouter } from "next/navigation";
 import { splitResourceName } from "@/lib/resources";
 import { getIndexingLabel, indexDocument } from "./index-document";
 import { useNotice } from "./notice";
-import { prepareResource, removeResource, renameResource, type ActionResult } from "./actions";
+import { prepareResource, removeResource, renameResource } from "./actions";
+import { useResourceAction } from "./use-resource-action";
 
-const NETWORK_ERROR = "La demande n’a pas abouti. Vérifiez votre connexion puis réessayez.";
-
-function useResourceAction() {
-  const [error, setError] = useState("");
-  const [pending, setPending] = useState(false);
-
-  async function run(action: () => Promise<ActionResult>, onSuccess: () => void) {
-    setError("");
-    setPending(true);
-    try {
-      const result = await action();
-      if (result.ok) onSuccess();
-      else setError(result.error);
-      return result.ok;
-    } catch {
-      setError(NETWORK_ERROR);
-      return false;
-    } finally {
-      setPending(false);
-    }
-  }
-
-  return { error, setError, pending, run };
-}
-
-export function ResourceActions({ id, name, returnToList = false }: { id: string; name: string; returnToList?: boolean }) {
+/** « children » : actions propres à l'écran, affichées avant les autres. */
+export function ResourceActions({ id, name, returnToList = false, children }: { id: string; name: string; returnToList?: boolean; children?: React.ReactNode }) {
   const router = useRouter();
   const notify = useNotice();
   const fieldId = useId();
@@ -72,6 +49,7 @@ export function ResourceActions({ id, name, returnToList = false }: { id: string
   }
 
   return <div className="resource-actions">
+    {children}
     <button className="text-button" type="button" onClick={openRename} aria-label={`Renommer ${name}`}>Renommer</button>
     <button className="text-button text-button-danger" type="button" onClick={openRemove} aria-label={`Retirer ${name}`}>Retirer</button>
 

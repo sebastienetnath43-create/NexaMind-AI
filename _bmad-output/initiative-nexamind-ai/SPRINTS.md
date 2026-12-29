@@ -94,11 +94,11 @@ Objectif : éviter les réponses inventées, rendre les erreurs récupérables e
 
 ## Décisions retenues et validations restantes
 
-- Le découpage de référence comporte 26 stories ; les tickets et le plan de sprint doivent correspondre à cette liste.
+- Le découpage de référence comporte 28 stories, dont E02-S6 et E02-S7 (dossiers) ajoutées le 2026-12-29 ; les tickets et le plan de sprint doivent correspondre à cette liste.
 - Chaque compte a un espace privé : ressources, recherches et conversations sont privées (décision du 2026-12-29).
 - Le premier écran est une page d’accueil publique simple avec les accès connexion et inscription.
 - La recherche standard est une recherche par mots-clés ; la recherche sémantique et hybride arrive avec l’IA.
-- « Organiser » signifie renommer ou retirer ; dossiers et catégories sont hors MVP.
+- « Organiser » signifie renommer, retirer ou ranger dans un dossier (décision du 2026-12-29) ; sous-dossiers et catégories sont hors MVP.
 - L’historique standard conserve les recherches ; l’épic IA ajoute les conversations à l’historique.
 - Une version « montrable » en fin de sprint signifie testable dans le navigateur local, sans déploiement public obligatoire.
 - Avant le sprint IA, valider le modèle/version Gemini, dimension des vecteurs, limite de taille des fichiers et du contexte, taille et chevauchement des passages, nombre de résultats et seuil de pertinence.

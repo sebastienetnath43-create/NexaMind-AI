@@ -66,3 +66,26 @@ Les cinq stories de l’E02 étaient déjà livrées ; ce lot comble les écarts
 - [x] Déposer un fichier accepté, puis un fichier refusé : ajout « Prêt » et deux messages de refus obtenus sur le vrai Supabase (2026-12-29).
 - [ ] Renommer puis retirer un document : la confirmation s’affiche.
 - [ ] Se déconnecter dans un autre onglet, puis ajouter un fichier : retour à la connexion.
+
+## Mise à jour — dossiers (2026-12-29)
+
+**État : terminée ; validée par le demandeur sur le vrai Supabase le 2026-12-29.** Plan : [plan-dossiers-ressources.md](plan-dossiers-ressources.md).
+
+| Story | État | Fichiers |
+|---|---|---|
+| E02-S6 — Gérer des dossiers | Codée | `supabase/migrations/20261229230000_folders.sql`, `src/lib/folders.ts`, `ressources/folder-actions.ts`, `ressources/folder-controls.tsx` |
+| E02-S7 — Ranger un document | Codée | Mêmes fichiers, `ressources/page.tsx`, `ressources/[id]/page.tsx`, `ressources/upload-form.tsx` |
+
+### Vérifications réalisées
+
+- Tests (155), lint, types et build réussis. Le test d’isolation couvre la table `folders` : `tests/folders-migration.test.ts`.
+- Parcours dans Edge avec un faux Supabase local : 20 contrôles, largeur mobile comprise.
+
+### Validation du demandeur (2026-12-29)
+
+Confirmation globale : « J’ai testé et c’est bon. » Le détail de chaque essai n’a pas été précisé ; la liste proposée était :
+
+- Exécuter `20261229230000_folders.sql` (nécessaire pour que la page des ressources fonctionne).
+- Créer un dossier, y ranger un document, puis ouvrir le dossier.
+- Supprimer le dossier : le document reste dans « Sans dossier ».
+- Avec un second compte : aucun dossier visible. Non confirmé séparément ; ce cas est couvert par le test d’isolation.

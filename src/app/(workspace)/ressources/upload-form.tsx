@@ -5,10 +5,12 @@ import { isAuthRetryableFetchError } from "@supabase/supabase-js";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { getResourceMimeType, getResourceValidationError, MAX_RESOURCE_SIZE, RESOURCE_BUCKET } from "@/lib/resources";
+import type { Folder } from "@/lib/folders";
 import { prepareResource } from "./actions";
 import { getIndexingLabel, indexDocument } from "./index-document";
 
-export function ResourceUploadForm() {
+/** « folder » : dossier ouvert, où le document ajouté est rangé. */
+export function ResourceUploadForm({ folder }: { folder: Folder | null }) {
   const router = useRouter();
   const [file, setFile] = useState<File | null>(null);
   const [error, setError] = useState("");
@@ -79,7 +81,7 @@ export function ResourceUploadForm() {
 
       const { data: resource, error: insertError } = await supabase.from("resources").insert({
         name: file.name.trim(), storage_path: path, mime_type: mimeType,
-        size_bytes: file.size,
+        size_bytes: file.size, folder_id: folder?.id ?? null,
       }).select("id").single();
       if (insertError) {
         await supabase.storage.from(RESOURCE_BUCKET).remove([path]);
@@ -116,6 +118,7 @@ export function ResourceUploadForm() {
     <div className="upload-mark" aria-hidden="true">↑</div>
     <div className="upload-copy"><strong>{dragging ? "Relâchez pour choisir ce fichier" : "Déposez un document ici, ou choisissez un fichier"}</strong><p>Formats acceptés : TXT, Markdown et PDF texte. Taille maximale : {MAX_RESOURCE_SIZE / 1024 / 1024} Mio. Les PDF scannés ne sont pas pris en charge. Le texte est envoyé à Google Gemini pour la recherche par le sens : n’ajoutez pas de document confidentiel.</p>
       <label className="file-picker">{file ? "Choisir un autre fichier" : "Choisir un fichier"}<input type="file" accept=".txt,.md,.pdf,text/plain,text/markdown,application/pdf" disabled={pending} onChange={(event) => { void selectFile(event.target.files?.[0] ?? null); event.target.value = ""; }} /></label>
+      {folder && <p>Le document sera rangé dans « {folder.name} ».</p>}
       {file && <span className="selected-file">{file.name} · {(file.size / (1024 * 1024)).toFixed(2)} Mio</span>}
     </div>
     {file && !pending && <button className="button button-secondary" type="button" onClick={() => void selectFile(null)}>Annuler</button>}

@@ -10,7 +10,10 @@ export type ResourceSummary = {
   created_at: string;
 };
 
-export type Resource = ResourceSummary & { content: string | null };
+/** Ligne de la liste des ressources, avec son dossier. */
+export type FiledResource = ResourceSummary & { folder_id: string | null };
+
+export type Resource = FiledResource & { content: string | null };
 
 export const MAX_RESOURCE_SIZE = 10 * 1024 * 1024;
 export const RESOURCE_BUCKET = "resources";

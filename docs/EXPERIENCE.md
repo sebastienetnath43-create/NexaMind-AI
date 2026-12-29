@@ -37,7 +37,7 @@ Accueil ou Ressources → ouvrir la recherche documentaire → saisir un mot, un
 
 Accueil ou Ressources → sélectionner ou déposer un `.txt`, `.md` ou PDF texte → vérifier le nom → confirmer l’ajout → voir l’état « En cours » → voir « Prêt » → consulter, renommer ou retirer le document depuis sa ligne ou son détail.
 
-Les PDF scannés ne sont pas pris en charge dans le MVP. En cas d’échec, expliquer le format attendu et permettre de réessayer. Renommer et retirer sont les actions simples retenues pour rendre « organiser » concret ; les dossiers et catégories restent hors périmètre.
+Les PDF scannés ne sont pas pris en charge dans le MVP. En cas d’échec, expliquer le format attendu et permettre de réessayer. « Organiser » signifie renommer, retirer et ranger dans des dossiers à un seul niveau (décision du 29 décembre 2026) ; les sous-dossiers et les catégories restent hors périmètre.
 
 ### 4. Résumer un document
 
@@ -100,6 +100,7 @@ Maquette : [recherche.html](maquettes/recherche.html).
 - Titre « Vos ressources », explication indiquant qu’elles alimentent les recherches et les réponses.
 - Action « Ajouter un document » et formats `.txt`, `.md`, PDF texte.
 - Liste avec nom, type, date d’ajout et état (« En cours », « Prêt », « Échec ») ; actions pour ouvrir, renommer et retirer.
+- Dossiers : « Tous les documents », « Sans dossier », puis chaque dossier avec son nombre de documents. Supprimer un dossier garde ses documents.
 - Après sélection d’un fichier, montrer son nom et proposer « Ajouter à l’espace » ou « Annuler ».
 - Ouvrir une ressource pour consulter son contenu et choisir « Résumer ».
 - Détail : nom et contenu du document, état de préparation, action de résumé et retour à la liste. Une ressource pas encore prête explique qu’elle n’est pas encore disponible pour la recherche.

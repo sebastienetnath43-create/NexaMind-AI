@@ -32,6 +32,8 @@ Les ressources utiles sont visibles et consultables par les personnes connectée
 - **E02-REQ-06 (OKR-2) :** WHEN une personne termine l’ajout et la consultation, le système shall rendre le parcours vérifiable dans le navigateur.
 - **E02-REQ-07 :** WHEN une personne confirme le retrait d’une ressource, le système shall retirer cette ressource de la liste.
 - **E02-REQ-08 :** WHEN une personne confirme le retrait, le système shall supprimer le fichier et ses passages/vecteurs, garder les extraits des citations historiques et signaler les anciens résultats comme indisponibles.
+- **E02-REQ-09 :** WHEN une personne crée, renomme ou supprime un dossier, le système shall mettre la liste à jour et garder les documents d’un dossier supprimé.
+- **E02-REQ-10 :** WHEN une personne range un document, le système shall l’afficher dans le dossier choisi et dans aucun autre.
 
 ## Story Coverage Matrix
 | Story | Slice | Requirements Covered | Binding Invariants | OKRs Moved |
@@ -41,13 +43,15 @@ Les ressources utiles sont visibles et consultables par les personnes connectée
 | E02-S3 | Lire le détail | 04, 06 | INV-1, INV-RES-1 | OKR-2 |
 | E02-S4 | Renommer | 05 | INV-1, INV-RES-1 | OKR-2 |
 | E02-S5 | Retirer avec confirmation | 07–08 | INV-1, INV-RES-1 | OKR-2 |
+| E02-S6 | Gérer des dossiers | 09 | INV-1, INV-RES-1 | OKR-2 |
+| E02-S7 | Ranger un document | 10 | INV-1, INV-RES-1 | OKR-2 |
 
 ## Done when
 - Les formats `.txt`, `.md` et PDF texte sont ajoutables et consultables.
 - Le renommage et le retrait sont visibles dans l’interface.
 
 ## Boundaries
-- Non-goal : OCR, dossiers et catégories. Les actions simples d’organisation sont renommer et retirer une ressource.
+- Non-goal : OCR, sous-dossiers et catégories. Les actions d’organisation sont renommer, retirer et ranger dans un dossier.
 
 ## References
 - prd — `_bmad-output/nexamind-ai/prd-nexamind-ai.md`, CAP-2

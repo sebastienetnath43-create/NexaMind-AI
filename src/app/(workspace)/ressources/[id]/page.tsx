@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireAuthenticatedClient } from "@/lib/supabase/server";
 import { Resource, getResourceStatus, getResourceType, isResourceId } from "@/lib/resources";
+import type { Folder } from "@/lib/folders";
+import { MoveButton } from "../folder-controls";
 import { IndexButton, PrepareButton, ResourceActions } from "../resource-actions";
 import { ResourceStatusBadge } from "../resource-status";
 
@@ -9,14 +11,19 @@ export default async function ResourceDetailPage({ params }: { params: Promise<{
   const { id } = await params;
   const supabase = await requireAuthenticatedClient(`/ressources/${encodeURIComponent(id)}`);
   if (!isResourceId(id)) notFound();
-  const { data, error } = await supabase.from("resources").select("id,name,status,indexed,content,created_at").eq("id", id).maybeSingle();
+  const { data, error } = await supabase.from("resources").select("id,name,status,indexed,content,created_at,folder_id").eq("id", id).maybeSingle();
   if (error) return <section className="state-card"><p role="alert">Le document n’a pas pu être chargé.</p><div className="state-actions"><Link className="button button-primary" href={`/ressources/${id}`}>Réessayer</Link><Link className="button button-secondary" href="/ressources">Retour aux ressources</Link></div></section>;
   if (!data) notFound();
   const resource = data as Resource;
-  const { count: passages } = await supabase.from("resource_passages").select("position", { count: "exact", head: true }).eq("resource_id", id);
+  const [{ count: passages }, { data: folderRows }] = await Promise.all([
+    supabase.from("resource_passages").select("position", { count: "exact", head: true }).eq("resource_id", id),
+    supabase.from("folders").select("id,name").order("name"),
+  ]);
+  const folders = folderRows as Folder[] | null;
+  const folder = folders?.find((candidate) => candidate.id === resource.folder_id);
   return <>
     <Link className="back-link" href="/ressources">← Toutes les ressources</Link>
-    <header className="resource-detail-head"><div><span className="resource-type-tag">{getResourceType(resource.name)}</span><h1>{resource.name}</h1><p className="resource-detail-meta">Ajouté le {new Date(resource.created_at).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })} · État : {getResourceStatus(resource).label}{passages ? ` · ${passages} passage${passages === 1 ? "" : "s"}` : ""}</p></div><ResourceActions id={resource.id} name={resource.name} returnToList /></header>
+    <header className="resource-detail-head"><div><span className="resource-type-tag">{getResourceType(resource.name)}</span><h1>{resource.name}</h1><p className="resource-detail-meta">Ajouté le {new Date(resource.created_at).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })} · État : {getResourceStatus(resource).label}{passages ? ` · ${passages} passage${passages === 1 ? "" : "s"}` : ""}{folder && ` · Dossier : ${folder.name}`}</p></div><ResourceActions id={resource.id} name={resource.name} returnToList>{folders && <MoveButton id={resource.id} name={resource.name} folderId={resource.folder_id} folders={folders} />}</ResourceActions></header>
     {resource.status === "ready" && !resource.indexed && <section className="index-card">
       <div><h2>Activer la recherche par le sens</h2><p>Ce document est déjà trouvable par ses mots. Pour le retrouver aussi avec d’autres mots, son texte sera envoyé à Google Gemini.</p></div>
       <IndexButton id={resource.id} />
