@@ -1,6 +1,9 @@
 /** Environ 28 000 tokens : l'offre gratuite de Gemini limite le nombre de tokens par minute. */
 export const MAX_SUMMARY_SOURCE_LENGTH = 100_000;
 
+/** Nombre demandé dans la consigne, et imposé à la lecture de la réponse. */
+const MAX_POINTS = 7;
+
 export type Summary = { overview: string; points: string[]; /** Vrai quand seul le début du document a été lu. */ partial: boolean };
 
 export const SUMMARY_INSTRUCTIONS = `Tu es l'assistant documentaire de NexaMind AI. Tu résumes un seul document pour une personne qui veut en retenir l'essentiel.
@@ -35,7 +38,7 @@ export function readSummary(raw: unknown, content: string): Summary | null {
   if (typeof overview !== "string" || !overview.trim() || !Array.isArray(points)) return null;
   return {
     overview: overview.trim(),
-    points: points.filter((point): point is string => typeof point === "string").map((point) => point.trim()).filter(Boolean),
+    points: points.filter((point): point is string => typeof point === "string").map((point) => point.trim()).filter(Boolean).slice(0, MAX_POINTS),
     partial: content.length > MAX_SUMMARY_SOURCE_LENGTH,
   };
 }

@@ -35,6 +35,12 @@ test("annonce qu'un document très long n'est résumé qu'en partie", async () =
   expect(JSON.parse(mocks.generateJson.mock.calls[0][1]).texte).toHaveLength(MAX_SUMMARY_SOURCE_LENGTH);
 });
 
+test("garde sept points au plus", async () => {
+  mocks.generateJson.mockResolvedValue({ overview: "Les repas.", points: Array.from({ length: 20 }, (_, index) => `Point ${index + 1}`) });
+  const result = await summarizeResource(ID);
+  expect(result.ok && result.summary.points).toEqual(["Point 1", "Point 2", "Point 3", "Point 4", "Point 5", "Point 6", "Point 7"]);
+});
+
 test("une panne de Gemini est expliquée", async () => {
   mocks.generateJson.mockRejectedValue(new GeminiError("Limite atteinte."));
   expect(await summarizeResource(ID)).toEqual({ ok: false, error: "Limite atteinte." });
