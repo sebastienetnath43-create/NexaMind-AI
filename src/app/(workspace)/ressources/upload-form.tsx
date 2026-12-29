@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { type DragEvent, useRef, useState } from "react";
+import { isAuthRetryableFetchError } from "@supabase/supabase-js";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { getResourceMimeType, getResourceValidationError, MAX_RESOURCE_SIZE, RESOURCE_BUCKET } from "@/lib/resources";
@@ -14,24 +15,59 @@ export function ResourceUploadForm() {
   const [notice, setNotice] = useState("");
   const [step, setStep] = useState<"idle" | "upload" | "prepare" | "index">("idle");
   const [remaining, setRemaining] = useState<number | null>(null);
+  const [dragging, setDragging] = useState(false);
+  const selection = useRef(0);
   const pending = step !== "idle";
 
-  function selectFile(selected: File | null) {
+  async function selectFile(selected: File | null) {
+    const current = ++selection.current;
     setError("");
     setNotice("");
-    setFile(selected);
+    setFile(null);
+    if (!selected) return;
+    const validationError = await getResourceValidationError(selected);
+    // Un autre fichier a pu être choisi pendant la lecture de celui-ci.
+    if (current !== selection.current) return;
+    if (validationError) setError(`« ${selected.name} » : ${validationError}`);
+    else setFile(selected);
+  }
+
+  function dragOver(event: DragEvent) {
+    if (!event.dataTransfer.types.includes("Files")) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = pending ? "none" : "copy";
+    setDragging(!pending);
+  }
+
+  function dragLeave(event: DragEvent) {
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDragging(false);
+  }
+
+  function drop(event: DragEvent) {
+    if (!event.dataTransfer.types.includes("Files")) return;
+    // Sans cela, le navigateur quitte la page pour ouvrir le fichier.
+    event.preventDefault();
+    setDragging(false);
+    if (pending) return;
+    const { files } = event.dataTransfer;
+    if (files.length > 1) {
+      void selectFile(null);
+      setError("Déposez un seul fichier à la fois.");
+    } else void selectFile(files[0] ?? null);
   }
 
   async function upload() {
     setError("");
     setNotice("");
     if (!file) return setError("Choisissez un fichier à ajouter.");
-    const validationError = await getResourceValidationError(file);
-    if (validationError) return setError(validationError);
     setStep("upload");
     let added = false;
     try {
       const supabase = createClient();
+      const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+      if (isAuthRetryableFetchError(sessionError)) throw sessionError;
+      if (!session) return router.push("/connexion?next=/ressources");
+
       // La base ne renvoie que l'espace du compte connecté.
       const { data: space, error: spaceError } = await supabase.from("spaces").select("id").single();
       if (spaceError) throw spaceError;
@@ -76,13 +112,13 @@ export function ResourceUploadForm() {
     }
   }
 
-  return <section className="upload-card" aria-label="Ajouter un document">
+  return <section className={dragging ? "upload-card upload-card-active" : "upload-card"} aria-label="Ajouter un document" onDragEnter={dragOver} onDragOver={dragOver} onDragLeave={dragLeave} onDrop={drop}>
     <div className="upload-mark" aria-hidden="true">↑</div>
-    <div className="upload-copy"><strong>Ajoutez un document à votre espace</strong><p>Formats acceptés : TXT, Markdown et PDF texte. Taille maximale : {MAX_RESOURCE_SIZE / 1024 / 1024} Mio. Les PDF scannés ne sont pas pris en charge. Le texte est envoyé à Google Gemini pour la recherche par le sens : n’ajoutez pas de document confidentiel.</p>
-      <label className="file-picker">{file ? "Choisir un autre fichier" : "Choisir un fichier"}<input type="file" accept=".txt,.md,.pdf,text/plain,text/markdown,application/pdf" disabled={pending} onChange={(event) => { selectFile(event.target.files?.[0] ?? null); event.target.value = ""; }} /></label>
+    <div className="upload-copy"><strong>{dragging ? "Relâchez pour choisir ce fichier" : "Déposez un document ici, ou choisissez un fichier"}</strong><p>Formats acceptés : TXT, Markdown et PDF texte. Taille maximale : {MAX_RESOURCE_SIZE / 1024 / 1024} Mio. Les PDF scannés ne sont pas pris en charge. Le texte est envoyé à Google Gemini pour la recherche par le sens : n’ajoutez pas de document confidentiel.</p>
+      <label className="file-picker">{file ? "Choisir un autre fichier" : "Choisir un fichier"}<input type="file" accept=".txt,.md,.pdf,text/plain,text/markdown,application/pdf" disabled={pending} onChange={(event) => { void selectFile(event.target.files?.[0] ?? null); event.target.value = ""; }} /></label>
       {file && <span className="selected-file">{file.name} · {(file.size / (1024 * 1024)).toFixed(2)} Mio</span>}
     </div>
-    {file && !pending && <button className="button button-secondary" type="button" onClick={() => selectFile(null)}>Annuler</button>}
+    {file && !pending && <button className="button button-secondary" type="button" onClick={() => void selectFile(null)}>Annuler</button>}
     <button className="button button-primary upload-submit" type="button" onClick={upload} disabled={pending || !file}>{step === "upload" ? "Ajout en cours…" : step === "prepare" ? "Préparation du document…" : step === "index" ? getIndexingLabel(remaining) : "Ajouter à l’espace"}</button>
     {error && <p className="form-message form-error upload-message" role="alert">{error}</p>}
     {notice && <p className="form-message form-success upload-message" role="status">{notice}</p>}

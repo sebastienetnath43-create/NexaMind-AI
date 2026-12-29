@@ -4,6 +4,7 @@ import { FormEvent, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { splitResourceName } from "@/lib/resources";
 import { getIndexingLabel, indexDocument } from "./index-document";
+import { useNotice } from "./notice";
 import { prepareResource, removeResource, renameResource, type ActionResult } from "./actions";
 
 const NETWORK_ERROR = "La demande n’a pas abouti. Vérifiez votre connexion puis réessayez.";
@@ -33,6 +34,7 @@ function useResourceAction() {
 
 export function ResourceActions({ id, name, returnToList = false }: { id: string; name: string; returnToList?: boolean }) {
   const router = useRouter();
+  const notify = useNotice();
   const fieldId = useId();
   const renameDialog = useRef<HTMLDialogElement>(null);
   const removeDialog = useRef<HTMLDialogElement>(null);
@@ -55,6 +57,7 @@ export function ResourceActions({ id, name, returnToList = false }: { id: string
     event.preventDefault();
     void run(() => renameResource(id, newName), () => {
       renameDialog.current?.close();
+      notify("Le document a été renommé.");
       router.refresh();
     });
   }
@@ -62,6 +65,7 @@ export function ResourceActions({ id, name, returnToList = false }: { id: string
   function remove() {
     void run(() => removeResource(id), () => {
       removeDialog.current?.close();
+      notify(`« ${name} » a été retiré.`);
       if (returnToList) router.replace("/ressources");
       router.refresh();
     });

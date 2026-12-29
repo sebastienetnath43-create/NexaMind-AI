@@ -2,6 +2,14 @@
 
 Une entrée par lot validé, la plus récente en premier. Le détail est dans les fichiers `sprint-0X-suivi.md` ; les lots antérieurs au 29 décembre 2026 au soir sont dans ces suivis et dans l’historique Git.
 
+## 2026-12-29 — Finitions du parcours des ressources
+
+- **Fait :** zone de dépôt, refus expliqué dès la sélection, retour à la connexion si la session expire pendant un ajout, reprise du détail, confirmation après renommage et retrait.
+- **Base de données :** aucune migration.
+- **Vérifié :** 131 tests, lint, types et build réussis ; ajout et refus vérifiés par le demandeur sur le vrai Supabase.
+- **Décision :** les dossiers entrent dans le périmètre, ce qui remplace la décision « pas de dossiers dans le MVP ».
+- **Suite :** lot « dossiers » dans l’E02.
+
 ## 2026-12-29 — Fin du parcours sans IA et plafonds journaliers
 
 - **Fait :** accueil personnalisé avec recherches récentes, message de session expirée, pages d’erreur en français, menu mobile entièrement visible ; plafonds journaliers des appels à Gemini.

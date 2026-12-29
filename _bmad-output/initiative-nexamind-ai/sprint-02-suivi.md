@@ -39,3 +39,30 @@ Permettre à une personne connectée d’ajouter un fichier TXT, Markdown ou PDF
 - La migration limite les droits par colonne : auteur, état et contenu ne sont pas modifiables par un compte connecté. Elle n’est toujours pas exécutée sur Supabase ; ses droits sont testés sur un PostgreSQL local.
 - Commandes : `npm test`, `npm run lint`, `npm run typecheck` et `npm run build` réussissent.
 - Restent à faire : exécuter la migration, puis vérifier les parcours dans le navigateur avec deux comptes.
+
+## Mise à jour — finitions du parcours des ressources (2026-12-29)
+
+**État : validée par le demandeur le 2026-12-29 ; les cases non cochées n’ont pas été confirmées sur le vrai Supabase.** Plan : [plan-finitions-ressources.md](plan-finitions-ressources.md).
+
+Les cinq stories de l’E02 étaient déjà livrées ; ce lot comble les écarts restants avec les écrans validés.
+
+| Story | Ajout | Fichiers |
+|---|---|---|
+| E02-S1 — Ajouter | Zone de dépôt ; fichier refusé expliqué dès sa sélection | `ressources/upload-form.tsx` |
+| E02-S1 — Ajouter | Session expirée pendant l’ajout : retour à la connexion, puis aux ressources | `ressources/upload-form.tsx` |
+| E02-S3 — Lire le détail | « Réessayer » quand le détail ne charge pas | `ressources/[id]/page.tsx` |
+| E02-S4, S5 — Renommer, retirer | Message de confirmation, visible 8 secondes | `ressources/notice.tsx`, `ressources/layout.tsx`, `resource-actions.tsx` |
+
+- Aucune migration, aucune nouvelle table, aucun réglage Supabase : le test d’isolation est inchangé.
+- Indexation, recherche et assistant non modifiés.
+
+### Vérifications réalisées
+
+- Tests (131), lint, types et build réussis. Ces écrans n’ont pas de test automatique dans le dépôt.
+- Parcours dans Edge avec un faux Supabase local : dépôt accepté et refusé, ajout, renommage, panne puis reprise du détail, retrait annulé puis confirmé, session expirée, largeur mobile de 375 px.
+
+### À vérifier par le demandeur
+
+- [x] Déposer un fichier accepté, puis un fichier refusé : ajout « Prêt » et deux messages de refus obtenus sur le vrai Supabase (2026-12-29).
+- [ ] Renommer puis retirer un document : la confirmation s’affiche.
+- [ ] Se déconnecter dans un autre onglet, puis ajouter un fichier : retour à la connexion.

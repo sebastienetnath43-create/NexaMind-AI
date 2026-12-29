@@ -10,7 +10,7 @@ export default async function ResourceDetailPage({ params }: { params: Promise<{
   const supabase = await requireAuthenticatedClient(`/ressources/${encodeURIComponent(id)}`);
   if (!isResourceId(id)) notFound();
   const { data, error } = await supabase.from("resources").select("id,name,status,indexed,content,created_at").eq("id", id).maybeSingle();
-  if (error) return <section className="state-card"><p role="alert">Le document n’a pas pu être chargé.</p><Link className="button button-secondary" href="/ressources">Retour aux ressources</Link></section>;
+  if (error) return <section className="state-card"><p role="alert">Le document n’a pas pu être chargé.</p><div className="state-actions"><Link className="button button-primary" href={`/ressources/${id}`}>Réessayer</Link><Link className="button button-secondary" href="/ressources">Retour aux ressources</Link></div></section>;
   if (!data) notFound();
   const resource = data as Resource;
   const { count: passages } = await supabase.from("resource_passages").select("position", { count: "exact", head: true }).eq("resource_id", id);
