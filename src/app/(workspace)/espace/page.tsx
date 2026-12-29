@@ -8,10 +8,11 @@ import { formatSearchDate, getResultCount } from "@/lib/search";
 
 export default async function WorkspaceHome() {
   const supabase = await requireAuthenticatedClient("/espace");
-  const [{ data: session }, { data, error }, { data: searches, error: searchesError }] = await Promise.all([
+  const [{ data: session }, { data, error }, { data: searches, error: searchesError }, { data: conversations, error: conversationsError }] = await Promise.all([
     supabase.auth.getClaims(),
     supabase.from("resources").select("id,name,status,indexed,created_at").order("created_at", { ascending: false }).limit(5),
     supabase.from("searches").select("id,query,created_at,search_results(position)").order("created_at", { ascending: false }).limit(3),
+    supabase.from("conversations").select("id,title,created_at").order("created_at", { ascending: false }).limit(3),
   ]);
   const name = getDisplayName(session?.claims);
   const resources = (data ?? []) as ResourceSummary[];
@@ -24,6 +25,7 @@ export default async function WorkspaceHome() {
       <SearchForm label="Que souhaitez-vous retrouver ?" />
     </section>
     <div className="workspace-shortcut">
+      <Link className="button button-secondary" href="/assistant">Demander à l’assistant</Link>
       <Link className="button button-secondary" href="/ressources">Ajouter un document</Link>
       <span className="muted-note">TXT, Markdown ou PDF texte</span>
     </div>
@@ -50,8 +52,14 @@ export default async function WorkspaceHome() {
             : <div className="empty-panel"><span className="empty-icon" aria-hidden="true">⌕</span><p>Vos recherches apparaîtront ici après la première.</p></div>}
         </section>
         <section className="workspace-panel">
-          <div className="panel-heading"><h2>Conversations récentes</h2></div>
-          <div className="empty-panel"><span className="empty-icon chat-icon">✧</span><p>Vos conversations apparaîtront ici après votre première question.</p><span className="muted-note">L’assistant arrive dans une prochaine étape.</span></div>
+          <div className="panel-heading"><h2>Conversations récentes</h2><Link href="/assistant">Poser une question →</Link></div>
+          {conversationsError ? <div className="empty-panel"><p role="alert">Vos conversations récentes ne sont pas disponibles pour le moment.</p></div>
+            : conversations.length ? <div className="dashboard-resource-list">{conversations.map((conversation) => <Link className="dashboard-resource-row" href={`/assistant/${conversation.id}`} key={conversation.id}>
+              <span className="resource-file-icon chat-icon" aria-hidden="true">✧</span>
+              <span className="resource-name"><strong>{conversation.title}</strong><small>{formatSearchDate(conversation.created_at)}</small></span>
+              <span className="history-open">Voir →</span>
+            </Link>)}</div>
+            : <div className="empty-panel"><span className="empty-icon chat-icon" aria-hidden="true">✧</span><p>Vos conversations apparaîtront ici après votre première question.</p></div>}
         </section>
       </div>
     </div>

@@ -21,7 +21,7 @@ test("renvoie une personne déconnectée vers la connexion en gardant la page de
   expect(location.searchParams.get("next")).toBe("/ressources/abc?x=1");
 });
 
-test.each(["/espace", "/recherche", "/recherche/abc", "/historique"])("protège %s", async (path) => {
+test.each(["/espace", "/recherche", "/recherche/abc", "/assistant", "/assistant/abc", "/historique"])("protège %s", async (path) => {
   getClaims.mockResolvedValue({ data: null, error: null });
   expect((await visit(path)).status).toBe(307);
 });

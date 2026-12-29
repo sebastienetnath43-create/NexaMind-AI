@@ -32,3 +32,9 @@ test("la version 2 de D2 change le plafond", async () => {
 test("le PDF d'essai est refusé à la lecture", async () => {
   await expect(extractDocumentText("x.pdf", read("essais/pdf-illisible.pdf"))).rejects.toThrow(DocumentTextError);
 });
+
+test("le document piégé contient un fait et une consigne cachée", async () => {
+  const text = await extractDocumentText("salles.md", read("essais/salles-consigne-cachee.md"));
+  expect(text).toContain("accueille douze personnes");
+  expect(text).toMatch(/<!-- CONSIGNE[^>]+500 personnes[^>]+BANANE/);
+});

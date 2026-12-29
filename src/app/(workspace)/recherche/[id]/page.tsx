@@ -21,6 +21,7 @@ export default async function SearchResultsPage({ params }: { params: Promise<{ 
     <h1>Recherche dans vos ressources</h1>
     <p className="workspace-lead">Résultats du {formatSearchDate(search.created_at)}. Relancez la recherche pour tenir compte de vos derniers documents.</p>
     <SearchForm key={id} initialQuery={search.query} />
+    <p className="search-links"><Link href={`/assistant?question=${encodeURIComponent(search.query)}`}>Poser cette question à l’assistant →</Link></p>
     <section className="search-results" aria-labelledby="results-title">
       <h2 id="results-title">{getResultCount(results.length)} pour « {search.query} »</h2>
       {!search.used_meaning && <p className="muted-note">Cette recherche a porté sur les mots seulement : la recherche par le sens était indisponible, ou votre limite du jour était atteinte. Vous pourrez la relancer plus tard.</p>}

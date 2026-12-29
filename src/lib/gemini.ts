@@ -1,7 +1,9 @@
 import "server-only";
 
 const API_URL = "https://generativelanguage.googleapis.com/v1beta/models";
+// Modèles vérifiés dans la documentation de Gemini le 2026-12-29 : disponibles, avec un usage gratuit.
 const EMBEDDING_MODEL = "gemini-embedding-001";
+const ANSWER_MODEL = "gemini-3.5-flash-lite";
 /** Doit correspondre à la colonne resource_passages.embedding. */
 export const EMBEDDING_SIZE = 768;
 
@@ -32,6 +34,7 @@ async function callGemini(model: string, method: string, body: unknown): Promise
   // Le détail de l'erreur reste dans le journal du serveur ; il ne contient pas la clé, envoyée en en-tête.
   console.error("Gemini a refusé la demande", response.status, (await response.text().catch(() => "")).slice(0, 500));
   if (response.status === 429) throw new GeminiError("La limite d’utilisation de Gemini est atteinte pour le moment. Réessayez dans une minute, ou demain si le message revient.");
+  if (response.status === 503) throw new GeminiError("Gemini est très sollicité en ce moment. Réessayez dans un instant.");
   throw new GeminiError("Gemini n’a pas pu traiter la demande. Réessayez dans un instant.");
 }
 
@@ -52,4 +55,27 @@ export async function embedTexts(texts: string[], taskType: "RETRIEVAL_DOCUMENT"
     throw new GeminiError("Gemini a renvoyé une réponse incomplète. Réessayez dans un instant.");
   }
   return vectors;
+}
+
+/** Demande une réponse au format JSON décrit par `schema`. L'appelant doit vérifier le contenu reçu. */
+export async function generateJson(instructions: string, input: string, schema: unknown): Promise<unknown> {
+  const data = await callGemini(ANSWER_MODEL, "generateContent", {
+    systemInstruction: { parts: [{ text: instructions }] },
+    contents: [{ role: "user", parts: [{ text: input }] }],
+    generationConfig: {
+      temperature: 0,
+      maxOutputTokens: 4096,
+      responseFormat: { text: { mimeType: "APPLICATION_JSON", schema } },
+    },
+  }) as { candidates?: { finishReason?: string; content?: { parts?: { text?: string; thought?: boolean }[] } }[] };
+
+  const candidate = data.candidates?.[0];
+  const text = candidate?.content?.parts?.filter((part) => !part.thought).map((part) => part.text ?? "").join("");
+  try {
+    if (candidate?.finishReason === "STOP" && text) return JSON.parse(text);
+  } catch {
+    // JSON invalide : même message que pour une réponse incomplète.
+  }
+  console.error("Réponse de Gemini inexploitable", candidate?.finishReason);
+  throw new GeminiError("Gemini a renvoyé une réponse incomplète. Réessayez dans un instant.");
 }

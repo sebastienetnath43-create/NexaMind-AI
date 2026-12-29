@@ -186,7 +186,8 @@ Le demandeur a accepté ces valeurs par défaut le 28 décembre 2026 :
 - embeddings texte avec `gemini-embedding-001` en 768 dimensions ; génération avec `gemini-3.5-flash-lite` ;
 - taille maximale d’un fichier de 10 Mio ; les PDF scannés et l’OCR restent exclus ;
 - passages d’environ 700 tokens avec 100 tokens de chevauchement ;
-- plafonds par compte et par jour, comptés avant chaque appel à Gemini : 100 recherches par le sens et 500 passages indexés (table `usage_limits`, 2026-12-29) ; au-delà, la recherche par mots continue ;
+- plafonds par compte et par jour, comptés avant chaque appel à Gemini : 100 recherches par le sens, 500 passages indexés et 50 questions à l’assistant (table `usage_limits`, 2026-12-29) ; au-delà, la recherche par mots continue ;
+- citations de l’assistant retrouvées mot à mot dans le passage avant affichage ; sinon la réponse n’est pas montrée ;
 - au plus 5 passages fournis pour une réponse ; reprise manuelle après erreur ;
 - fusion des résultats lexicaux et vectoriels par ressource, sans doublon ; seuil de similarité fixé à 0,63 après mesure sur le jeu d’essai le 2026-12-29 (détail dans `sprint-05-suivi.md`).
 

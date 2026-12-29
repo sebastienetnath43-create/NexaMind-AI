@@ -2,6 +2,15 @@
 
 Une entrée par lot validé, la plus récente en premier. Le détail est dans les fichiers `sprint-0X-suivi.md` ; les lots antérieurs au 29 décembre 2026 au soir sont dans ces suivis et dans l’historique Git.
 
+## 2026-12-29 — L’assistant répond avec ses sources
+
+- **Fait :** poser une question et obtenir une réponse avec ses sources (E04-S5), signaler une information absente (E04-S8), réessayer après une panne sans doublon (E04-S9). Le critère d’E02-S5 sur les citations d’un document retiré est clos. 27 stories sur 30.
+- **Base de données :** `20261230120000_assistant.sql` exécutée par le demandeur.
+- **Vérifié :** 304 tests, lint, types et build réussis ; réponse, refus, consigne cachée, coupure du Wi-Fi, document retiré et accès d’un second compte essayés par le demandeur sur le vrai Supabase.
+- **Décisions :** 50 questions par compte et par jour ; une réponse dont une citation est introuvable dans les documents n’est pas affichée ; reprise manuelle après une erreur de Gemini.
+- **À reprendre :** recherche par nom de document dans l’assistant ; extrait d’un PDF qui mélange deux phrases ; page de recherche restée une fois sur « Chargement… », cause non établie.
+- **Suite :** question complémentaire et conversations dans l’historique (E04-S6), résumé (E04-S7), puis mesure de qualité (E04-S10).
+
 ## 2026-12-29 — Clôture des sprints 1 à 6
 
 - **Fait :** 24 stories sur 30 marquées terminées, après confirmation de leurs critères d’acceptation par le demandeur ; clôture validée par le demandeur le 2026-12-29.

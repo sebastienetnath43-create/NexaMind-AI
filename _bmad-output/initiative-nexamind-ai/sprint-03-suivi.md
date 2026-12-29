@@ -47,4 +47,4 @@ Confirmation globale : « je valide ». Le détail de chaque essai n’a pas ét
 
 Le demandeur confirme : « Tous les critères d’acceptation des stories du sprint sont vérifiés et fonctionnent. »
 
-**Reporté au sprint 7 :** le critère d’E02-S5 sur les citations de l’assistant (garder l’extrait avec une indication de retrait). Il ne peut pas être vérifié avant que l’assistant existe.
+**Reporté au sprint 7 :** le critère d’E02-S5 sur les citations de l’assistant (garder l’extrait avec une indication de retrait). Il ne peut pas être vérifié avant que l’assistant existe. **Fait et vérifié le 2026-12-29**, voir `sprint-06-suivi.md`.
