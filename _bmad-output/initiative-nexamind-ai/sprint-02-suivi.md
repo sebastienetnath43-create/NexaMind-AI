@@ -110,4 +110,4 @@ Confirmation globale : « J’ai testé et c’est bon. » Le détail de chaque 
 ### Validation du demandeur (2026-12-29)
 
 - [x] `20261229233000_resource_updates.sql` exécutée sur le vrai Supabase.
-- [x] Lot validé (confirmation globale). Le détail de chaque essai n’a pas été précisé ; la liste proposée était : ajouter le corpus, mettre à jour D2 avec la version 2, refuser `pdf-illisible.pdf`, remettre D2 d’origine.
+- [x] Lot validé. Essais demandés faits dans l’application, tous conformes selon le demandeur : ajout de D2, mise à jour avec la version 2, refus de `pdf-illisible.pdf`, retour à la version d’origine.

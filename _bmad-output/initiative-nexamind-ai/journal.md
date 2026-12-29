@@ -6,7 +6,7 @@ Une entrée par lot validé, la plus récente en premier. Le détail est dans le
 
 - **Fait :** remplacer le fichier d’un document en gardant son nom, son dossier et son historique (E02-S8) ; corpus fictif en fichiers TXT, Markdown et PDF dans `docs/jeu-demo` (E02-S9). L’epic E02 est terminée.
 - **Base de données :** `20261229233000_resource_updates.sql` exécutée par le demandeur.
-- **Vérifié :** 188 tests, lint, types et build réussis ; lot validé par le demandeur (confirmation globale).
+- **Vérifié :** 188 tests, lint, types et build réussis ; mise à jour, refus d’un PDF illisible et retour à la version d’origine essayés par le demandeur sur le vrai Supabase, tous conformes.
 - **Décisions :** les versions précédentes ne sont pas conservées ; un document mis à jour repasse à « À indexer » ; 30 stories au lieu de 28.
 - **Suite :** assistant IA (sprints 7 et 8), à la séquence 9 ; y fermer aussi le cas rare d’un remplacement pendant l’enregistrement des vecteurs.
 
