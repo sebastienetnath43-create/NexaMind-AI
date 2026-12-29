@@ -7,6 +7,7 @@ okrs: ["OKR-2"]
 invariants: ["INV-1"]
 sources: ["_bmad-output/nexamind-ai/prd-nexamind-ai.md", "docs/EXPERIENCE.md", "docs/DESIGN.md", "docs/architecture-technique.md"]
 refined: true
+status: done
 risk: low
 ---
 

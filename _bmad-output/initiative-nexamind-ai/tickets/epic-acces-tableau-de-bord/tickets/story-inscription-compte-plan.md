@@ -3,7 +3,7 @@ title: "E01-S2 — Créer un compte"
 type: feature
 ticket: "2"
 created: "2026-12-28"
-status: built
+status: done
 baseline_revision: "8ad26074368177d2986b712f67e40cd181b19a7c"
 route: oneshot
 route_source: auto

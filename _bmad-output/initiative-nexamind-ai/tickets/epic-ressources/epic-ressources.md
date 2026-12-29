@@ -8,6 +8,7 @@ invariants: ["INV-1", "INV-RES-1"]
 sources: ["_bmad-output/nexamind-ai/prd-nexamind-ai.md", "docs/EXPERIENCE.md", "docs/DESIGN.md", "docs/architecture-technique.md"]
 after: ["epic-acces-tableau-de-bord"]
 refined: true
+status: done
 risk: medium
 ---
 
