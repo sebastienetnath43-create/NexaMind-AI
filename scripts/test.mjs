@@ -7,6 +7,8 @@ import { join } from "node:path";
 const root = realpathSync.native(process.cwd());
 const { status } = spawnSync(process.execPath, [join(root, "node_modules/vitest/vitest.mjs"), "run", ...process.argv.slice(2)], {
   cwd: root,
+  // Même fuseau que les serveurs de Vercel : une date sans fuseau explicite fait échouer les tests.
+  env: { ...process.env, TZ: "UTC" },
   stdio: "inherit",
 });
 process.exit(status ?? 1);
