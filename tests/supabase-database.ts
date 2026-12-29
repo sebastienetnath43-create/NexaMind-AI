@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
+import { vector } from "@electric-sql/pglite-pgvector";
 import { unaccent } from "@electric-sql/pglite/contrib/unaccent";
 
 export const ALICE = "00000000-0000-0000-0000-00000000000a";
@@ -10,7 +11,7 @@ export type TestDatabase = Awaited<ReturnType<typeof createTestDatabase>>;
 
 /** Reproduit le minimum de Supabase : rôles, auth.uid(), Storage et droits par défaut larges. */
 export async function createTestDatabase() {
-  const db = await PGlite.create({ extensions: { unaccent } });
+  const db = await PGlite.create({ extensions: { unaccent, vector } });
   await db.exec(`
     create role anon; create role authenticated; create role service_role bypassrls;
     create schema auth; create schema storage; create schema extensions;

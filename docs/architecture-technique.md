@@ -182,7 +182,7 @@ Le demandeur a accepté ces valeurs par défaut le 28 décembre 2026 :
 - taille maximale d’un fichier de 10 Mio ; les PDF scannés et l’OCR restent exclus ;
 - passages d’environ 700 tokens avec 100 tokens de chevauchement ;
 - au plus 5 passages fournis pour une réponse ; reprise manuelle après erreur ;
-- fusion des résultats lexicaux et vectoriels par ressource, sans doublon ; calibrer le seuil de pertinence sur le jeu d’essai, sans fixer de score avant cette calibration.
+- fusion des résultats lexicaux et vectoriels par ressource, sans doublon ; seuil de similarité fixé à 0,63 après mesure sur le jeu d’essai le 2026-12-29 (détail dans `sprint-05-suivi.md`).
 
 La règle de jugement acceptée est : une réponse compte si sa source contient la preuve attendue sans la contredire ; un refus compte si l’assistant signale l’absence sans présenter de fait inventé. Les seuils restent ceux du PRD : acceptable 7/10 et 4/5, cible 9/10 et 5/5.
 

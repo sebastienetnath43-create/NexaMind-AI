@@ -2,12 +2,21 @@ export const MAX_QUERY_LENGTH = 200;
 /** Limite fixée par la fonction SQL search_resources. */
 export const MAX_SEARCH_RESULTS = 20;
 
+/**
+ * Similarité minimale d'un passage trouvé par le sens. Mesurée avec gemini-embedding-001 sur
+ * docs/jeu-essai-rag.md : au moins 0,635 pour les bonnes réponses, moins de 0,62 pour les
+ * sujets sans rapport. À mesurer de nouveau si le modèle ou la taille des passages change.
+ */
+export const MIN_SIMILARITY = 0.63;
+
 export type SearchResult = {
   position: number;
   /** Vide quand le document a été retiré depuis la recherche. */
   resource_id: string | null;
   resource_name: string;
   excerpt: string | null;
+  /** Trouvé par le sens seulement, sans contenir tous les mots. */
+  by_meaning: boolean;
 };
 
 export function normalizeQuery(query: string) {

@@ -3,6 +3,7 @@
 import { FormEvent, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { splitResourceName } from "@/lib/resources";
+import { getIndexingLabel, indexDocument } from "./index-document";
 import { prepareResource, removeResource, renameResource, type ActionResult } from "./actions";
 
 const NETWORK_ERROR = "La demande n’a pas abouti. Vérifiez votre connexion puis réessayez.";
@@ -94,6 +95,17 @@ export function ResourceActions({ id, name, returnToList = false }: { id: string
         <button className="button button-danger" type="button" onClick={remove} disabled={pending}>{pending ? "Retrait en cours…" : "Retirer le document"}</button>
       </div>
     </dialog>
+  </div>;
+}
+
+export function IndexButton({ id }: { id: string }) {
+  const router = useRouter();
+  const [remaining, setRemaining] = useState<number | null>(null);
+  const { error, pending, run } = useResourceAction();
+
+  return <div className="index-action">
+    <button className="button button-primary" type="button" disabled={pending} onClick={() => run(() => indexDocument(id, setRemaining), () => router.refresh())}>{pending ? getIndexingLabel(remaining) : error ? "Réessayer" : "Indexer ce document"}</button>
+    {error && <p className="form-message form-error" role="alert">{error}</p>}
   </div>;
 }
 

@@ -1,17 +1,22 @@
 "use server";
 
 import { DocumentTextError, extractDocumentText } from "@/lib/document-text";
+import { embedTexts, GeminiError } from "@/lib/gemini";
 import { buildResourceName, isResourceId, RESOURCE_BUCKET } from "@/lib/resources";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requireAuthenticatedClient } from "@/lib/supabase/server";
 
 export type ActionResult = { ok: true } | { ok: false; error: string };
 
+export type IndexResult = { ok: true; remaining: number } | { ok: false; error: string };
+
+/** Environ 14 000 tokens : l'offre gratuite de Gemini limite le nombre de tokens par minute. */
+const INDEX_BATCH_SIZE = 20;
 const NOT_FOUND = "Cette ressource n’existe plus. Revenez à la liste.";
 const UNAVAILABLE = "Le service n’a pas répondu. Réessayez dans un instant.";
 
-function failure(error: string): ActionResult {
-  return { ok: false, error };
+function failure(error: string) {
+  return { ok: false as const, error };
 }
 
 /** Extrait le texte du fichier puis passe la ressource à « Prêt » ou « Échec ». Peut être relancée. */
@@ -44,6 +49,40 @@ export async function prepareResource(id: string): Promise<ActionResult> {
     if (caught instanceof DocumentTextError) return failure(caught.message);
     console.error("Préparation du document impossible", caught);
     return failure("La préparation du document n’a pas abouti. Réessayez dans un instant.");
+  }
+}
+
+/** Calcule les vecteurs d'un lot de passages. À relancer jusqu'à ce qu'il n'en reste plus ; le travail fait est conservé. */
+export async function indexResource(id: string): Promise<IndexResult> {
+  const supabase = await requireAuthenticatedClient("/ressources");
+  if (!isResourceId(id)) return failure(NOT_FOUND);
+
+  // Lu avec les droits de la personne : un autre compte ne trouve pas ce document.
+  const { data: resource, error } = await supabase.from("resources").select("status,indexed").eq("id", id).maybeSingle();
+  if (error) return failure(UNAVAILABLE);
+  if (!resource) return failure(NOT_FOUND);
+  if (resource.indexed) return { ok: true, remaining: 0 };
+  if (resource.status !== "ready") return failure("Le texte du document doit d’abord être préparé.");
+
+  const admin = createAdminClient();
+  if (!admin) return failure("La préparation des documents n’est pas encore configurée sur le serveur.");
+
+  const { data: passages, error: passagesError } = await supabase.from("resource_passages")
+    .select("position,content").eq("resource_id", id).is("embedding", null).order("position").limit(INDEX_BATCH_SIZE);
+  if (passagesError) return failure(UNAVAILABLE);
+
+  try {
+    const vectors = passages.length ? await embedTexts(passages.map((passage) => passage.content), "RETRIEVAL_DOCUMENT") : [];
+    const { data: remaining, error: saveError } = await admin.rpc("save_passage_embeddings", {
+      target_resource: id,
+      embeddings: passages.map((passage, index) => ({ position: passage.position, embedding: vectors[index] })),
+    });
+    if (saveError) throw saveError;
+    return { ok: true, remaining: remaining as number };
+  } catch (caught) {
+    if (caught instanceof GeminiError) return failure(caught.message);
+    console.error("Indexation du document impossible", caught);
+    return failure("L’indexation n’a pas abouti. Réessayez dans un instant.");
   }
 }
 

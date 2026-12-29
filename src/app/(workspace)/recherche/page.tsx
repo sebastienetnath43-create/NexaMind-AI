@@ -7,7 +7,7 @@ export default async function SearchPage() {
   return <>
     <p className="eyebrow">Votre espace privé</p>
     <h1>Recherche dans vos ressources</h1>
-    <p className="workspace-lead">Retrouvez un document à partir de quelques mots de son texte ou de son nom.</p>
+    <p className="workspace-lead">Retrouvez un document à partir de quelques mots ou d’une question.</p>
     <SearchForm />
     <p className="search-links"><Link href="/historique">Voir vos recherches précédentes →</Link></p>
   </>;

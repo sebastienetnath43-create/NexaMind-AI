@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { requireAuthenticatedClient } from "@/lib/supabase/server";
-import { ResourceSummary, getResourceStatus, getResourceType } from "@/lib/resources";
+import { ResourceSummary, getResourceType } from "@/lib/resources";
 import { ResourceActions } from "./resource-actions";
+import { ResourceStatusBadge } from "./resource-status";
 import { ResourceUploadForm } from "./upload-form";
 
 export default async function ResourcesPage() {
   const supabase = await requireAuthenticatedClient("/ressources");
-  const { data, error } = await supabase.from("resources").select("id,name,status,created_at").order("created_at", { ascending: false });
+  const { data, error } = await supabase.from("resources").select("id,name,status,indexed,created_at").order("created_at", { ascending: false });
   const resources = (data ?? []) as ResourceSummary[];
 
   return <>
@@ -21,7 +22,7 @@ export default async function ResourcesPage() {
           <span className="resource-file-icon">{resource.name.split(".").pop()?.toUpperCase()}</span>
           <span className="resource-name"><Link href={`/ressources/${resource.id}`}>{resource.name}</Link><small>Ajouté le {new Date(resource.created_at).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}</small></span>
           <span className="resource-kind">{getResourceType(resource.name)}</span>
-          <span className={`resource-status status-${resource.status}`}>{getResourceStatus(resource.status)}</span>
+          <ResourceStatusBadge resource={resource} />
           <ResourceActions id={resource.id} name={resource.name} />
         </div>)}</div>}
     </section>

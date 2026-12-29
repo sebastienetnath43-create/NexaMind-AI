@@ -13,6 +13,7 @@ beforeAll(async () => {
   await t.add(ALICE, "ancien.txt", "ancien.txt");
   await prepare("ancien.txt", "Un vieux manuel de jardinage.");
   await t.migrate("20261229150000_search_history.sql");
+  await t.migrate("20261229180000_semantic_search.sql");
 
   await t.add(ALICE, "climat.txt", "climat.txt");
   await prepare("climat.txt", drought);
