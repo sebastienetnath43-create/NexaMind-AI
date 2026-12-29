@@ -111,3 +111,25 @@ Confirmation globale : « J’ai testé et c’est bon. » Le détail de chaque 
 
 - [x] `20261229233000_resource_updates.sql` exécutée sur le vrai Supabase.
 - [x] Lot validé. Essais demandés faits dans l’application, tous conformes selon le demandeur : ajout de D2, mise à jour avec la version 2, refus de `pdf-illisible.pdf`, retour à la version d’origine.
+
+## Mise à jour — relecture du code (2026-12-29)
+
+| Story | Correction | Commit |
+|---|---|---|
+| E02-S1 — Ajouter un document | Une réponse perdue ne supprime plus le fichier d’un document peut-être enregistré | `1714681` |
+| E02-S5 — Retirer une ressource | « Annuler » et Échap sont bloqués pendant l’opération | `f8a6999`, `9a033f1` |
+| E02-S7 — Ranger un document | Un ajout dans un dossier supprimé entre-temps est expliqué | `4c0f52c` |
+| E02-S3 — Lire le détail d’une ressource | Un document en échec est signalé comme absent de la recherche | `3aa0244` |
+| E02-S2 — Parcourir les ressources | Dates à l’heure de Paris ; leur test détecte vraiment l’erreur | `b39a70c`, `fb40cbf` |
+| E02-S6 — Gérer des dossiers | Un nom de dossier trop long est expliqué | `4d7c433` |
+| E02-S1, E02-S5 | Tests ajoutés : stockage privé et retrait d’un document | `3c6821e`, `8ff68cc` |
+
+### Vérifications réalisées
+
+- Tests (240), lint, types et build réussis.
+- Dossier supprimé, document en échec, nom trop long et fenêtre bloquée contrôlés dans Edge avec un faux Supabase local.
+- La coupure réseau d’E02-S1 n’a été ni simulée ni testée.
+
+### Validation du demandeur (2026-12-29)
+
+Confirmation globale : « je valide ». Le détail de chaque essai n’a pas été précisé ; l’essai proposé était de créer un dossier avec un nom de plus de 80 caractères.

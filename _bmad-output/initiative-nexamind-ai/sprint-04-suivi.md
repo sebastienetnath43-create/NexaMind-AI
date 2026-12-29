@@ -27,3 +27,18 @@
 - [x] Exécuter `20261229150000_search_history.sql`.
 - [x] Rechercher un mot de `Sécheresse_hivernale.pdf`, ouvrir le résultat, puis le retrouver dans l’historique après rechargement.
 - [x] Avec un second compte : aucun résultat pour ce mot et historique séparé.
+
+## Mise à jour — relecture du code (2026-12-29)
+
+| Story | Correction | Commit |
+|---|---|---|
+| E03-S1 — Rechercher par mots-clés | Un document se retrouve par son nom complet, avec tirets et extension | `586edd7` |
+
+### Vérifications réalisées
+
+- Tests (240), lint, types et build réussis.
+- Migration `20261230090000_search_compound_words.sql` testée sur une base locale. Elle remplace la fonction de recherche, sans nouvelle table.
+
+### Validation du demandeur (2026-12-29)
+
+Confirmation globale : « je valide ». Le détail de chaque essai n’a pas été précisé ; il était demandé d’exécuter la migration sur le vrai Supabase, puis de chercher `D2-remboursements.md`.

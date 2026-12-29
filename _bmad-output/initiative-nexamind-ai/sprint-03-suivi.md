@@ -24,3 +24,19 @@
 - Renommer et retirer un document.
 - Autoriser l’adresse `/nouveau-mot-de-passe` dans les redirections Supabase Auth, puis essayer un lien reçu par e-mail.
 - [x] `20261229120000_private_spaces.sql` exécutée ; l’accueil d’un second compte n’affiche aucun document (2026-12-29).
+
+## Mise à jour — relecture du code (2026-12-29)
+
+| Story | Correction | Commit |
+|---|---|---|
+| E04-S1 — Préparer le texte | Une seconde préparation n’efface plus l’indexation | `ef0410b` |
+| E04-S1 — Préparer le texte | Tests de la préparation complétés | `f7e3b8d` |
+
+### Vérifications réalisées
+
+- Tests (240), lint, types et build réussis.
+- Correction couverte par des tests, sans contrôle à l’écran.
+
+### Validation du demandeur (2026-12-29)
+
+Confirmation globale : « je valide ». Le détail de chaque essai n’a pas été précisé ; aucun essai propre à cette correction n’avait été proposé.

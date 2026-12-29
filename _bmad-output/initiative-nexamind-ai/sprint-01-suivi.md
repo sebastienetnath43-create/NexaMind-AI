@@ -98,7 +98,7 @@ Lot choisi : les critères encore non remplis des stories sans IA. Plan : [plan-
 | Story | Ajout | Fichiers |
 |---|---|---|
 | E01-S1 — Première page | Avec une session ouverte, bouton « Ouvrir mon espace » | `src/app/page.tsx` |
-| E01-S3 — Tableau de bord | Salutation avec le nom, ajout de document toujours visible, 3 dernières recherches à reprendre, menu entièrement visible sur mobile | `espace/page.tsx`, `profile-name.tsx`, `src/lib/profile.ts` |
+| E01-S3 — Tableau de bord protégé | Salutation avec le nom, ajout de document toujours visible, 3 dernières recherches à reprendre, menu entièrement visible sur mobile | `espace/page.tsx`, `profile-name.tsx`, `src/lib/profile.ts` |
 | E01-S4 — Se connecter | Message quand la session est absente ou expirée, y compris pendant une action (renommer, rechercher) | `src/app/connexion/page.tsx`, `src/lib/supabase/proxy.ts` |
 | E02-S3, E05-S2 — États d’erreur | Pages « introuvable » et « erreur » en français, avec reprise et identifiant de suivi | `(workspace)/error.tsx`, `(workspace)/not-found.tsx`, `src/app/not-found.tsx` |
 
@@ -118,3 +118,22 @@ Confirmation globale : « J’ai revérifié dans le navigateur : les écarts so
 - Ouvrir `/ressources` sans session : message, connexion, puis retour sur les ressources.
 - Se déconnecter dans un autre onglet, puis renommer un document : retour à la connexion.
 - Ouvrir une adresse de ressource inexistante.
+
+## Mise à jour — relecture du code (2026-12-29)
+
+| Story | Correction | Commit |
+|---|---|---|
+| E01-S5 — Récupérer l’accès au compte | Un lien de récupération non validé est refusé, même si un autre compte est connecté | `b3e2709` |
+| E01-S5 — Récupérer l’accès au compte | La demande de lien ne révèle plus si un compte existe | `ecf3173` |
+| E01-S2 — Créer un compte | Le motif d’un refus d’inscription est expliqué | `cba69f4` |
+| E01-S2, E01-S5 — Mot de passe | Un mot de passe de plus de 72 octets est expliqué | `a4d7fa2` |
+| E01-S3 — Tableau de bord protégé | Test ajouté : refus des personnes sans session | `cd8e717` |
+
+### Vérifications réalisées
+
+- Tests (240), lint, types et build réussis.
+- Les quatre corrections contrôlées dans Edge avec un faux Supabase local.
+
+### Validation du demandeur (2026-12-29)
+
+Confirmation globale : « je valide ». Le détail de chaque essai n’a pas été précisé ; l’essai proposé était de changer son mot de passe avec un lien ouvert dans le même navigateur.
