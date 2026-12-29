@@ -5,7 +5,7 @@ Une entrée par lot validé, la plus récente en premier. Le détail est dans le
 ## 2026-12-29 — Relecture du code et corrections
 
 - **Fait :** relecture de toutes les stories développées, complétée par des relecteurs indépendants ; 13 corrections (dont celle d’un test) et 4 ajouts de tests, sans nouvelle fonctionnalité. La plus importante : un lien de récupération non validé pouvait ouvrir le changement de mot de passe d’un compte déjà connecté (E01-S5).
-- **Base de données :** `20261230090000_search_compound_words.sql`, à exécuter par le demandeur ; couverte par sa validation globale.
+- **Base de données :** `20261230090000_search_compound_words.sql` exécutée par le demandeur ; recherche par nom complet essayée, conforme.
 - **Vérifié :** 240 tests, lint, types et build réussis ; principaux écrans contrôlés dans Edge avec un faux Supabase local. La coupure réseau pendant un ajout (E02-S1) n’a été ni simulée ni testée.
 - **Laissé de côté :** historique limité à 50 recherches ; un fichier inutilisé, privé, peut rester stocké après une coupure.
 - **Suite :** assistant IA (sprints 7 et 8), à la séquence 9.

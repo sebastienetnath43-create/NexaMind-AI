@@ -41,4 +41,6 @@
 
 ### Validation du demandeur (2026-12-29)
 
-Confirmation globale : « je valide ». Le détail de chaque essai n’a pas été précisé ; il était demandé d’exécuter la migration sur le vrai Supabase, puis de chercher `D2-remboursements.md`.
+- [x] `20261230090000_search_compound_words.sql` exécutée avec succès sur le vrai Supabase.
+- [x] Lot validé (confirmation globale).
+- [x] Recherche de `D2-remboursements.md` essayée dans l’application : conforme.
