@@ -23,4 +23,4 @@
 - [x] Clé serveur renseignée ; un PDF passe de « En cours » à « Prêt » et son texte s’affiche.
 - Renommer et retirer un document.
 - Autoriser l’adresse `/nouveau-mot-de-passe` dans les redirections Supabase Auth, puis essayer un lien reçu par e-mail.
-- Exécuter `20261229120000_private_spaces.sql`, puis vérifier qu’un second compte ne voit pas les documents du premier.
+- [x] `20261229120000_private_spaces.sql` exécutée ; l’accueil d’un second compte n’affiche aucun document (2026-12-29).

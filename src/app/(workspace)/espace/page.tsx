@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { requireAuthenticatedClient } from "@/lib/supabase/server";
+import { SearchForm } from "../recherche/search-form";
 import { getResourceStatus, getResourceType } from "@/lib/resources";
 
 export default async function WorkspaceHome() {
@@ -15,9 +16,7 @@ export default async function WorkspaceHome() {
     <h1>Bienvenue dans votre espace</h1>
     <p className="workspace-lead">Retrouvez rapidement les documents de votre espace privé.</p>
     <section className="workspace-hero">
-      <div className="hero-symbol" aria-hidden="true">⌕</div>
-      <div><h2>Que souhaitez-vous savoir ?</h2><p>La recherche et l’assistant seront disponibles lorsque les ressources auront été préparées.</p></div>
-      <Link className="button button-primary" href="/ressources">Parcourir les ressources</Link>
+      <SearchForm label="Que souhaitez-vous retrouver ?" />
     </section>
     <div className="workspace-columns">
       <section className="workspace-panel">

@@ -87,7 +87,7 @@ export function ResourceActions({ id, name, returnToList = false }: { id: string
 
     <dialog className="dialog" ref={removeDialog} aria-labelledby={`${fieldId}-remove`}>
       <h2 id={`${fieldId}-remove`}>Retirer ce document ?</h2>
-      <p>« {name} » sera supprimé de votre espace. Cette action est définitive.</p>
+      <p>« {name} » sera supprimé de votre espace. Cette action est définitive ; seul son nom restera dans vos anciennes recherches.</p>
       {error && <p className="form-message form-error" role="alert">{error}</p>}
       <div className="dialog-actions">
         <button className="button button-secondary" type="button" onClick={() => removeDialog.current?.close()}>Annuler</button>
