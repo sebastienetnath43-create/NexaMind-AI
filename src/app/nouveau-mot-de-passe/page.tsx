@@ -3,16 +3,16 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
+import { hasRejectedRecoveryLink } from "@/lib/recovery-link";
 import { createClient } from "@/lib/supabase/client";
 
 type LinkState = "checking" | "valid" | "invalid";
 
 async function checkRecoveryLink(): Promise<LinkState> {
-  // Supabase signale un lien expiré dans l'adresse ; un lien valide ouvre une session.
-  const { search, hash } = window.location;
-  if (new URLSearchParams(search).has("error") || new URLSearchParams(hash.slice(1)).has("error")) return "invalid";
   try {
     const { data } = await createClient().auth.getSession();
+    // Une session seule ne suffit pas : elle peut appartenir à un autre compte que celui du lien.
+    if (hasRejectedRecoveryLink(window.location.search, window.location.hash)) return "invalid";
     return data.session ? "valid" : "invalid";
   } catch {
     return "invalid";
