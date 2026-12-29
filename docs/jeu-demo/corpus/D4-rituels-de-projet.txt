@@ -1,0 +1,5 @@
+Rituels de projet
+
+Document fictif de démonstration.
+
+Chaque équipe publie sa mise à jour de statut le jeudi avant 16 h. La revue de sprint a lieu le vendredi après-midi.

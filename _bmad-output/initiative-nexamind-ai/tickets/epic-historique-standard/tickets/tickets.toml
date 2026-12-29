@@ -1,0 +1,31 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Enregistrer une recherche"
+description = "Une recherche terminée est enregistrée pour le compte qui l’a lancée."
+verify = "Lancer une recherche, recharger l’application, puis vérifier sa présence ; contrôler qu’un autre compte ne la voit pas."
+covers = ["E05-REQ-01", "E05-REQ-05"]
+okrs = ["OKR-2"]
+invariants = ["INV-1", "INV-5"]
+context = ["docs/DESIGN.md", "docs/EXPERIENCE.md", "docs/maquettes/historique.html", "docs/architecture-technique.md"]
+references = ["design — docs/DESIGN.md, docs/EXPERIENCE.md, docs/maquettes/historique.html", "architecture — docs/architecture-technique.md (AD-3)"]
+after = ["epic-recherche-standard"]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Reprendre une recherche"
+description = "Une personne ouvre une recherche passée et retrouve sa requête et ses résultats."
+verify = "Ouvrir l’historique, vérifier le tri récent puis ancien et rouvrir une recherche enregistrée."
+covers = ["E05-REQ-02", "E05-REQ-03", "E05-REQ-04"]
+okrs = ["OKR-2"]
+invariants = ["INV-1", "INV-5"]
+context = ["docs/DESIGN.md", "docs/EXPERIENCE.md", "docs/maquettes/historique.html", "docs/architecture-technique.md"]
+references = ["design — docs/DESIGN.md, docs/EXPERIENCE.md, docs/maquettes/historique.html", "architecture — docs/architecture-technique.md (AD-3)"]
+after = [1]
+hitl = false
+risk = "low"
+refine = true
