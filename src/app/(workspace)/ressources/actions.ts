@@ -42,9 +42,13 @@ export async function prepareResource(id: string): Promise<ActionResult> {
     if (downloadError) throw downloadError;
 
     const content = await extractDocumentText(resource.name, new Uint8Array(await file.arrayBuffer()));
-    const { data: saved, error: saveError } = await admin.from("resources").update({ status: "ready", content }).eq("id", id).eq("storage_path", resource.storage_path).select("id").maybeSingle();
+    const { data: saved, error: saveError } = await admin.from("resources").update({ status: "ready", content })
+      .eq("id", id).eq("storage_path", resource.storage_path).neq("status", "ready").select("id").maybeSingle();
     if (saveError) throw saveError;
-    return saved ? { ok: true } : failure(CHANGED);
+    if (saved) return { ok: true };
+    // Déjà prêt grâce à une autre tentative : réécrire le texte effacerait son indexation.
+    const { data: latest } = await supabase.from("resources").select("status").eq("id", id).maybeSingle();
+    return latest?.status === "ready" ? { ok: true } : failure(CHANGED);
   } catch (caught) {
     // Ne pas écraser un succès obtenu entre-temps par une autre tentative.
     await admin.from("resources").update({ status: "failed" }).eq("id", id).eq("storage_path", resource.storage_path).neq("status", "ready");
