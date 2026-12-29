@@ -125,6 +125,14 @@ test("une question qui nomme un document retrouve ses passages, sans ouvrir ceux
   expect(await find(ALICE, "Que dit guide accueil bob ?", OTHER)).toEqual(["Guide_accueil.pdf"]);
 });
 
+test("un nom de document d'un seul mot ne contourne pas le seuil de pertinence", async () => {
+  const id = await addReady(ALICE, "Notes.txt", "Un mot ordinaire.", FOOD);
+  expect(await find(ALICE, "Quel est le prix des notes de musique ?", OTHER)).toEqual([]);
+  // Le document reste trouvable par son contenu.
+  expect(await find(ALICE, "un mot ordinaire", OTHER)).toEqual(["Notes.txt"]);
+  await t.as("authenticated", ALICE, `delete from public.resources where id = '${id}'`);
+});
+
 test("les résumés ont leur propre plafond", async () => {
   await t.db.exec("update public.usage_limits set per_day = 1 where kind = 'summary'");
   const consume = async () => (await t.as("authenticated", ALICE, "select public.consume_daily_usage('summary') as ok")).rows[0].ok;
