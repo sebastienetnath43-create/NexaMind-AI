@@ -62,7 +62,7 @@ Vérifié par le demandeur sur le vrai Supabase :
 
 ## Corrections après relecture indépendante — 2026-12-29
 
-**État : terminé et validé par le demandeur le 2026-12-29.** Le PDF avec un tableau n’a pas été essayé sur le vrai Supabase.
+**État : terminé et validé par le demandeur le 2026-12-29.**
 
 Une relecture du commit 4cf8ec9, faite après sa validation, a trouvé 10 défauts. Deux plans les traitent, chacun relu à son tour : `plan-corrections-relecture-pdf-delais.md` et `plan-echec-indexation-visible.md`.
 
@@ -82,8 +82,8 @@ Une relecture du commit 4cf8ec9, faite après sa validation, a trouvé 10 défau
 - [x] Exécuter la migration, puis ouvrir les ressources (captures du 2026-12-29).
 - [x] Limite d’indexation mise à 0 : message de limite et « Indexation échouée » dans la liste ; limite remise à 500, puis document « Prêt » (captures). L’essai a montré l’étiquette qui recouvrait « Ranger » : corrigé dans `src/app/globals.css`.
 - [x] « Indexation échouée » vue aussi sur l’accueil (réponse du demandeur).
-- [ ] Mettre à jour un PDF contenant un tableau : chaque ligne garde ses informations.
+- [x] Ajouter `tableau-regles.pdf`, puis le retirer : chaque ligne garde ses informations (« il me semble que tout est bon »).
 
 ## Observations encore ouvertes
 
-- Avant E04-S10, retirer `remboursements.txt` du compte de test : la mesure est prévue avec D1 à D5 seulement.
+- Avant E04-S10, retirer du compte de test `salles-consigne-cachee.md`, `guide-accueil.md` et `Sécheresse_hivernale.pdf` : la mesure est prévue avec D1 à D5 seulement. `remboursements.txt` n’est plus dans la liste (capture du 2026-12-29).
