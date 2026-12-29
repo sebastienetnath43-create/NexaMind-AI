@@ -7,6 +7,3 @@
 - source_plan: `plan-corrections-relecture-pdf-delais.md`
   summary: Quand la vérification de la session est abandonnée après 10 secondes, le renouvellement continue en arrière-plan ; s’il réussit, le navigateur ne reçoit pas les nouveaux cookies.
   evidence: `withSessionTimeout` n’arrête pas la demande d’auth-js. L’effet dépend de la tolérance de Supabase pour un jeton déjà utilisé, non vérifiée.
-- source_plan: `plan-echec-indexation-visible.md`
-  summary: Un fichier remplacé juste entre la dernière vérification et l’enregistrement des vecteurs pourrait recevoir ceux de l’ancien texte.
-  evidence: `indexResource` compare `storage_path` avant d’appeler `save_passage_embeddings`, qui ne reçoit pas ce chemin. Fenêtre très courte ; existait avant 4cf8ec9.

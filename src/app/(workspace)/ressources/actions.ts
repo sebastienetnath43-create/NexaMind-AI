@@ -114,6 +114,8 @@ export async function indexResource(id: string): Promise<IndexResult> {
     if (latest?.storage_path !== resource.storage_path) return failure(CHANGED);
     const { data: remaining, error: saveError } = await admin.rpc("save_passage_embeddings", {
       target_resource: id,
+      // La base refuse ces vecteurs si le fichier est remplacé juste après la vérification ci-dessus.
+      expected_path: resource.storage_path,
       embeddings: passages.map((passage, index) => ({ position: passage.position, embedding: vectors[index] })),
     });
     if (saveError) throw saveError;

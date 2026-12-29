@@ -39,9 +39,14 @@ function connect(role: string, uid: string) {
       };
       return query;
     },
-    rpc: async (_name: string, { target_resource, embeddings }: { target_resource: string; embeddings: unknown }) => ({
-      data: (await mocks.db.as(role, uid, `select public.save_passage_embeddings('${target_resource}', '${JSON.stringify(embeddings)}') as remaining`)).rows[0].remaining, error: null,
-    }),
+    rpc: async (_name: string, { target_resource, expected_path, embeddings }: { target_resource: string; expected_path: string; embeddings: unknown }) => {
+      await mocks.during?.();
+      try {
+        return { data: (await mocks.db.as(role, uid, `select public.save_passage_embeddings('${target_resource}', '${expected_path}', '${JSON.stringify(embeddings)}') as remaining`)).rows[0].remaining, error: null };
+      } catch (error) {
+        return { data: null, error: { code: "x", message: String(error) } };
+      }
+    },
   };
 }
 vi.mock("@/lib/supabase/server", () => ({ requireAuthenticatedClient: async () => connect("authenticated", ALICE) }));
@@ -61,12 +66,14 @@ beforeAll(async () => {
   id = (await t.add(ALICE, "note.txt", "note.txt")).rows[0].id as string;
   await asServer(`update public.resources set status = 'ready', content = 'Avant la migration.' where id = '${id}'`);
   await t.migrate("20261231120000_index_failures.sql");
+  await t.migrate("20261231150000_index_expected_file.sql");
 }, 60_000);
 
 afterAll(() => t?.db.close());
 
 beforeEach(async () => {
   vi.resetAllMocks();
+  mocks.during = null;
   vi.spyOn(console, "error").mockImplementation(() => {});
   mocks.usage.mockResolvedValue("allowed");
   mocks.embed.mockImplementation(async (texts: string[]) => texts.map(() => VECTOR));
@@ -138,9 +145,16 @@ test("un fichier remplacé pendant l'appel n'est pas marqué en échec", async (
   expect(await label()).toBe("À indexer");
 });
 
+test("un fichier remplacé juste avant l'enregistrement ne reçoit pas les vecteurs de l'ancien texte", async () => {
+  mocks.during = () => asServer(`update public.resources set storage_path = storage_path || '-3', content = 'Remplacé.' where id = '${id}'`);
+  expect(await indexResource(id)).toEqual({ ok: false, error: expect.stringContaining("Rechargez la page") });
+  expect(await label()).toBe("À indexer");
+  expect(await countPassages("embedding is not null")).toBe(0);
+});
+
 test("l'échec d'une tentative n'efface pas le succès d'une autre", async () => {
   mocks.embed.mockImplementationOnce(async () => {
-    await asServer(`select public.save_passage_embeddings('${id}', '[{"position":0,"embedding":${JSON.stringify(VECTOR)}}]')`);
+    await asServer(`select public.save_passage_embeddings('${id}', (select storage_path from public.resources where id = '${id}'), '[{"position":0,"embedding":${JSON.stringify(VECTOR)}}]')`);
     throw new GeminiError("panne");
   });
   await indexResource(id);
@@ -151,7 +165,7 @@ test("isolation : seul le serveur écrit cet état, et un autre compte ne le voi
   await expect(t.as("authenticated", ALICE, "update public.resources set index_failed = true")).rejects.toThrow(/permission denied/);
   await expect(t.as("authenticated", BOB, `insert into public.resources (name, storage_path, mime_type, size_bytes, index_failed)
     values ('b.txt', '${await t.spaceOf(BOB)}/b.txt', 'text/plain', 1, true)`)).rejects.toThrow(/permission denied/);
-  await expect(t.as("authenticated", ALICE, "select public.save_passage_embeddings(gen_random_uuid(), '[]')")).rejects.toThrow(/permission denied/);
+  await expect(t.as("authenticated", ALICE, "select public.save_passage_embeddings(gen_random_uuid(), 'x', '[]')")).rejects.toThrow(/permission denied/);
   await expect(t.as("anon", "", "select index_failed from public.resources")).rejects.toThrow(/permission denied/);
   expect(await read(BOB)).toBeUndefined();
 });
