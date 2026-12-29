@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "NexaMind AI — Vos connaissances, réunies",
-  description: "Retrouvez rapidement les ressources et connaissances de votre équipe avec NexaMind AI.",
+  description: "Retrouvez rapidement vos ressources et vos connaissances avec NexaMind AI.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

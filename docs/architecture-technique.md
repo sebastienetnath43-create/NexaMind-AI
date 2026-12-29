@@ -37,7 +37,7 @@ Le MVP est une application web Next.js hébergée sur Vercel. Supabase gère les
 ## Contexte et contraintes
 
 - Le PRD validé couvre les comptes, les ressources `.txt`, `.md` et PDF texte, la recherche, les réponses RAG, le résumé automatique et l’historique.
-- L’UX fixe un espace commun de démonstration : chaque compte connecté peut gérer les ressources communes.
+- Chaque compte dispose d’un espace privé, créé à l’inscription, et ne gère que ses propres ressources (décision du 29 décembre 2026, qui remplace l’espace commun).
 - Les réponses doivent présenter leurs sources et signaler quand les documents ne contiennent pas l’information.
 - Les outils imposés sont Next.js, Supabase, pgvector, Gemini et Vercel.
 - La cible est proche de zéro euro au départ et d’environ 50 utilisateurs en première année.
@@ -103,6 +103,7 @@ Les parcours « retrouver une réponse », « rechercher », « ajouter une ress
 |---|---|---|
 | Compte | Identité et connexion; l’identifiant est fourni par Supabase Auth. | Un compte peut être auteur de plusieurs messages, recherches et ressources. Pour une ressource, l’auteur est une métadonnée d’audit ; il ne détermine pas les droits de lecture, modification ou retrait. |
 | Profil | Nom d’affichage fourni à l’inscription et associé au compte. | Sert à personnaliser l’accueil; l’identité de connexion reste gérée par Supabase Auth. |
+| Espace | Propriétaire et date de création. | Un compte possède un seul espace, créé à l’inscription ; un espace contient ses ressources. |
 | Ressource | Nom, format, chemin Storage, état (`en cours`, `prête`, `échec`), dates et compte ayant ajouté le fichier. | Une ressource contient plusieurs passages. |
 | Passage | Texte extrait, position dans le document et vecteur pgvector. | Chaque passage appartient à une ressource et peut être cité par plusieurs réponses. |
 | Conversation | Titre et dates de création/mise à jour. | Une conversation appartient à un compte et contient plusieurs messages. |
@@ -116,13 +117,15 @@ erDiagram
   COMPTE ||--o{ CONVERSATION : possède
   CONVERSATION ||--o{ MESSAGE : contient
   COMPTE ||--o{ RECHERCHE : effectue
+  COMPTE ||--|| ESPACE : possède
+  ESPACE ||--o{ RESSOURCE : contient
   COMPTE ||--o{ RESSOURCE : auteur_audit
   RESSOURCE ||--o{ PASSAGE : contient
   MESSAGE ||--o{ SOURCE_REPONSE : cite
   PASSAGE ||--o{ SOURCE_REPONSE : justifie
 ```
 
-Les noms sont des concepts, pas une migration SQL prête à exécuter. Les types exacts, contraintes et index seront définis pendant la conception de la fonctionnalité d’import et de recherche. Le lien auteur–ressource sert à l’audit ; la ressource reste commune et ses droits ne sont pas filtrés sur cet auteur.
+Les noms sont des concepts, pas une migration SQL prête à exécuter. Les types exacts, contraintes et index seront définis pendant la conception de la fonctionnalité d’import et de recherche. Le lien auteur–ressource sert à l’audit ; les droits suivent l’espace privé auquel la ressource appartient.
 
 ## Règles communes
 
@@ -132,21 +135,21 @@ Les noms sont des concepts, pas une migration SQL prête à exécuter. Les types
 - Le réglage Supabase Auth de confirmation d’adresse est la source de vérité pour l’inscription : si la confirmation est active, aucune session interne n’est accordée avant le lien de confirmation ; sinon, l’inscription peut ouvrir l’accueil.
 - Toutes les pages internes et actions serveur refusent les personnes sans session valide.
 - Les tables privées activent RLS (Row Level Security : des règles SQL qui filtrent les lignes selon l’identité connectée).
-- Pour le MVP de démonstration, les ressources sont lisibles par toute personne connectée et modifiables par toute personne connectée, conformément au PRD.
-- L’auteur de la ressource est conservé à titre d’audit uniquement. Les règles RLS de PostgreSQL et Supabase Storage doivent autoriser les opérations prévues à toute session valide et refuser toute session absente ; aucune règle ne doit limiter une ressource à son auteur.
+- Les ressources sont lisibles et modifiables uniquement par le propriétaire de l’espace auquel elles appartiennent.
+- Les règles RLS de PostgreSQL et de Supabase Storage limitent chaque ressource, fichier, passage et vecteur à l’espace du compte connecté. L’auteur reste une métadonnée d’audit.
 - Quand une personne confirme le retrait, le serveur supprime le fichier de Storage ainsi que la ressource, ses passages et ses vecteurs. Les sources déjà enregistrées gardent leur titre et extrait en copie et signalent le retrait ; les résultats d’anciennes recherches indiquent que la ressource est indisponible.
 - Les conversations, messages et recherches restent privés à leur compte propriétaire.
 - Le navigateur ne reçoit jamais la clé de service Supabase ni la clé Gemini. Les opérations sensibles passent par le serveur; les règles RLS restent actives même si le serveur valide déjà la session.
-- Avant toute ouverture à plusieurs équipes ou données confidentielles, remplacer le partage commun par une isolation testée par espace ou équipe. Ce MVP n’est pas conçu pour séparer des clients entre eux.
+- L’isolation est faite par compte. Un partage entre membres d’une équipe demanderait une notion de membres d’un espace, hors MVP.
 
 | Données / opérations | Session absente | Toute session valide | Propriétaire de l’historique seulement |
 |---|---|---|---|
-| Ressources, fichiers Storage, passages et vecteurs | Refus lecture/écriture | Lecture, ajout, renommage et retrait autorisés | Sans rôle particulier ; l’auteur sert uniquement à l’audit |
+| Ressources, fichiers Storage, passages et vecteurs | Refus lecture/écriture | Ajout dans son propre espace | Lecture, renommage et retrait limités au propriétaire de l’espace |
 | Recherches enregistrées | Refus lecture/écriture | Création autorisée pour le compte courant | Lecture, reprise et suppression limitées au compte courant |
 | Conversations et messages | Refus lecture/écriture | Création autorisée pour le compte courant | Lecture et poursuite limitées au compte courant |
 | Sources de réponses enregistrées | Refus | Pas d’accès direct non rattaché à une conversation | Visibles uniquement avec la conversation du propriétaire |
 
-Les actions serveur qui utilisent une clé privilégiée doivent refaire les mêmes contrôles de session et de propriétaire, car cette clé peut contourner RLS. Vérifications de sécurité à faire pendant la réalisation : requête directe anonyme refusée pour chaque catégorie ; deux comptes peuvent gérer la même ressource ; un compte ne peut ni lire ni modifier les recherches, conversations et messages de l’autre.
+Les actions serveur qui utilisent une clé privilégiée doivent refaire les mêmes contrôles de session et de propriétaire, car cette clé peut contourner RLS. Vérifications de sécurité à faire pendant la réalisation : requête directe anonyme refusée pour chaque catégorie ; un compte ne peut ni lire ni modifier les ressources, fichiers, recherches, conversations et messages de l’autre.
 
 ### Erreurs et reprises
 
@@ -165,7 +168,7 @@ Chaque action serveur vérifie les entrées, la session, les droits et les limit
 
 1. **AD-1 — Un seul serveur applicatif.** Binds : toutes les capacités MVP. Rule : les pages et actions vivent dans le projet Next.js; les Route Handlers servent les opérations qui doivent appeler un service externe ou être déclenchées depuis le navigateur. Why : cela limite les coûts fixes et le nombre de projets à comprendre.
 2. **AD-2 — Base unique avec vecteurs.** Binds : ressources, recherche et assistant. Rule : les données métier et vecteurs restent dans PostgreSQL Supabase avec pgvector; aucun moteur de recherche séparé au MVP. Why : les mêmes règles d’accès peuvent couvrir les documents et leurs passages.
-3. **AD-3 — Documents communs, historiques privés.** Binds : ressources, conversations et recherches. Rule : l’accès aux ressources est partagé entre comptes connectés; un compte ne lit et ne modifie que son historique. Why : cela suit le parcours de démo sans imposer des rôles supplémentaires.
+3. **AD-3 — Un espace privé par compte.** Binds : ressources, conversations et recherches. Rule : un compte ne lit et ne modifie que les ressources de son espace et son historique. Why : les documents d’une personne ne doivent pas être visibles par une autre, alors que l’inscription est ouverte.
 4. **AD-4 — Récupération avant génération.** Binds : Q&A et résumé. Rule : le serveur fournit à Gemini seulement le contenu extrait et autorisé; sans passage jugé pertinent, il indique l’absence de source. Why : cette règle réduit les réponses inventées et rend chaque réponse vérifiable.
 5. **AD-5 — Clés privées côté serveur.** Binds : tous appels Supabase privilégiés et Gemini. Rule : seules les clés publiques prévues pour le navigateur y sont présentes; clés de service et Gemini restent dans les variables d’environnement serveur de Vercel. Why : un visiteur ne peut pas récupérer ces clés depuis les fichiers envoyés à son navigateur.
 6. **AD-6 — Limites d’usage explicites.** Binds : import, recherche, résumé et Q&A. Rule : appliquer les valeurs par défaut acceptées dans la section « Paramètres RAG » ; le jeu d’évaluation sert à calibrer le seuil de pertinence. Why : les services gratuits ont des limites et les appels IA peuvent coûter de l’argent.
@@ -202,9 +205,9 @@ Références tarifaires consultées le 28 décembre 2026 : [Supabase — tarifs 
 
 - **Pour la suite — serveur Next.js :** toutes les actions sensibles et les appels Gemini devront passer par le serveur. Les imports doivent rester sous les limites de taille et de durée de Vercel; si les PDF deviennent lourds, il faudra déplacer l’indexation vers un traitement en arrière-plan.
 - **Pour la suite — PostgreSQL et pgvector :** documents, passages, mots-clés, vecteurs et historique restent dans Supabase. Toute recherche devra appliquer les mêmes règles d’accès avant de renvoyer les résultats.
-- **Pour la suite — partage commun :** tout compte connecté peut lire et changer les ressources. L’ouverture à des équipes ou clients exige de modifier les règles d’accès et de vérifier que recherche, fichiers et vecteurs respectent le cloisonnement.
+- **Pour la suite — espaces privés :** recherche, fichiers, passages et vecteurs doivent toujours être filtrés par espace. Un partage d’équipe demanderait de nouvelles règles d’accès.
 - **Coûts — quand ils commencent :** Vercel et Supabase coûtent quand les conditions d’usage professionnel ou les limites gratuites ne suffisent plus; Gemini peut coûter dès le premier appel selon le modèle, ou quand le quota gratuit est épuisé. Un domaine personnalisé coûte dès son achat.
-- **Difficile à changer — isolation des données :** passer de ressources communes à des ressources privées ou par équipe demande de revoir les règles RLS, les relations de données, les chemins de fichiers et les recherches; cela doit précéder les données réelles.
+- **Difficile à changer — isolation des données :** passer d’un espace par compte à des espaces d’équipe demande de revoir les règles RLS, les relations, les chemins de fichiers et les recherches.
 - **Difficile à changer — modèle d’embeddings :** changer de modèle ou de taille de vecteur demande de recalculer les vecteurs de tous les passages et de reconstruire les index; le faire avant d’avoir beaucoup de documents coûte moins cher.
 - **Difficile à changer — fournisseur de stockage ou de base :** les règles RLS, l’API Supabase et le stockage lient une partie de l’application à Supabase. Garder les appels derrière des fonctions serveur rend un remplacement futur plus localisé, mais demande tout de même une migration.
-- **Décisions retenues :** espace commun pour la démo; inscription ouverte; recherches textuelles et sémantiques combinées; résumé affiché sans sauvegarde durable; import direct vers Storage et indexation déclenchée par le serveur; appels Gemini plafonnés. Ces choix évitent de bloquer la démo et restent révisables avant un usage professionnel.
+- **Décisions retenues :** un espace privé par compte; inscription ouverte; recherches textuelles et sémantiques combinées; résumé affiché sans sauvegarde durable; import direct vers Storage et indexation déclenchée par le serveur; appels Gemini plafonnés. Ces choix évitent de bloquer la démo et restent révisables avant un usage professionnel.

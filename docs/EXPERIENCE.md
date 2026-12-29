@@ -4,7 +4,7 @@
 
 ## Repères
 
-Ce document complète le [PRD validé](../_bmad-output/nexamind-ai/prd-nexamind-ai.md) et le [système visuel](DESIGN.md). Le MVP vise les collaborateurs et nouvelles recrues authentifiés dans un espace commun de démonstration. Toute personne connectée peut gérer les ressources.
+Ce document complète le [PRD validé](../_bmad-output/nexamind-ai/prd-nexamind-ai.md) et le [système visuel](DESIGN.md). Le MVP vise les collaborateurs et nouvelles recrues authentifiés dans un espace privé par compte (décision du 29 décembre 2026). Chaque personne gère uniquement ses propres ressources.
 
 L’application utilise un menu latéral commun. L’écran d’accueil est le point d’entrée après connexion et met en avant la question à poser, avec les ressources et conversations récentes. Les ressources et conversations sont conservées et consultables après une nouvelle visite, conformément au PRD.
 

@@ -13,7 +13,7 @@ export default async function WorkspaceHome() {
   return <>
     <p className="eyebrow">Votre espace de travail</p>
     <h1>Bienvenue dans votre espace</h1>
-    <p className="workspace-lead">Retrouvez rapidement les ressources partagées de votre équipe.</p>
+    <p className="workspace-lead">Retrouvez rapidement les documents de votre espace privé.</p>
     <section className="workspace-hero">
       <div className="hero-symbol" aria-hidden="true">⌕</div>
       <div><h2>Que souhaitez-vous savoir ?</h2><p>La recherche et l’assistant seront disponibles lorsque les ressources auront été préparées.</p></div>
@@ -28,7 +28,7 @@ export default async function WorkspaceHome() {
             <span className="resource-name"><strong>{resource.name}</strong><small>{getResourceType(resource.name)} · {new Date(resource.created_at).toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}</small></span>
             <span className={`resource-status status-${resource.status}`}>{getResourceStatus(resource.status)}</span>
           </Link>)}</div>
-          : <div className="empty-panel"><span className="empty-icon">▤</span><p>Les documents ajoutés à l’espace commun apparaîtront ici.</p><Link className="button button-secondary" href="/ressources">Ajouter un document</Link></div>}
+          : <div className="empty-panel"><span className="empty-icon">▤</span><p>Les documents ajoutés à votre espace apparaîtront ici.</p><Link className="button button-secondary" href="/ressources">Ajouter un document</Link></div>}
       </section>
       <section className="workspace-panel">
         <div className="panel-heading"><h2>Conversations récentes</h2></div>

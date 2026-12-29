@@ -14,14 +14,14 @@ risk: medium
 # E02 — Ressources documentaires
 
 ## Description
-Une personne connectée ajoute, consulte et organise des fichiers `.txt`, `.md` et PDF texte dans l’espace commun.
+Une personne connectée ajoute, consulte et organise des fichiers `.txt`, `.md` et PDF texte dans son espace privé.
 
 ## Outcome
 Les ressources utiles sont visibles et consultables par les personnes connectées.
 
 ## Invariants
 - **INV-1 — Accès protégé :** Le système shall refuser les fonctions et contenus internes aux personnes sans session valide.
-- **INV-RES-1 — Ressources de démonstration :** Toute personne connectée shall pouvoir consulter et gérer les ressources communes du MVP.
+- **INV-RES-1 — Espace privé :** Chaque compte shall consulter et gérer uniquement les ressources de son espace.
 
 ## Requirements
 - **E02-REQ-01 :** WHEN une personne connectée ajoute un fichier `.txt`, `.md` ou PDF texte, le système shall l’enregistrer et montrer son état.

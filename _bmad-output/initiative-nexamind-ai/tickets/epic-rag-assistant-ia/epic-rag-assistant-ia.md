@@ -24,7 +24,7 @@ Les utilisateurs obtiennent des réponses documentaires vérifiables et l’assi
 - **INV-3 — Réponses sourcées :** Quand l’assistant répond à une question documentaire, le système shall afficher les sources utilisées.
 - **INV-4 — Pas de réponse sans preuve :** IF aucun passage pertinent n’existe, THEN l’assistant shall signaler l’information absente et éviter de présenter une supposition comme un fait.
 - **INV-5 — Historique privé :** Chaque compte shall consulter uniquement ses recherches et conversations.
-- **INV-RES-1 — Ressources de démonstration :** Toute personne connectée shall pouvoir consulter et gérer les ressources communes du MVP.
+- **INV-RES-1 — Espace privé :** Chaque compte shall consulter et gérer uniquement les ressources de son espace.
 
 ## Requirements
 - **E04-REQ-01 :** WHEN un fichier accepté est ajouté, le système shall extraire son texte et afficher l’état de préparation.

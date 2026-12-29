@@ -21,7 +21,7 @@ L’utilisateur retrouve une ressource sans dépendre de l’assistant IA.
 
 ## Invariants
 - **INV-1 — Accès protégé :** Le système shall refuser les fonctions et contenus internes aux personnes sans session valide.
-- **INV-RES-1 — Ressources de démonstration :** Toute personne connectée shall pouvoir consulter et gérer les ressources communes du MVP.
+- **INV-RES-1 — Espace privé :** Chaque compte shall consulter et gérer uniquement les ressources de son espace.
 
 ## Requirements
 - **E03-REQ-01 :** WHEN une personne envoie des mots-clés, le système shall chercher dans les ressources prêtes et afficher les correspondances.

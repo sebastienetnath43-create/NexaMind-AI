@@ -47,7 +47,7 @@ export default function Home() {
         <div className="landing-copy">
           <p className="eyebrow"><span className="eyebrow-mark" /> Votre espace de travail documentaire</p>
           <Suspense fallback={null}><SessionIndicator /></Suspense>
-          <h1 id="landing-title">Retrouvez les connaissances de votre équipe.</h1>
+          <h1 id="landing-title">Retrouvez toutes vos connaissances.</h1>
           <p className="landing-lead">
             Rassemblez vos ressources et retrouvez rapidement les informations utiles à votre travail.
           </p>
@@ -63,7 +63,7 @@ export default function Home() {
           <div className="visual-card visual-card-back"><span className="visual-file file-lilac">MD</span><span className="visual-lines"><i /><i /><i /></span></div>
           <div className="visual-card visual-card-front">
             <div className="visual-card-top"><span className="visual-file">PDF</span><span className="visual-dots">•••</span></div>
-            <strong>Guide de lancement</strong><span className="visual-caption">Ressource de l’équipe · Prête</span>
+            <strong>Guide de lancement</strong><span className="visual-caption">Votre document · Prêt</span>
             <div className="visual-divider" /><div className="visual-search"><span>⌕</span> Comment démarrer un projet ?</div>
             <div className="visual-answer"><span className="answer-spark">✦</span><div><b>Une réponse, avec ses sources.</b><i /><i /></div></div>
           </div>

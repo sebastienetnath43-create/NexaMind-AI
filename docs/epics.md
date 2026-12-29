@@ -18,7 +18,7 @@
 
 ## Décisions et points restant à valider
 
-- Le MVP conserve un espace commun : tout compte connecté peut consulter et gérer les ressources ; les recherches et conversations restent privées à leur compte.
+- Chaque compte a un espace privé (décision du 29 décembre 2026) : ressources, recherches et conversations sont visibles par leur propriétaire uniquement.
 - Valeurs par défaut acceptées : fichier 10 Mio, embeddings `gemini-embedding-001` en 768 dimensions, génération `gemini-3.5-flash-lite`, passages 700/100 tokens, jusqu’à 5 passages et seuil calibré sur le jeu.
 - Le jeu synthétique de 10 questions avec réponse présente et 5 sans réponse est validé dans `docs/jeu-essai-rag.md` ; aucun résultat n’est attendu avant l’exécution sur une application construite.
 
@@ -43,7 +43,7 @@ Une personne connectée ajoute, consulte et organise des fichiers `.txt`, `.md` 
 
 | Story | User story | Critères d’acceptation |
 |---|---|---|
-| E02-S1 — Ajouter un document · Sprint 2 | En tant qu’utilisateur connecté, je veux ajouter un fichier texte, Markdown ou PDF texte afin de le rendre disponible dans l’espace commun. | Un fichier accepté apparaît avec son état de préparation ; un format refusé ou un fichier illisible affiche une explication. |
+| E02-S1 — Ajouter un document · Sprint 2 | En tant qu’utilisateur connecté, je veux ajouter un fichier texte, Markdown ou PDF texte afin de le rendre disponible dans mon espace. | Un fichier accepté apparaît avec son état de préparation ; un format refusé ou un fichier illisible affiche une explication. |
 | E02-S2 — Parcourir les ressources · Sprint 2 | En tant qu’utilisateur connecté, je veux voir les ressources dans une liste afin de choisir un document. | Chaque ressource affiche son nom, son type, sa date et son état ; si la liste est vide, l’écran propose d’ajouter un document ; si la liste ne charge pas, un message propose de réessayer. |
 | E02-S3 — Lire le détail d’une ressource · Sprint 2 | En tant qu’utilisateur connecté, je veux lire le contenu d’un document afin de vérifier ce que j’ai ajouté. | Un document prêt affiche son contenu ; un document encore en préparation ou en échec affiche son état et explique qu’il n’est pas disponible pour la recherche. |
 | E02-S4 — Renommer une ressource · Sprint 3 | En tant qu’utilisateur connecté, je veux renommer un document afin de reconnaître son contenu dans la liste. | Un nouveau nom valide apparaît dans la liste et le détail ; un nom refusé est expliqué et peut être corrigé. |
@@ -121,4 +121,4 @@ La revue confirme que chaque fonction du challenge est rattachée à au moins un
 
 - Les PDF scannés et l’OCR ne sont pas pris en charge.
 - Les connexions à Drive, Notion, Slack, courriel ou CRM, les rôles avancés, le SSO et les agents qui agissent sur d’autres services restent hors MVP.
-- Les ressources sont partagées entre personnes connectées ; l’historique reste privé par compte. L’usage multi-équipes attend une vérification de l’isolation des données.
+- Ressources et historique sont privés par compte ; le partage entre membres d’une équipe est hors MVP.

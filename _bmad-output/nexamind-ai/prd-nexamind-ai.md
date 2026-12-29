@@ -37,7 +37,7 @@ mode: freeform
 
 **Utilisateurs directs — hypothèse :** les collaborateurs et nouvelles recrues de NexaWorks utilisent le MVP. Les indépendants, petites entreprises et équipes projet accompagnés par NexaWorks sont des bénéficiaires indirects ; le challenge ne demande pas explicitement qu’ils aient un compte.
 
-**Décisions confirmées :** le MVP utilise un espace commun de démonstration. Tout utilisateur authentifié peut ajouter, organiser et consulter les ressources, sans rôle dédié. Avant tout usage multi-équipes, l’équipe doit effectuer une revue d’isolation des données.
+**Décisions confirmées :** chaque compte dispose d’un espace privé, créé à l’inscription (décision du demandeur du 2026-12-29, qui remplace l’espace commun de démonstration). L’utilisateur ajoute, organise et consulte ses propres ressources, sans rôle dédié. Avant tout usage multi-équipes, l’équipe doit effectuer une revue d’isolation des données.
 
 ## Objectifs et résultats clés
 
@@ -88,7 +88,7 @@ Les parcours ci-dessous traduisent les fonctions du challenge en vérifications 
 ### À reporter en V2
 
 - Connexion et synchronisation avec Drive, Notion, Slack, courriel ou CRM. **Hypothèse de découpage de la note.** À reprendre si l’import manuel ne suffit pas à démontrer l’usage.
-- Rôles d’équipe détaillés, SSO d’entreprise et permissions fines. **Hypothèse de découpage de la note.** À reprendre si le partage commun pose un problème de confidentialité.
+- Rôles d’équipe détaillés, SSO d’entreprise et permissions fines. **Hypothèse de découpage de la note.** À reprendre si un partage entre membres d’une équipe devient nécessaire.
 - Agents capables d’effectuer des actions externes, édition collaborative en temps réel, OCR complexe, audio ou vidéo et tableaux de suivi avancés. **Hypothèse de découpage de la note.**
 
 ### Hors objectif de ce PRD
@@ -169,11 +169,11 @@ CAP-5. Enregistre et rend consultables les recherches ou échanges antérieurs. 
 |---|---|---|---|
 | OQ-6 | Utilisateurs directs : collaborateurs et nouvelles recrues de NexaWorks. Les clients accompagnés sont des bénéficiaires indirects et ne sont pas inclus dans les comptes du MVP. Décision confirmée par le demandeur pendant la validation UX. | Produit / demandeur | Résolue le 2026-12-23 |
 
-**Décisions confirmées par le demandeur :** formats `.txt`, `.md` et PDF texte sans OCR ; espace commun de démonstration ; gestion par tout utilisateur authentifié sans rôles dédiés ; résumé automatique ; seuils OKR avec plancher « Acceptable » et cible sur le jeu figé de 10 questions avec réponse présente et 5 sans réponse. La revue d’isolation précède tout usage multi-équipes.
+**Décisions confirmées par le demandeur :** formats `.txt`, `.md` et PDF texte sans OCR ; espace privé par compte (2026-12-29) ; gestion par le propriétaire, sans rôles dédiés ; résumé automatique ; seuils OKR avec plancher « Acceptable » et cible sur le jeu figé de 10 questions avec réponse présente et 5 sans réponse. La revue d’isolation précède tout usage multi-équipes.
 
 **Risques à surveiller :**
 
 - Des contenus de démonstration trop courts ou imprécis peuvent donner une impression trompeuse de qualité RAG. Préparer des questions dont les réponses existent et des questions dont les réponses sont absentes.
-- Le partage commun convient à la démonstration confirmée. Un usage multi-équipes doit attendre la revue d’isolation définie par INV-2.
+- L’isolation est faite par compte. Un usage multi-équipes doit attendre la revue d’isolation définie par INV-2.
 - L’import doit accepter uniquement `.txt`, `.md` et PDF texte au MVP ; exclure les PDF scannés et l’OCR.
 - Le challenge évalue aussi la démarche de Vibe Coding et la qualité des itérations. Garder une trace séparée des prompts, corrections et validations pendant la réalisation ; ces éléments ne sont pas une fonction de l’application.

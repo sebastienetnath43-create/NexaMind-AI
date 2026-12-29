@@ -11,6 +11,8 @@
 | E02-S5 — Retirer | Codée pour le fichier et la ressource ; passages, citations et anciens résultats seront traités quand ils existeront | `resource-actions.tsx`, `actions.ts` |
 | E01-S5 — Nouveau mot de passe | Codée | `src/app/nouveau-mot-de-passe/page.tsx` |
 
+**Décision du demandeur (2026-12-29) :** un espace privé par compte remplace l’espace commun. La migration `20261229120000_private_spaces.sql` crée les espaces et rattache les documents existants à leur auteur.
+
 ## Vérifications réalisées
 
 - Tests, lint et build réussis.
@@ -21,4 +23,4 @@
 - [x] Clé serveur renseignée ; un PDF passe de « En cours » à « Prêt » et son texte s’affiche.
 - Renommer et retirer un document.
 - Autoriser l’adresse `/nouveau-mot-de-passe` dans les redirections Supabase Auth, puis essayer un lien reçu par e-mail.
-- Vérifier le partage avec un second compte.
+- Exécuter `20261229120000_private_spaces.sql`, puis vérifier qu’un second compte ne voit pas les documents du premier.

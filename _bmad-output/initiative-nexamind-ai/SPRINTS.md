@@ -95,7 +95,7 @@ Objectif : éviter les réponses inventées, rendre les erreurs récupérables e
 ## Décisions retenues et validations restantes
 
 - Le découpage de référence comporte 26 stories ; les tickets et le plan de sprint doivent correspondre à cette liste.
-- Les ressources sont communes et modifiables par tout compte connecté ; recherches et conversations restent privées à leur compte.
+- Chaque compte a un espace privé : ressources, recherches et conversations sont privées (décision du 2026-12-29).
 - Le premier écran est une page d’accueil publique simple avec les accès connexion et inscription.
 - La recherche standard est une recherche par mots-clés ; la recherche sémantique et hybride arrive avec l’IA.
 - « Organiser » signifie renommer ou retirer ; dossiers et catégories sont hors MVP.

@@ -30,11 +30,12 @@ export function ResourceUploadForm() {
     let added = false;
     try {
       const supabase = createClient();
-      const { data: userData, error: userError } = await supabase.auth.getUser();
-      if (userError || !userData.user) throw new Error("session");
+      // La base ne renvoie que l'espace du compte connecté.
+      const { data: space, error: spaceError } = await supabase.from("spaces").select("id").single();
+      if (spaceError) throw spaceError;
       const extension = file.name.split(".").pop()?.toLowerCase() ?? "txt";
       const mimeType = getResourceMimeType(file.name);
-      const path = `${crypto.randomUUID()}.${extension}`;
+      const path = `${space.id}/${crypto.randomUUID()}.${extension}`;
       const { error: uploadError } = await supabase.storage.from(RESOURCE_BUCKET).upload(path, file, { contentType: mimeType, upsert: false });
       if (uploadError) throw uploadError;
 
@@ -66,7 +67,7 @@ export function ResourceUploadForm() {
 
   return <section className="upload-card" aria-label="Ajouter un document">
     <div className="upload-mark" aria-hidden="true">↑</div>
-    <div className="upload-copy"><strong>Ajoutez un document à l’espace commun</strong><p>Formats acceptés : TXT, Markdown et PDF texte. Taille maximale : {MAX_RESOURCE_SIZE / 1024 / 1024} Mio. Les PDF scannés ne sont pas pris en charge.</p>
+    <div className="upload-copy"><strong>Ajoutez un document à votre espace</strong><p>Formats acceptés : TXT, Markdown et PDF texte. Taille maximale : {MAX_RESOURCE_SIZE / 1024 / 1024} Mio. Les PDF scannés ne sont pas pris en charge.</p>
       <label className="file-picker">{file ? "Choisir un autre fichier" : "Choisir un fichier"}<input type="file" accept=".txt,.md,.pdf,text/plain,text/markdown,application/pdf" disabled={pending} onChange={(event) => { selectFile(event.target.files?.[0] ?? null); event.target.value = ""; }} /></label>
       {file && <span className="selected-file">{file.name} · {(file.size / (1024 * 1024)).toFixed(2)} Mio</span>}
     </div>

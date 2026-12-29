@@ -48,7 +48,7 @@ Un collaborateur connecté peut ajouter et retrouver des ressources, puis obteni
 - **INV-3 — Réponses sourcées :** Quand l’assistant répond à une question documentaire, le système shall afficher les sources utilisées.
 - **INV-4 — Pas de réponse sans preuve :** IF aucun passage pertinent n’existe, THEN l’assistant shall signaler l’information absente et éviter de présenter une supposition comme un fait.
 - **INV-5 — Historique privé :** Chaque compte shall consulter uniquement ses recherches et conversations.
-- **INV-RES-1 — Ressources de démonstration :** Toute personne connectée shall pouvoir consulter et gérer les ressources communes du MVP.
+- **INV-RES-1 — Espace privé :** Chaque compte shall consulter et gérer uniquement les ressources de son espace.
 
 ## Done when
 
@@ -85,6 +85,6 @@ Un collaborateur connecté peut ajouter et retrouver des ressources, puis obteni
 - Decision: 2026-12-28 — paramètres RAG par défaut acceptés : fichier 10 Mio, `gemini-embedding-001`/768 dimensions, `gemini-3.5-flash-lite`, passages 700/100 tokens, maximum 5 passages et seuil calibré sur le jeu d’essai.
 - Decision: 2026-12-28 — le retrait confirmé supprime le fichier et ses passages/vecteurs ; les citations gardent titre/extrait avec indication de retrait et les anciens résultats sont indiqués indisponibles.
 - Decision: 2026-12-28 — le demandeur retient le découpage de `docs/epics.md` à 26 stories ; les tickets et plans BMAD doivent rester alignés sur cette liste.
-- Decision: 2026-12-28 — l’espace de démonstration reste commun et modifiable par tout compte connecté ; recherches et conversations restent privées à leur compte.
+- Decision: 2026-12-29 — un espace privé par compte remplace l’espace commun de démonstration ; ressources, recherches et conversations sont privées.
 - Decision: 2026-12-28 — le jeu synthétique de 10 questions avec preuve et 5 questions sans réponse dans `docs/jeu-essai-rag.md` est validé par le demandeur ; aucun résultat n’est mesuré avant l’exécution sur une application construite.
 - Décision de découpage: les fonctions IA sont réunies dans le dernier epic E04, avec les sprints dans l’ordre préparation des données, recherche des passages, réponses et sources, puis qualité et garde-fous.

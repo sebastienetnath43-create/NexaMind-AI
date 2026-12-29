@@ -102,7 +102,7 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
       <section className="auth-card" aria-labelledby="auth-title">
         <p className="eyebrow">Votre espace de travail</p>
         <h1 id="auth-title">{isSignup ? "Créer votre compte" : "Connectez-vous"}</h1>
-        <p className="auth-lead">{isSignup ? "Accédez aux ressources et aux connaissances de votre équipe." : "Retrouvez vos ressources et reprenez votre activité."}</p>
+        <p className="auth-lead">{isSignup ? "Créez votre espace privé pour vos documents et vos connaissances." : "Retrouvez vos ressources et reprenez votre activité."}</p>
         <form onSubmit={handleSubmit} noValidate>
           {isSignup && <div className="form-field"><label htmlFor="name">Nom</label><input id="name" name="name" autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} required placeholder="Alex Martin" /></div>}
           <div className="form-field"><label htmlFor="email">Adresse e-mail</label><input id="email" name="email" type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} required placeholder="vous@exemple.fr" /></div>
