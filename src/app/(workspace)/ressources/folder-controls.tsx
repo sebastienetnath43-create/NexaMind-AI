@@ -2,7 +2,7 @@
 
 import { FormEvent, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { type Folder, MAX_FOLDER_NAME } from "@/lib/folders";
+import type { Folder } from "@/lib/folders";
 import type { ActionResult } from "./actions";
 import { createFolder, moveResource, removeFolder, renameFolder } from "./folder-actions";
 import { useNotice } from "./notice";
@@ -38,7 +38,7 @@ function FolderNameDialog({ trigger, triggerClass, title, initial = "", submit, 
     <dialog className="dialog" ref={dialog} aria-labelledby={`${id}-title`} onCancel={(event) => { if (pending) event.preventDefault(); }}>
       <form onSubmit={save} noValidate>
         <h2 id={`${id}-title`}>{title}</h2>
-        <div className="form-field"><label htmlFor={`${id}-name`}>Nom du dossier</label><input id={`${id}-name`} value={name} maxLength={MAX_FOLDER_NAME} onChange={(event) => setName(event.target.value)} autoComplete="off" /></div>
+        <div className="form-field"><label htmlFor={`${id}-name`}>Nom du dossier</label><input id={`${id}-name`} value={name} onChange={(event) => setName(event.target.value)} autoComplete="off" /></div>
         {error && <p className="form-message form-error" role="alert">{error}</p>}
         <div className="dialog-actions">
           <button className="button button-secondary" type="button" onClick={() => dialog.current?.close()} disabled={pending}>Annuler</button>
