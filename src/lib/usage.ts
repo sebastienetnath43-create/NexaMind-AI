@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 /** Types définis dans la table usage_limits, avec leur plafond journalier. */
-export type UsageKind = "search" | "passage" | "question";
+export type UsageKind = "search" | "passage" | "question" | "summary";
 
 /**
  * Compte une utilisation de Gemini pour le compte connecté, à appeler avant Gemini.

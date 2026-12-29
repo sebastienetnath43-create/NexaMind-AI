@@ -9,7 +9,7 @@
 | E04-S9 — Reprendre après une panne | Terminée pour les questions ; la reprise du résumé viendra avec E04-S7 | `assistant/question-form.tsx`, `assistant/actions.ts` |
 | E02-S5 — Citations d’un document retiré (reporté ici) | Terminée | Même migration, `assistant/[id]/page.tsx` |
 
-Lot suivant : E04-S6 (question complémentaire, conversations dans l’historique), E04-S7 (résumé), puis E04-S10 (mesure de qualité).
+Lot suivant : E04-S6 et E04-S7, dans `sprint-07-suivi.md` ; puis E04-S10 (mesure de qualité).
 
 ## Choix
 

@@ -2,6 +2,15 @@
 
 Une entrée par lot validé, la plus récente en premier. Le détail est dans les fichiers `sprint-0X-suivi.md` ; les lots antérieurs au 29 décembre 2026 au soir sont dans ces suivis et dans l’historique Git.
 
+## 2026-12-29 — Conversations, résumé et démonstration
+
+- **Fait :** poursuivre une conversation et la retrouver dans l’historique (E04-S6), résumer un document (E04-S7), charger les cinq documents fictifs avec un bouton (suite d’E02-S9), retrouver un document nommé dans une question. 29 stories sur 30.
+- **Base de données :** `20261231090000_conversations.sql` exécutée par le demandeur.
+- **Vérifié :** 340 tests, lint, types et build réussis ; démonstration, résumé, conversation suivie, historique, coupure du Wi-Fi et second compte essayés par le demandeur sur le vrai Supabase, tous conformes.
+- **Décisions :** 20 résumés par compte et par jour ; résumé affiché sans être enregistré ; les échanges passés aident à comprendre une question, sans servir de preuve.
+- **À reprendre :** extrait d’un PDF qui mélange deux phrases ; page restée une fois sur « Chargement… », cause non établie.
+- **Suite :** mise en ligne (séquence 12), puis mesure de qualité (E04-S10, séquence 13).
+
 ## 2026-12-29 — L’assistant répond avec ses sources
 
 - **Fait :** poser une question et obtenir une réponse avec ses sources (E04-S5), signaler une information absente (E04-S8), réessayer après une panne sans doublon (E04-S9). Le critère d’E02-S5 sur les citations d’un document retiré est clos. 27 stories sur 30.

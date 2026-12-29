@@ -240,6 +240,16 @@ h1,h2,h3 { font-weight: 700; }
 .history-list a { min-height: 66px; padding: 12px 17px; display: grid; grid-template-columns: 40px minmax(0,1fr) auto; align-items: center; gap: 13px; text-decoration: none; }
 .history-list a:hover { background: #fbfcff; }
 .history-open { color: var(--blue); font-size: 12px; font-weight: 650; }
+.history-day + .history-day { margin-top: 22px; }
+.history-day h2 { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+.history-day h2::first-letter { text-transform: uppercase; }
+.summary-card > .form-message { flex-basis: 100%; margin: 0; }
+.summary-card button:disabled { opacity: .7; cursor: wait; }
+.summary-result { flex-basis: 100%; min-width: 0; overflow-wrap: anywhere; }
+.summary-result:empty { margin-top: -14px; }
+.index-card p.summary-text { margin-top: 0; color: var(--ink); font-size: 15px; line-height: 1.65; }
+.summary-result ul { margin: 10px 0 0; padding-left: 20px; list-style: disc; font-size: 14px; line-height: 1.65; }
+.summary-result .text-button { margin-top: 10px; }
 .question-form .search-bar { align-items: flex-end; }
 .question-form + .muted-note { margin: 12px 0 0; }
 .thread { margin: 24px 0 30px; display: grid; gap: 18px; }

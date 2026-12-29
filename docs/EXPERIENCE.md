@@ -106,6 +106,7 @@ Maquette : [recherche.html](maquettes/recherche.html).
 - Détail : nom et contenu du document, état de préparation, action de résumé et retour à la liste. Une ressource pas encore prête explique qu’elle n’est pas encore disponible pour la recherche.
 - Maquette du détail et du résumé : [detail-ressource.html](maquettes/detail-ressource.html).
 - État vide : dire qu’aucun document n’a encore été ajouté et donner une action claire.
+- « Charger la démonstration » ajoute cinq documents fictifs ; le bouton disparaît quand ils sont tous prêts.
 
 ### Historique
 

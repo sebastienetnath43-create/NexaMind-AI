@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { getMissingDemoFiles } from "@/lib/demo";
 import { NO_FOLDER, selectFolder, type Folder } from "@/lib/folders";
 import { requireAuthenticatedClient } from "@/lib/supabase/server";
 import { type FiledResource, getResourceDate, getResourceType } from "@/lib/resources";
+import { DemoLoader } from "./demo-loader";
 import { FolderActions, MoveButton, NewFolderButton } from "./folder-controls";
 import { ResourceActions } from "./resource-actions";
 import { ResourceStatusBadge } from "./resource-status";
@@ -24,12 +26,14 @@ export default async function ResourcesPage({ searchParams }: { searchParams: Pr
   const folders = (folderQuery.data ?? []) as Folder[];
   const { found, folder, resources } = selectFolder(requested, folders, all);
   const count = (id: string | null) => all.filter((resource) => resource.folder_id === id).length;
+  const demoFiles = getMissingDemoFiles(all);
   const folderNames = new Map(folders.map(({ id, name }) => [id, name]));
 
   return <>
     <div className="page-heading"><div><p className="eyebrow">Votre espace privé</p><h1>Vos ressources</h1></div>{!error && <NewFolderButton />}</div>
     <p className="workspace-lead">Les documents de cet espace ne sont visibles que par vous.</p>
     <ResourceUploadForm folder={folder} />
+    {!error && !requested && demoFiles.length > 0 && <DemoLoader files={demoFiles} />}
     {error ? <div className="state-card"><p role="alert">La liste des ressources n’a pas pu être chargée.</p><Link className="button button-secondary" href="/ressources">Réessayer</Link></div>
       : <div className="folder-layout">
         <nav className="folder-nav" aria-label="Dossiers">
@@ -41,7 +45,7 @@ export default async function ResourcesPage({ searchParams }: { searchParams: Pr
         <section className="resources-section" aria-labelledby="resources-title">
           <div className="panel-heading"><h2 className="folder-title" id="resources-title">{folder?.name ?? (requested === NO_FOLDER ? "Sans dossier" : found ? "Tous les documents" : "Dossier introuvable")}</h2>{folder ? <FolderActions key={folder.id} folder={folder} count={resources.length} /> : found && <span className="resource-count">{resources.length} ressource{resources.length === 1 ? "" : "s"}</span>}</div>
           {!found ? <div className="state-card"><p>Ce dossier n’existe plus. Ses documents sont dans « Sans dossier ».</p><Link className="button button-secondary" href="/ressources">Voir tous les documents</Link></div>
-            : all.length === 0 ? <div className="state-card"><span className="empty-icon">▤</span><h3>Aucun document pour le moment</h3><p>Ajoutez un premier fichier pour le retrouver dans votre espace.</p></div>
+            : all.length === 0 ? <div className="state-card"><span className="empty-icon">▤</span><h3>Aucun document pour le moment</h3><p>Ajoutez un premier fichier, ou chargez la démonstration pour essayer.</p></div>
             : resources.length === 0 ? <div className="state-card"><span className="empty-icon">▤</span><h3>{folder ? "Ce dossier est vide" : "Tous vos documents sont rangés"}</h3><p>{folder ? "Ajoutez un fichier ci-dessus, ou utilisez « Ranger » sur un document existant." : "Les documents sans dossier apparaîtront ici."}</p></div>
             : <div className="resource-list">{resources.map((resource) => <div className="resource-row" key={resource.id}>
               <span className="resource-file-icon">{resource.name.split(".").pop()?.toUpperCase()}</span>

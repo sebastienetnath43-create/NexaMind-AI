@@ -35,9 +35,9 @@ const find = async (uid: string, question: string, embedding: string) => (await 
 let counter = 0;
 const newId = () => `33333333-3333-4333-8333-${String(++counter).padStart(12, "0")}`;
 
-async function save(uid: string, resourceId: string | null, id = newId()) {
+async function save(uid: string, resourceId: string | null, id = newId(), exchange = id) {
   const sources = JSON.stringify(resourceId ? [{ resource_id: resourceId, resource_name: "climat.txt", excerpt: "La sécheresse" }] : []);
-  await t.as("authenticated", uid, `select public.save_answer('${id}', 'Quel climat ?', 'Sec.', '${sources}')`);
+  await t.as("authenticated", uid, `select public.save_exchange('${id}', '${exchange}', 'Quel climat ?', 'Sec.', '${sources}')`);
   return id;
 }
 
@@ -88,6 +88,49 @@ test("enregistrer deux fois le même échange ne crée pas de doublon", async ()
   expect((await t.db.query(`select 1 from public.messages where conversation_id = '${id}'`)).rows).toHaveLength(2);
 });
 
+test("poursuit une conversation dans l'ordre, sans doublon, et la remonte dans l'historique", async () => {
+  const id = await save(ALICE, null);
+  const later = await save(ALICE, null);
+  const exchange = newId();
+  await save(ALICE, await resourceOf(ALICE, "climat.txt"), id, exchange);
+  await save(ALICE, null, id, exchange);
+  const { rows } = await t.as("authenticated", ALICE, `select position, role from public.messages where conversation_id = '${id}' order by position`);
+  expect(rows).toEqual([{ position: 0, role: "user" }, { position: 1, role: "assistant" }, { position: 2, role: "user" }, { position: 3, role: "assistant" }]);
+  const recent = await t.as("authenticated", ALICE, `select id from public.conversations where id in ('${id}', '${later}') order by updated_at desc`);
+  expect(recent.rows.map((row) => row.id)).toEqual([id, later]);
+});
+
+test("cinq conversations gardent leurs questions, réponses et sources", async () => {
+  const resource = await resourceOf(ALICE, "climat.txt");
+  const ids = [];
+  for (let index = 0; index < 5; index++) ids.push(await save(ALICE, resource));
+  const { rows } = await t.as("authenticated", ALICE, `select count(distinct m.conversation_id)::int as conversations, count(distinct m.id)::int as messages, count(s.*)::int as sources
+    from public.messages m left join public.message_sources s on s.message_id = m.id where m.conversation_id in ('${ids.join("','")}')`);
+  expect(rows).toEqual([{ conversations: 5, messages: 10, sources: 5 }]);
+});
+
+test("isolation : un compte ne peut ni poursuivre ni dater la conversation d'un autre", async () => {
+  const id = await save(ALICE, null);
+  await expect(save(BOB, null, id, newId())).rejects.toThrow(/refusé|row-level security/);
+  await expect(save(BOB, null, newId(), id)).rejects.toThrow(/duplicate key/);
+  expect((await t.as("authenticated", BOB, `update public.conversations set updated_at = now() where id = '${id}' returning id`)).rows).toEqual([]);
+  expect((await t.db.query(`select 1 from public.messages where conversation_id = '${id}'`)).rows).toHaveLength(2);
+});
+
+test("une question qui nomme un document retrouve ses passages, sans ouvrir ceux des autres comptes", async () => {
+  await addReady(ALICE, "Guide_accueil.pdf", "Un badge est remis.");
+  await addReady(BOB, "Guide_accueil_bob.pdf", "Un badge pour Bob.");
+  expect(await find(ALICE, "Que dit le guide accueil ?", OTHER)).toEqual(["Guide_accueil.pdf"]);
+  expect(await find(ALICE, "Que dit le guide du volcan ?", OTHER)).toEqual([]);
+  expect(await find(ALICE, "Que dit guide accueil bob ?", OTHER)).toEqual(["Guide_accueil.pdf"]);
+});
+
+test("les résumés ont leur propre plafond", async () => {
+  await t.db.exec("update public.usage_limits set per_day = 1 where kind = 'summary'");
+  const consume = async () => (await t.as("authenticated", ALICE, "select public.consume_daily_usage('summary') as ok")).rows[0].ok;
+  expect([await consume(), await consume()]).toEqual([true, false]);
+});
+
 test("la sécurité par ligne est active sur toutes les tables du projet", async () => {
   const { rows } = await t.db.query("select relname from pg_class where relkind = 'r' and relnamespace = 'public'::regnamespace and not relrowsecurity");
   expect(rows).toEqual([]);
@@ -125,7 +168,7 @@ test("isolation : citer le document d'un autre compte ne crée aucun lien vers l
 
 test("isolation : sans session, les fonctions de l'assistant sont refusées", async () => {
   await expect(t.as("anon", "", `select * from public.find_question_passages('x', '${WATER}', 0)`)).rejects.toThrow(/permission denied/);
-  await expect(t.as("anon", "", `select public.save_answer('${newId()}', 'x', 'x', '[]')`)).rejects.toThrow(/permission denied/);
+  await expect(t.as("anon", "", `select public.save_exchange('${newId()}', '${newId()}', 'x', 'x', '[]')`)).rejects.toThrow(/permission denied/);
 });
 
 test("retirer un document cité garde son nom et son extrait", async () => {

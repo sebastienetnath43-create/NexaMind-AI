@@ -12,7 +12,7 @@ export default async function WorkspaceHome() {
     supabase.auth.getClaims(),
     supabase.from("resources").select("id,name,status,indexed,created_at").order("created_at", { ascending: false }).limit(5),
     supabase.from("searches").select("id,query,created_at,search_results(position)").order("created_at", { ascending: false }).limit(3),
-    supabase.from("conversations").select("id,title,created_at").order("created_at", { ascending: false }).limit(3),
+    supabase.from("conversations").select("id,title,updated_at").order("updated_at", { ascending: false }).limit(3),
   ]);
   const name = getDisplayName(session?.claims);
   const resources = (data ?? []) as ResourceSummary[];
@@ -56,7 +56,7 @@ export default async function WorkspaceHome() {
           {conversationsError ? <div className="empty-panel"><p role="alert">Vos conversations récentes ne sont pas disponibles pour le moment.</p></div>
             : conversations.length ? <div className="dashboard-resource-list">{conversations.map((conversation) => <Link className="dashboard-resource-row" href={`/assistant/${conversation.id}`} key={conversation.id}>
               <span className="resource-file-icon chat-icon" aria-hidden="true">✧</span>
-              <span className="resource-name"><strong>{conversation.title}</strong><small>{formatSearchDate(conversation.created_at)}</small></span>
+              <span className="resource-name"><strong>{conversation.title}</strong><small>{formatSearchDate(conversation.updated_at)}</small></span>
               <span className="history-open">Voir →</span>
             </Link>)}</div>
             : <div className="empty-panel"><span className="empty-icon chat-icon" aria-hidden="true">✧</span><p>Vos conversations apparaîtront ici après votre première question.</p></div>}

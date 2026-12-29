@@ -4,6 +4,8 @@ Documents fictifs, sans donnée réelle. Leur texte vient du corpus validé dans
 
 ## `corpus/` — à ajouter dans l’application
 
+Le bouton « Charger la démonstration » de la page Ressources ajoute ces cinq fichiers en une fois. Ils peuvent aussi être ajoutés un par un.
+
 | Fichier | Format | Un mot à rechercher |
 |---|---|---|
 | `D1-accueil-nouvelles-recrues.txt` | Texte | Camille |
@@ -20,4 +22,4 @@ Documents fictifs, sans donnée réelle. Leur texte vient du corpus validé dans
 
 ## Vecteurs
 
-Ces fichiers ne contiennent que du texte. Les vecteurs du jeu de démonstration relèvent de la séquence 9. À noter : le bouton d’ajout de l’application lance déjà l’indexation par Gemini quand sa clé est configurée.
+Ces fichiers ne contiennent que du texte. L’application les calcule avec Gemini au moment de l’ajout.

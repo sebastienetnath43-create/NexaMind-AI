@@ -13,5 +13,6 @@ export default async function AssistantPage({ searchParams }: { searchParams: Pr
     <p className="workspace-lead">Posez une question : la réponse s’appuie seulement sur vos documents et montre ses sources.</p>
     <QuestionForm key={requested} initialQuestion={requested} />
     <p className="search-links"><Link href="/ressources">Voir les documents utilisés par l’assistant →</Link></p>
+    <p className="search-links"><Link href="/historique">Retrouver une conversation →</Link></p>
   </>;
 }

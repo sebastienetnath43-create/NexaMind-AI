@@ -70,11 +70,11 @@ flowchart TD
 
 **Mise à jour d’un document :** le navigateur envoie le nouveau fichier à une nouvelle adresse de Storage. Le serveur en extrait le texte, puis remplace en une seule écriture le texte et l’adresse du fichier ; l’ancien fichier est supprimé ensuite. Si le nouveau fichier est illisible, il est supprimé et l’ancienne version reste en place. Les passages sont recréés sans vecteurs : le document repasse à « À indexer ». Les recherches passées gardent leurs extraits.
 
-**Traitement d’une question :** le serveur vérifie la session, transforme la question en vecteur avec Gemini, cherche les passages autorisés dans pgvector, puis transmet à Gemini uniquement ces passages. Il enregistre question, réponse et références de sources dans PostgreSQL. Si le score de recherche est inférieur à un seuil à régler lors des essais, il renvoie le message « information non trouvée » sans demander une réponse libre à Gemini.
+**Traitement d’une question :** le serveur vérifie la session, transforme la question en vecteur avec Gemini, cherche les passages autorisés dans pgvector, puis transmet à Gemini uniquement ces passages. Il enregistre question, réponse et références de sources dans PostgreSQL. Pour une question complémentaire, la recherche porte aussi sur les questions récentes et Gemini reçoit les trois derniers échanges ; ils aident à comprendre la question, sans servir de preuve. Si le score de recherche est inférieur à un seuil à régler lors des essais, il renvoie le message « information non trouvée » sans demander une réponse libre à Gemini.
 
 **Recherche de ressources :** le serveur lance la recherche par mots et la recherche par sens dans PostgreSQL; il combine et classe les résultats avant de renvoyer les titres et extraits. Cela couvre les requêtes exactes comme les formulations différentes qui ont un sens proche.
 
-**Résumé :** le serveur charge les passages de la ressource choisie, appelle Gemini avec cette seule ressource, puis affiche le résumé rattaché au document. Le résumé n’est pas un nouveau document indexé.
+**Résumé :** le serveur charge les passages de la ressource choisie, appelle Gemini avec cette seule ressource, puis affiche le résumé rattaché au document. Le résumé n’est pas un nouveau document indexé. Seuls les 100 000 premiers caractères d’un document très long sont résumés, et l’écran l’indique.
 
 ## Couverture du PRD et des écrans
 
@@ -186,7 +186,7 @@ Le demandeur a accepté ces valeurs par défaut le 28 décembre 2026 :
 - embeddings texte avec `gemini-embedding-001` en 768 dimensions ; génération avec `gemini-3.5-flash-lite` ;
 - taille maximale d’un fichier de 10 Mio ; les PDF scannés et l’OCR restent exclus ;
 - passages d’environ 700 tokens avec 100 tokens de chevauchement ;
-- plafonds par compte et par jour, comptés avant chaque appel à Gemini : 100 recherches par le sens, 500 passages indexés et 50 questions à l’assistant (table `usage_limits`, 2026-12-29) ; au-delà, la recherche par mots continue ;
+- plafonds par compte et par jour, comptés avant chaque appel à Gemini : 100 recherches par le sens, 500 passages indexés, 50 questions à l’assistant et 20 résumés (table `usage_limits`, 2026-12-29) ; au-delà, la recherche par mots continue ;
 - citations de l’assistant retrouvées mot à mot dans le passage avant affichage ; sinon la réponse n’est pas montrée ;
 - au plus 5 passages fournis pour une réponse ; reprise manuelle après erreur ;
 - fusion des résultats lexicaux et vectoriels par ressource, sans doublon ; seuil de similarité fixé à 0,63 après mesure sur le jeu d’essai le 2026-12-29 (détail dans `sprint-05-suivi.md`).
