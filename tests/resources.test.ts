@@ -36,4 +36,6 @@ test("affiche la date de mise à jour quand le fichier a été remplacé", () =>
   const created_at = "2026-12-28T12:00:00Z";
   expect(getResourceDate({ created_at, updated_at: null })).toBe("Ajouté le 28 décembre 2026");
   expect(getResourceDate({ created_at, updated_at: "2026-12-29T12:00:00Z" })).toBe("Mis à jour le 29 décembre 2026");
+  // 0 h 30 à Paris : la veille en UTC, l'heure des serveurs de Vercel.
+  expect(getResourceDate({ created_at: "2026-12-28T23:30:00Z", updated_at: null })).toBe("Ajouté le 29 décembre 2026");
 });

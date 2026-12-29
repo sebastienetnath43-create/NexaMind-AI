@@ -33,7 +33,7 @@ export default async function WorkspaceHome() {
         {error ? <div className="empty-panel"><p role="alert">Les ressources récentes ne sont pas disponibles pour le moment.</p><Link className="button button-secondary" href="/ressources">Ouvrir les ressources</Link></div>
           : resources.length ? <div className="dashboard-resource-list">{resources.map((resource) => <Link className="dashboard-resource-row" href={`/ressources/${resource.id}`} key={resource.id}>
             <span className="resource-file-icon">{resource.name.split(".").pop()?.toUpperCase()}</span>
-            <span className="resource-name"><strong>{resource.name}</strong><small>{getResourceType(resource.name)} · {new Date(resource.created_at).toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}</small></span>
+            <span className="resource-name"><strong>{resource.name}</strong><small>{getResourceType(resource.name)} · {new Date(resource.created_at).toLocaleDateString("fr-FR", { day: "numeric", month: "short", timeZone: "Europe/Paris" })}</small></span>
             <ResourceStatusBadge resource={resource} />
           </Link>)}</div>
           : <div className="empty-panel"><span className="empty-icon">▤</span><p>Les documents ajoutés à votre espace apparaîtront ici.</p></div>}

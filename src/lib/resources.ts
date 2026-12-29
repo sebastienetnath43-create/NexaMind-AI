@@ -78,7 +78,7 @@ export function getUploadExtension(path: string, spaceId: string) {
 
 /** « Ajouté le 3 janvier 2027 », ou « Mis à jour le … » quand le fichier a été remplacé. */
 export function getResourceDate({ created_at, updated_at }: Pick<FiledResource, "created_at" | "updated_at">) {
-  const date = new Date(updated_at ?? created_at).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  const date = new Date(updated_at ?? created_at).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" });
   return `${updated_at ? "Mis à jour" : "Ajouté"} le ${date}`;
 }
 
