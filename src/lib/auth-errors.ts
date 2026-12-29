@@ -5,3 +5,12 @@
 export function revealsAccount(code: string | undefined) {
   return code === "over_email_send_rate_limit" || code === "email_address_not_authorized";
 }
+
+/** Explication d'un refus de Supabase à l'inscription, ou null si le code n'est pas prévu. */
+export function getSignupRefusal(code: string) {
+  if (code === "email_address_invalid") return "Cette adresse e-mail est refusée par le service. Vérifiez-la ou essayez-en une autre.";
+  if (code === "email_address_not_authorized") return "Le service ne peut pas envoyer d’e-mail à cette adresse pour le moment. Essayez une autre adresse.";
+  if (code === "over_email_send_rate_limit" || code === "over_request_rate_limit") return "Trop de demandes ont été faites. Patientez quelques minutes puis réessayez.";
+  if (code === "signup_disabled") return "La création de compte est fermée pour le moment.";
+  return null;
+}

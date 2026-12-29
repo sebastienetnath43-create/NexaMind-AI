@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
+import { getSignupRefusal } from "@/lib/auth-errors";
 import { getSafeInternalPath } from "@/lib/safe-path";
 import { createClient } from "@/lib/supabase/client";
 
@@ -80,7 +81,10 @@ export function AuthForm({ mode, children }: { mode: AuthMode; children?: React.
         ? String(caught.code)
         : "";
       const message = caught instanceof Error ? caught.message.toLowerCase() : "";
-      if (code === "user_already_exists" || message.includes("already registered")) {
+      const refusal = isSignup ? getSignupRefusal(code) : null;
+      if (refusal) {
+        setError(refusal);
+      } else if (code === "user_already_exists" || message.includes("already registered")) {
         setError("Cette adresse e-mail est déjà associée à un compte. Essayez de vous connecter.");
       } else if (message.includes("invalid login credentials")) {
         setError("Adresse e-mail ou mot de passe incorrect. Vérifiez vos identifiants puis réessayez.");
