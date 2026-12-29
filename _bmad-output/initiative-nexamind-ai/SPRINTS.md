@@ -102,4 +102,4 @@ Objectif : éviter les réponses inventées, rendre les erreurs récupérables e
 - L’historique standard conserve les recherches ; l’épic IA ajoute les conversations à l’historique.
 - Une version « montrable » en fin de sprint signifie testable dans le navigateur local, sans déploiement public obligatoire.
 - Avant le sprint IA, valider le modèle/version Gemini, dimension des vecteurs, limite de taille des fichiers et du contexte, taille et chevauchement des passages, nombre de résultats et seuil de pertinence.
-- Le jeu synthétique de 10 questions avec preuve et 5 questions sans réponse est validé ; son exécution reste à faire sur une application construite.
+- Le jeu synthétique de 10 questions avec preuve et 5 questions sans réponse est validé et exécuté le 2026-12-29 : 10/10 et 5/5, cible atteinte.

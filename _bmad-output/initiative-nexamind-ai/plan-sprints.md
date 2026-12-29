@@ -15,8 +15,8 @@ Ce plan présente, en termes simples, ce qui sera réalisé et montré à la fin
 
 ## Récapitulatif
 
-- **Avancement au 2026-12-29 :** 29 stories sur 30 terminées et validées par le demandeur ; détail du dernier lot (E04-S6, E04-S7, bouton de démonstration) dans `sprint-07-suivi.md`.
-- **Reste à faire :** E04-S10 (mesure de qualité), à la séquence 13.
+- **Avancement au 2026-12-29 :** les 30 stories sont terminées et validées par le demandeur. E04-S10 : 10/10 réponses appuyées et 5/5 refus corrects, cible atteinte (`docs/jeu-essai-rag.md`) ; détail du dernier lot (E04-S6, E04-S7, bouton de démonstration) dans `sprint-07-suivi.md`.
+- **Reste à faire :** mise en ligne (séquence 12).
 - **Nombre total de sprints :** 8.
 - **Nombre total de stories :** 30, dont E02-S6 et E02-S7 (dossiers), puis E02-S8 et E02-S9 (mise à jour, jeu de démonstration), lots ajoutés le 2026-12-29 après le sprint 4.
-- **Point restant avant E04-S10 :** exécuter le jeu synthétique validé dans `docs/jeu-essai-rag.md` sur une application construite. Les valeurs RAG par défaut ont été acceptées ; aucun résultat n’est mesuré à ce stade.
+- **Mesure de qualité :** jeu synthétique de `docs/jeu-essai-rag.md` exécuté le 2026-12-29 avec les valeurs RAG acceptées.

@@ -2,6 +2,14 @@
 
 Une entrée par lot validé, la plus récente en premier. Le détail est dans les fichiers `sprint-0X-suivi.md` ; les lots antérieurs au 29 décembre 2026 au soir sont dans ces suivis et dans l’historique Git.
 
+## 2026-12-29 — Mesure de qualité de l’assistant
+
+- **Fait :** les 15 questions du jeu d’essai posées et jugées (E04-S10). 30 stories sur 30.
+- **Base de données :** aucune migration.
+- **Vérifié :** 10/10 réponses appuyées et 5/5 refus corrects, cible atteinte ; `tests-ia.md` à 10/10 avec deux comptes, sans fuite ; 393 tests réussis.
+- **Limite :** le seuil 0,63 a été réglé avec ce même jeu ; la qualité sur d’autres documents n’est pas mesurée.
+- **Suite :** mise en ligne (séquence 12).
+
 ## 2026-12-29 — Corrections après relecture indépendante
 
 - **Fait :** PDF avec tableaux ou blocs côte à côte mieux lus, délais conformes, échec d’indexation visible après un rechargement.

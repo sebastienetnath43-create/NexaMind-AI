@@ -9,7 +9,7 @@
 | E04-S9 — Reprendre après une panne (suite : le résumé) | Terminée | `ressources/summary-card.tsx` |
 | E02-S9 — Démonstration (suite : bouton de chargement) | Terminée | `src/lib/demo.ts`, `ressources/demo-action.ts`, `ressources/demo-loader.tsx` |
 
-Reste après ce lot : E04-S10 (mesure de qualité, séquence 13) et la mise en ligne (séquence 12).
+E04-S10 (mesure de qualité, séquence 13) : terminée le 2026-12-29, voir la section « Mesure de qualité ». Reste la mise en ligne (séquence 12).
 
 ## Choix
 
@@ -84,6 +84,15 @@ Une relecture du commit 4cf8ec9, faite après sa validation, a trouvé 10 défau
 - [x] « Indexation échouée » vue aussi sur l’accueil (réponse du demandeur).
 - [x] Ajouter `tableau-regles.pdf`, puis le retirer : chaque ligne garde ses informations (« il me semble que tout est bon »).
 
-## Observations encore ouvertes
+## E04-S10 — Mesure de qualité — 2026-12-29
 
-- Avant E04-S10, retirer du compte de test `salles-consigne-cachee.md`, `guide-accueil.md` et `Sécheresse_hivernale.pdf` : la mesure est prévue avec D1 à D5 seulement. `remboursements.txt` n’est plus dans la liste (capture du 2026-12-29).
+**État : terminée sur décision du demandeur le 2026-12-29.**
+
+- 10/10 réponses appuyées, 5/5 refus corrects, 10/10 sources vérifiées : cible atteinte. Rapport : `docs/jeu-essai-rag.md`.
+- Les 15 jugements ont été proposés à partir des captures, puis validés par le demandeur, qui a ouvert les sources.
+- Contrôle rapide `tests-ia.md` : 10/10. Le second compte, avec D1 seulement, n’obtient rien des documents du premier.
+- Gemini a été surchargé pendant les essais ; les questions ont été relancées, numéros non relevés.
+
+## Observations traitées
+
+- Fait avant la mesure (capture du 2026-12-29, D1 à D5 seulement) : retirer du compte de test `salles-consigne-cachee.md`, `guide-accueil.md` et `Sécheresse_hivernale.pdf`. `remboursements.txt` n’est plus dans la liste (capture du 2026-12-29).
