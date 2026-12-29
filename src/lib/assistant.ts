@@ -103,10 +103,14 @@ export function mergePassages(lists: Passage[][]): Passage[] {
   return [...merged.values()].slice(0, MAX_PASSAGES);
 }
 
+// Un mot coupé en fin de ligne, fréquent dans les PDF, est recollé.
+const WORDS = /\p{N}+(?:[.,]\p{N}+)+|[\p{L}\p{M}\p{N}]+(?:-\r?\n\s*[\p{L}\p{M}]+)*/gu;
+// Recolle aussi les mots composés : « peut-être » est alors le même mot, coupé ou non en fin de ligne.
+const COMPOUND_WORDS = /\p{N}+(?:[.,]\p{N}+)+|[\p{L}\p{M}\p{N}]+(?:-(?:\r?\n\s*)?[\p{L}\p{M}]+)*/gu;
+
 /** Mots et nombres du texte, sans accents ni majuscules, avec leur place d'origine. « 3,5 » est un seul nombre. */
-function splitWords(text: string) {
-  // Un mot coupé en fin de ligne, fréquent dans les PDF, est recollé.
-  return [...text.matchAll(/\p{N}+(?:[.,]\p{N}+)+|[\p{L}\p{M}\p{N}]+(?:-\r?\n\s*[\p{L}\p{M}]+)*/gu)].map((match) => ({
+function splitWords(text: string, pattern = WORDS) {
+  return [...text.matchAll(pattern)].map((match) => ({
     word: match[0].normalize("NFKD").toLowerCase().replace(/[^\p{L}\p{N}.,]/gu, ""),
     start: match.index,
     end: match.index + match[0].length,
@@ -123,12 +127,16 @@ const MEANINGFUL_WORD = /\p{N}|\p{L}{4}/u;
  */
 export function findExcerpt(quote: string, content: string): string | null {
   if (!splitWords(quote).some(({ word }) => MEANINGFUL_WORD.test(word))) return null;
-  const source = splitWords(content);
+  return matchQuote(quote, content, WORDS) ?? matchQuote(quote, content, COMPOUND_WORDS);
+}
+
+function matchQuote(quote: string, content: string, pattern: RegExp): string | null {
+  const source = splitWords(content, pattern);
   const excerpts: string[] = [];
   let from = 0;
   // Une citation abrégée est vérifiée morceau par morceau, dans l'ordre du document.
   for (const part of quote.split(/…|\.{3}/)) {
-    const words = splitWords(part);
+    const words = splitWords(part, pattern);
     if (!words.length) continue;
     if (words.length < MIN_QUOTE_WORDS) return null;
     const first = source.findIndex((_, index) => index >= from && words.every(({ word }, offset) => source[index + offset]?.word === word));

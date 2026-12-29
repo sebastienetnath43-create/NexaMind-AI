@@ -38,6 +38,13 @@ test.each([
   expect(findExcerpt(quote, content)).toBeNull();
 });
 
+test("retrouve un mot composé, coupé ou non en fin de ligne", () => {
+  expect(findExcerpt("il est peut-être absent", "Il est peut-\nêtre absent.")).toBe("Il est peut- être absent.");
+  expect(findExcerpt("il est peut-être absent", "Il est peut-être absent.")).toBe("Il est peut-être absent.");
+  expect(findExcerpt("le compte rendu", "Le compte-rendu est prêt.")).toBe("Le compte-rendu");
+  expect(findExcerpt("il est peut-être présent", "Il est peut-\nêtre absent.")).toBeNull();
+});
+
 test("accepte une citation courte qui porte une information", () => {
   expect(findExcerpt("30 euros", passages[0].content)).toBe("30 euros.");
   expect(findExcerpt("un reçu", passages[0].content)).toBe("un reçu.");
