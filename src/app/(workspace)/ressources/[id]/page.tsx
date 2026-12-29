@@ -12,7 +12,7 @@ export default async function ResourceDetailPage({ params }: { params: Promise<{
   const { id } = await params;
   const supabase = await requireAuthenticatedClient(`/ressources/${encodeURIComponent(id)}`);
   if (!isResourceId(id)) notFound();
-  const { data, error } = await supabase.from("resources").select("id,name,status,indexed,content,created_at,updated_at,folder_id").eq("id", id).maybeSingle();
+  const { data, error } = await supabase.from("resources").select("id,name,status,indexed,index_failed,content,created_at,updated_at,folder_id").eq("id", id).maybeSingle();
   if (error) return <section className="state-card"><p role="alert">Le document n’a pas pu être chargé.</p><div className="state-actions"><Link className="button button-primary" href={`/ressources/${id}`}>Réessayer</Link><Link className="button button-secondary" href="/ressources">Retour aux ressources</Link></div></section>;
   if (!data) notFound();
   const resource = data as Resource;
@@ -27,8 +27,11 @@ export default async function ResourceDetailPage({ params }: { params: Promise<{
     <Link className="back-link" href="/ressources">← Toutes les ressources</Link>
     <header className="resource-detail-head"><div><span className="resource-type-tag">{getResourceType(resource.name)}</span><h1>{resource.name}</h1><p className="resource-detail-meta">{getResourceDate(resource)} · État : {getResourceStatus(resource).label}{passages ? ` · ${passages} passage${passages === 1 ? "" : "s"}` : ""}{folder && ` · Dossier : ${folder.name}`}</p></div><ResourceActions id={resource.id} name={resource.name} returnToList>{folders && <MoveButton id={resource.id} name={resource.name} folderId={resource.folder_id} folders={folders} />}</ResourceActions></header>
     {resource.status === "ready" && !resource.indexed && <section className="index-card">
-      <div><h2>Activer la recherche par le sens</h2><p>Ce document est déjà trouvable par ses mots. Pour le retrouver aussi avec d’autres mots, son texte sera envoyé à Google Gemini.</p></div>
-      <IndexButton id={resource.id} />
+      {resource.index_failed
+        ? <div><h2>L’indexation a échoué</h2><p>Ce document reste trouvable par ses mots, mais pas encore par le sens. Le travail déjà fait est conservé : réessayez, ou attendez demain si votre limite du jour est atteinte. Son texte sera envoyé à Google Gemini.</p></div>
+        : <div><h2>Activer la recherche par le sens</h2><p>Ce document est déjà trouvable par ses mots. Pour le retrouver aussi avec d’autres mots, son texte sera envoyé à Google Gemini.</p></div>}
+      {/* Un fichier remplacé efface l’erreur de l’ancienne version. */}
+      <IndexButton key={resource.updated_at} id={resource.id} failed={resource.index_failed} />
     </section>}
     {/* Un fichier remplacé efface le résumé de l’ancienne version. */}
     {resource.status === "ready" && <SummaryCard key={resource.updated_at} id={resource.id} name={resource.name} />}

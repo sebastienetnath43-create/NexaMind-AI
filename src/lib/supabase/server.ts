@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getSafeInternalPath } from "@/lib/safe-path";
 import { getSupabaseEnv } from "@/lib/supabase/env";
-import { timedFetch } from "@/lib/supabase/timed-fetch";
+import { timedFetch, withSessionTimeout } from "@/lib/supabase/timed-fetch";
 
 export async function createClient() {
   const cookieStore = await cookies();
@@ -36,7 +36,7 @@ export async function createClient() {
 export async function requireAuthenticatedClient(nextPath: string) {
   try {
     const supabase = await createClient();
-    const { data, error } = await supabase.auth.getClaims();
+    const { data, error } = await withSessionTimeout(supabase.auth.getClaims());
     if (!error && data?.claims?.sub) return supabase;
   } catch {
     // Fail closed when the session cannot be verified.

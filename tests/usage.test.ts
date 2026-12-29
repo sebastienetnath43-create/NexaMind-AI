@@ -7,7 +7,7 @@ const rpc = vi.hoisted(() => vi.fn());
 const adminRpc = vi.hoisted(() => vi.fn());
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/gemini", () => ({ embedTexts, GeminiError: class extends Error {} }));
-vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: () => ({ rpc: adminRpc }) }));
+vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: () => ({ from: () => { const query = { update: () => query, eq: () => query, select: () => query, abortSignal: () => query, maybeSingle: async () => ({ data: { id: "a" }, error: null }) }; return query; }, rpc: adminRpc }) }));
 vi.mock("@/lib/supabase/server", () => ({
   requireAuthenticatedClient: async () => ({
     rpc,

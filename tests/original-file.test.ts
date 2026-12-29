@@ -47,6 +47,19 @@ test.each([
   expect(mocks.sign).not.toHaveBeenCalled();
 });
 
+test.each([{ status: 400, statusCode: "404" }, { status: 404, statusCode: "NoSuchKey" }])("un fichier absent du stockage est signalé comme tel", async (error) => {
+  mocks.sign.mockResolvedValue({ data: null, error: { message: "Object not found", ...error } });
+  const response = await open();
+  expect(response.status).toBe(404);
+  expect(await response.text()).toContain("n’existe plus");
+});
+
+test("un espace de stockage introuvable n'est pas présenté comme un fichier supprimé", async () => {
+  mocks.sign.mockResolvedValue({ data: null, error: { message: "Bucket not found", status: 400, statusCode: "404" } });
+  expect((await open()).status).toBe(503);
+  expect(console.error).toHaveBeenCalled();
+});
+
 test("une panne est expliquée, sans message technique", async () => {
   mocks.sign.mockResolvedValue({ data: null, error: new Error("détail technique") });
   const refused = await open();

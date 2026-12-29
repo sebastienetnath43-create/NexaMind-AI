@@ -60,6 +60,30 @@ Vérifié par le demandeur sur le vrai Supabase :
 - [x] « Voir le PDF d’origine » ouvre le fichier avec ses deux colonnes.
 - [x] Mettre à jour `Sécheresse_hivernale.pdf` et relire l’extrait concerné.
 
+## Corrections après relecture indépendante — 2026-12-29
+
+**État : terminé et essayé par le demandeur le 2026-12-29, sauf le PDF avec un tableau.**
+
+Une relecture du commit 4cf8ec9, faite après sa validation, a trouvé 10 défauts. Deux plans les traitent, chacun relu à son tour : `plan-corrections-relecture-pdf-delais.md` et `plan-echec-indexation-visible.md`.
+
+| Sujet | Correction | Fichiers |
+|---|---|---|
+| Tableaux, blocs côte à côte, textes tournés et exposants abîmés dans certains PDF (E04-S1) | L’ordre du fichier est gardé, sauf quand il est clairement faux | `src/lib/pdf-columns.ts`, `src/lib/document-text.ts` |
+| Délais différents de ceux annoncés (E03-S2) | 10 secondes en tout, 60 pour le texte complet d’un document ; session vérifiée en 10 secondes | `src/lib/supabase/timed-fetch.ts`, `proxy.ts`, `server.ts` |
+| Échec d’indexation oublié au rechargement (E04-S11) | État « Indexation échouée » et bouton « Réessayer » | `ressources/actions.ts`, `src/lib/resources.ts`, pages des ressources et accueil |
+
+- Migration `20261231120000_index_failures.sql` : à exécuter avant d’ouvrir la nouvelle version, sinon l’accueil et les ressources affichent une erreur.
+- Un PDF avec des tableaux ajouté depuis 4cf8ec9 garde son ancien texte : utiliser « Mettre à jour ».
+- 393 tests, lint, types et build réussis. Aucun appel à Gemini.
+- Défauts reportés : `deferred-work.md`.
+
+À vérifier par le demandeur sur le vrai Supabase :
+
+- [x] Exécuter la migration, puis ouvrir les ressources (captures du 2026-12-29).
+- [x] Limite d’indexation mise à 0 : message de limite et « Indexation échouée » dans la liste ; limite remise à 500, puis document « Prêt » (captures). L’essai a montré l’étiquette qui recouvrait « Ranger » : corrigé dans `src/app/globals.css`.
+- [x] « Indexation échouée » vue aussi sur l’accueil (réponse du demandeur).
+- [ ] Mettre à jour un PDF contenant un tableau : chaque ligne garde ses informations.
+
 ## Observations encore ouvertes
 
 - Avant E04-S10, retirer `remboursements.txt` du compte de test : la mesure est prévue avec D1 à D5 seulement.

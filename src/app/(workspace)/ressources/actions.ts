@@ -15,6 +15,8 @@ export type IndexResult = { ok: true; remaining: number } | { ok: false; error: 
 const INDEX_BATCH_SIZE = 20;
 const NOT_FOUND = "Cette ressource n’existe plus. Revenez à la liste.";
 const CHANGED = "Ce document a été modifié ou retiré entre-temps. Rechargez la page.";
+/** Le message d'erreur attend cet enregistrement : ne pas le retarder si Supabase est muet. */
+const MARK_TIMEOUT = 10_000;
 const UNAVAILABLE = "Le service n’a pas répondu. Réessayez dans un instant.";
 
 function failure(error: string) {
@@ -58,6 +60,18 @@ export async function prepareResource(id: string): Promise<ActionResult> {
   }
 }
 
+/**
+ * Garde l'échec visible après un rechargement, sauf si une autre tentative a réussi ou si le fichier a été remplacé.
+ * Renvoie faux quand rien n'était à marquer.
+ */
+async function markIndexFailed(admin: NonNullable<ReturnType<typeof createAdminClient>>, id: string, path: string) {
+  const { data, error } = await admin.from("resources").update({ index_failed: true })
+    .eq("id", id).eq("storage_path", path).eq("status", "ready").eq("indexed", false)
+    .select("id").abortSignal(AbortSignal.timeout(MARK_TIMEOUT)).maybeSingle();
+  if (error) console.error("Échec d'indexation non enregistré", error.code, error.message);
+  return Boolean(error || data);
+}
+
 /** Calcule les vecteurs d'un lot de passages. À relancer jusqu'à ce qu'il n'en reste plus ; le travail fait est conservé. */
 export async function indexResource(id: string): Promise<IndexResult> {
   const supabase = await requireAuthenticatedClient("/ressources");
@@ -71,16 +85,25 @@ export async function indexResource(id: string): Promise<IndexResult> {
   if (resource.status !== "ready") return failure("Le texte du document doit d’abord être préparé.");
 
   const admin = createAdminClient();
-  if (!admin) return failure("La préparation des documents n’est pas encore configurée sur le serveur.");
+  if (!admin) {
+    // Sans cette clé, l'échec ne peut pas non plus être enregistré : seul le serveur écrit cet état.
+    console.error("SUPABASE_SECRET_KEY est absente : l'indexation des documents est impossible.");
+    return failure("La préparation des documents n’est pas encore configurée sur le serveur.");
+  }
+  const fail = async (message: string) => {
+    if (await markIndexFailed(admin, id, resource.storage_path)) return failure(message);
+    const { data: current, error: currentError } = await supabase.from("resources").select("storage_path").eq("id", id).maybeSingle();
+    return failure(!currentError && current?.storage_path !== resource.storage_path ? CHANGED : message);
+  };
 
   const { data: passages, error: passagesError } = await supabase.from("resource_passages")
     .select("position,content").eq("resource_id", id).is("embedding", null).order("position").limit(INDEX_BATCH_SIZE);
-  if (passagesError) return failure(UNAVAILABLE);
+  if (passagesError) return fail(UNAVAILABLE);
 
   if (passages.length) {
     const usage = await consumeDailyUsage(supabase, "passage", passages.length);
-    if (usage === "unavailable") return failure(UNAVAILABLE);
-    if (usage === "limit") return failure("Votre limite d’indexation du jour est atteinte. Le travail déjà fait est conservé : reprenez demain.");
+    if (usage === "unavailable") return fail(UNAVAILABLE);
+    if (usage === "limit") return fail("Votre limite d’indexation du jour est atteinte. Le travail déjà fait est conservé : reprenez demain.");
   }
 
   try {
@@ -96,9 +119,9 @@ export async function indexResource(id: string): Promise<IndexResult> {
     if (saveError) throw saveError;
     return { ok: true, remaining: remaining as number };
   } catch (caught) {
-    if (caught instanceof GeminiError) return failure(caught.message);
+    if (caught instanceof GeminiError) return fail(caught.message);
     console.error("Indexation du document impossible", caught);
-    return failure("L’indexation n’a pas abouti. Réessayez dans un instant.");
+    return fail("L’indexation n’a pas abouti. Réessayez dans un instant.");
   }
 }
 

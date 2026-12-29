@@ -88,6 +88,14 @@ test("garde l'ordre d'un PDF dont les colonnes sont déjà bien enregistrées", 
   expect(text.split(/\s*\n\s*/)).toEqual([TITLE[2], ...LEFT, ...RIGHT, FOOTER[2]]);
 });
 
+test("reconnaît un texte tourné : une page paysage garde l'ordre du fichier", async () => {
+  // Deux lignes écrites de bas en haut ; la seconde commence plus haut sur la page.
+  const page = makePdf([[[72, 720, "AAAA"]]]);
+  const stream = "BT /F1 12 Tf 0 1 -1 0 100 100 Tm (Le plafond est de trente euros) Tj ET\nBT /F1 12 Tf 0 1 -1 0 120 300 Tm (Le recu est obligatoire) Tj ET";
+  const turned = new TextDecoder().decode(page).replace(/<< \/Length \d+ >>\nstream\n[\s\S]*?\nendstream/, () => `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`);
+  expect((await extractDocumentText("plan.pdf", encode(turned))).split(/\s*\n\s*/)).toEqual(["Le plafond est de trente euros", "Le recu est obligatoire"]);
+});
+
 test("garde les lignes d'un tableau", async () => {
   const names = ["Repas avec un client", "Trajet en train de jour", "Nuit dans un hotel simple", "Achat de fournitures", "Abonnement de transport"];
   const amounts = ["Trente euros par personne", "Prix du billet de seconde", "Quatre-vingt-dix euros", "Vingt euros par mois", "Moitie du prix mensuel"];

@@ -29,7 +29,10 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   const { data: link, error: linkError } = await supabase.storage.from(RESOURCE_BUCKET).createSignedUrl(resource.storage_path, LINK_DURATION);
   if (linkError) {
     console.error("Lien vers le PDF d'origine impossible", linkError.message);
-    return unavailable();
+    // Un retrait interrompu peut laisser le document sans son fichier : réessayer ne servirait à rien.
+    // Un espace de stockage introuvable (« Bucket not found ») est un défaut de réglage, pas un fichier absent.
+    const isMissing = (linkError.statusCode === "404" || linkError.status === 404) && !/bucket/i.test(linkError.message);
+    return isMissing ? notFound() : unavailable();
   }
   return new Response(null, { status: 303, headers: { location: link.signedUrl, "cache-control": "no-store", "referrer-policy": "no-referrer" } });
 }

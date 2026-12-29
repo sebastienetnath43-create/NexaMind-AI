@@ -31,6 +31,15 @@ test.each(["/", "/connexion", "/recuperation", "/espace-public"])("laisse %s acc
   expect((await visit(path)).headers.get("location")).toBeNull();
 });
 
+test("une session impossible à vérifier renvoie à la connexion", async () => {
+  getClaims.mockRejectedValue(new Error("panne"));
+  expect((await visit("/historique")).status).toBe(307);
+  // La page de connexion n'attend pas une seconde fois.
+  getClaims.mockClear();
+  expect((await visit("/connexion")).headers.get("location")).toBeNull();
+  expect(getClaims).not.toHaveBeenCalled();
+});
+
 test("laisse passer une session valide", async () => {
   getClaims.mockResolvedValue({ data: { claims: { sub: "alice" } }, error: null });
   expect((await visit("/espace")).headers.get("location")).toBeNull();

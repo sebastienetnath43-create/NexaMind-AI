@@ -1,5 +1,5 @@
-import { extractTextItems, getDocumentProxy } from "unpdf";
-import { getPageText } from "@/lib/pdf-columns";
+import { getDocumentProxy } from "unpdf";
+import { getPageText, type PdfTextItem } from "@/lib/pdf-columns";
 
 /** Échec d'extraction dont le message peut être montré à la personne. */
 export class DocumentTextError extends Error {}
@@ -15,8 +15,18 @@ export async function extractDocumentText(name: string, bytes: Uint8Array): Prom
 
 async function readPdf(bytes: Uint8Array) {
   try {
-    const { items } = await extractTextItems(await getDocumentProxy(bytes));
-    return items.map(getPageText).join("\n\n");
+    const pdf = await getDocumentProxy(bytes);
+    const pages: string[] = [];
+    for (let number = 1; number <= pdf.numPages; number++) {
+      const { items } = await (await pdf.getPage(number)).getTextContent();
+      pages.push(getPageText(items.flatMap((item): PdfTextItem[] => {
+        if (!("str" in item)) return [];
+        // Matrice du texte : a et d donnent sa taille, b et c son inclinaison, e et f sa place.
+        const [a, b, c, d, x, y] = item.transform as number[];
+        return [{ str: item.str, x, y, width: item.width, fontSize: Math.hypot(c, d), hasEOL: item.hasEOL, isRotated: a < 0 || Math.abs(b) > Math.abs(a) * 0.1 }];
+      })));
+    }
+    return pages.join("\n\n");
   } catch {
     throw new DocumentTextError("Ce PDF ne peut pas être lu. Il est peut-être endommagé ou protégé par un mot de passe.");
   }

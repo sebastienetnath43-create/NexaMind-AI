@@ -18,7 +18,7 @@ export default async function ResourcesPage({ searchParams }: { searchParams: Pr
   const requested = (Array.isArray(dossier) ? dossier[0] : dossier) || undefined;
   const supabase = await requireAuthenticatedClient(requested ? `/ressources?dossier=${encodeURIComponent(requested)}` : "/ressources");
   const [resourceQuery, folderQuery] = await Promise.all([
-    supabase.from("resources").select("id,name,status,indexed,created_at,updated_at,folder_id").order("created_at", { ascending: false }),
+    supabase.from("resources").select("id,name,status,indexed,index_failed,created_at,updated_at,folder_id").order("created_at", { ascending: false }),
     supabase.from("folders").select("id,name").order("name"),
   ]);
   const error = resourceQuery.error ?? folderQuery.error;

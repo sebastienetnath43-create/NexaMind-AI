@@ -100,6 +100,7 @@ Maquette : [recherche.html](maquettes/recherche.html).
 - Titre « Vos ressources », explication indiquant qu’elles alimentent les recherches et les réponses.
 - Action « Ajouter un document » et formats `.txt`, `.md`, PDF texte.
 - Liste avec nom, type, date d’ajout et état (« En cours », « Prêt », « Échec ») ; actions pour ouvrir, ranger, mettre à jour, renommer et retirer. Après une mise à jour, la date affichée devient « Mis à jour le ».
+- Un document lu mais pas encore préparé pour la recherche par le sens affiche « À indexer », ou « Indexation échouée » si la dernière tentative s’est arrêtée. Il reste trouvable par ses mots, et son détail propose « Réessayer ».
 - Dossiers : « Tous les documents », « Sans dossier », puis chaque dossier avec son nombre de documents. Supprimer un dossier garde ses documents.
 - Après sélection d’un fichier, montrer son nom et proposer « Ajouter à l’espace » ou « Annuler ».
 - Ouvrir une ressource pour consulter son contenu et choisir « Résumer ».

@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { getSupabaseEnv, hasSupabaseEnv } from "@/lib/supabase/env";
-import { timedFetch } from "@/lib/supabase/timed-fetch";
+import { timedFetch, withSessionTimeout } from "@/lib/supabase/timed-fetch";
 
 const PROTECTED_PATHS = ["/espace", "/ressources", "/recherche", "/assistant", "/historique"];
 
@@ -10,7 +10,8 @@ function isProtectedPath(pathname: string) {
 }
 
 export async function updateSession(request: NextRequest) {
-  if (!hasSupabaseEnv()) {
+  // La page de connexion n'utilise pas la session : la vérifier ferait attendre deux fois en cas de panne.
+  if (!hasSupabaseEnv() || request.nextUrl.pathname === "/connexion") {
     return NextResponse.next({ request });
   }
 
@@ -36,7 +37,8 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
-  const { data } = await supabase.auth.getClaims();
+  // Une session impossible à vérifier est traitée comme absente.
+  const { data } = await withSessionTimeout(supabase.auth.getClaims()).catch(() => ({ data: null }));
 
   // Redirige avant l'envoi de la page ; chaque page interne revérifie la session.
   // Une action serveur n'est pas redirigée ici : le navigateur ne saurait pas lire la réponse.

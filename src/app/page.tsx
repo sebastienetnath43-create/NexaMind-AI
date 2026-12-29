@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { withSessionTimeout } from "@/lib/supabase/timed-fetch";
 import { hasSupabaseEnv } from "@/lib/supabase/env";
 import { SignOutButton } from "@/app/sign-out-button";
 
@@ -10,7 +11,7 @@ async function hasActiveSession() {
 
   try {
     const supabase = await createClient();
-    const { data, error } = await supabase.auth.getClaims();
+    const { data, error } = await withSessionTimeout(supabase.auth.getClaims());
     return !error && Boolean(data?.claims?.sub);
   } catch {
     return false;

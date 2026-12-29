@@ -10,7 +10,7 @@ export default async function WorkspaceHome() {
   const supabase = await requireAuthenticatedClient("/espace");
   const [{ data: session }, { data, error }, { data: searches, error: searchesError }, { data: conversations, error: conversationsError }] = await Promise.all([
     supabase.auth.getClaims(),
-    supabase.from("resources").select("id,name,status,indexed,created_at").order("created_at", { ascending: false }).limit(5),
+    supabase.from("resources").select("id,name,status,indexed,index_failed,created_at").order("created_at", { ascending: false }).limit(5),
     supabase.from("searches").select("id,query,created_at,search_results(position)").order("created_at", { ascending: false }).limit(3),
     supabase.from("conversations").select("id,title,updated_at").order("updated_at", { ascending: false }).limit(3),
   ]);

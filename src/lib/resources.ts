@@ -7,6 +7,8 @@ export type ResourceSummary = {
   status: ResourceStatus;
   /** Vrai quand la recherche par le sens est prête pour ce document. */
   indexed: boolean;
+  /** Vrai quand la dernière indexation s'est arrêtée sur une erreur. */
+  index_failed: boolean;
   created_at: string;
 };
 
@@ -27,11 +29,12 @@ export function getResourceType(name: string) {
   return "Texte brut";
 }
 
-/** Libellé et couleur de l'état. « À indexer » : trouvable par mots, pas encore par le sens. */
-export function getResourceStatus({ status, indexed }: Pick<ResourceSummary, "status" | "indexed">) {
+/** Libellé et couleur de l'état. « À indexer » et « Indexation échouée » : trouvable par mots, pas encore par le sens. */
+export function getResourceStatus({ status, indexed, index_failed }: Pick<ResourceSummary, "status" | "indexed" | "index_failed">) {
   if (status === "failed") return { label: "Échec", tone: "failed" };
   if (status === "processing") return { label: "En cours", tone: "processing" };
-  return indexed ? { label: "Prêt", tone: "ready" } : { label: "À indexer", tone: "processing" };
+  if (indexed) return { label: "Prêt", tone: "ready" };
+  return index_failed ? { label: "Indexation échouée", tone: "failed" } : { label: "À indexer", tone: "processing" };
 }
 
 /** Type déduit de l'extension : celui du navigateur varie selon le système, surtout pour Markdown. */

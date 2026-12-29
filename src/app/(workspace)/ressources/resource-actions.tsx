@@ -82,13 +82,24 @@ export function ResourceActions({ id, name, returnToList = false, children }: { 
   </div>;
 }
 
-export function IndexButton({ id }: { id: string }) {
+/** « failed » : la dernière indexation enregistrée a échoué. */
+export function IndexButton({ id, failed }: { id: string; failed: boolean }) {
   const router = useRouter();
   const [remaining, setRemaining] = useState<number | null>(null);
   const { error, pending, run } = useResourceAction();
 
+  function index() {
+    setRemaining(null);
+    void run(async () => {
+      const result = await indexDocument(id, setRemaining);
+      // Un échec change aussi l'état affiché. Sans réponse du serveur, la page reste telle quelle.
+      router.refresh();
+      return result;
+    }, () => {});
+  }
+
   return <div className="index-action">
-    <button className="button button-primary" type="button" disabled={pending} onClick={() => run(() => indexDocument(id, setRemaining), () => router.refresh())}>{pending ? getIndexingLabel(remaining) : error ? "Réessayer" : "Indexer ce document"}</button>
+    <button className="button button-primary" type="button" disabled={pending} onClick={index}>{pending ? getIndexingLabel(remaining) : error || failed ? "Réessayer" : "Indexer ce document"}</button>
     {error && <p className="form-message form-error" role="alert">{error}</p>}
   </div>;
 }
