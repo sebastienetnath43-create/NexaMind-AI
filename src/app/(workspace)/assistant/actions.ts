@@ -57,10 +57,10 @@ export async function askQuestion(id: string, requested: string, conversationId 
     })));
 
     // Sans passage utile, Gemini n'est pas interrogé : il ne pourrait qu'inventer.
-    const answer = passages.length ? readAnswer(await generateJson(ANSWER_INSTRUCTIONS, buildAnswerInput(question, passages, history), ANSWER_SCHEMA), passages) : null;
+    const answer = passages.length ? readAnswer(await generateJson(ANSWER_INSTRUCTIONS, buildAnswerInput(question, passages, history), ANSWER_SCHEMA), passages, question) : null;
     if (answer === "unverified") {
-      console.error("Réponse de Gemini avec une citation introuvable");
-      return failure("La réponse obtenue contenait une citation introuvable dans vos documents : elle n’est pas affichée. Réessayez, ou reformulez votre question.");
+      console.error("Réponse de Gemini avec une citation ou un nombre introuvable");
+      return failure("La réponse obtenue contenait une citation ou un nombre introuvable dans vos documents : elle n’est pas affichée. Réessayez, ou reformulez votre question.");
     }
 
     const { error: saveError } = await supabase.rpc("save_exchange", { conversation: conversationId, exchange: id, question, answer: answer?.answer ?? MISSING_ANSWER, sources: answer?.sources ?? [] });

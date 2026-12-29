@@ -149,25 +149,49 @@ function matchQuote(quote: string, content: string, pattern: RegExp): string | n
   return excerpts.length ? excerpts.join(" … ") : null;
 }
 
+// Un document peut écrire « deux jours » et la réponse « 2 jours ».
+const NUMBER_WORDS = new Map(Object.entries({
+  zero: 0, un: 1, une: 1, premier: 1, premiere: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10, onze: 11, douze: 12, treize: 13,
+  quatorze: 14, quinze: 15, seize: 16, vingt: 20, trente: 30, quarante: 40, cinquante: 50, soixante: 60, cent: 100, mille: 1000,
+}).map(([word, value]) => [word, String(value)]));
+
+/** Nombres écrits en chiffres, sous une seule forme : « 1 000 » et « 1000 », « 09 » et « 9 », « 3,50 » et « 3.5 ». */
+function getNumbers(text: string) {
+  const joined = text.normalize("NFKC").replace(/(?<![\d.,])\d{1,3}(?: \d{3})+(?!\d)/g, (number) => number.replaceAll(" ", ""));
+  return (joined.match(/\d+(?:[.,]\d+)*/g) ?? []).map((number) => {
+    const plain = number.replaceAll(",", ".").replace(/^0+(?=\d)/, "");
+    return /^\d+\.\d+$/.test(plain) ? plain.replace(/\.?0+$/, "") : plain;
+  });
+}
+
+/** Vrai si chaque nombre de la réponse est dans les textes donnés, en chiffres ou en lettres. */
+function hasOnlyKnownNumbers(answer: string, texts: string[]) {
+  const known = new Set(texts.flatMap((text) => [...getNumbers(text), ...splitWords(text).flatMap(({ word }) => NUMBER_WORDS.get(word) ?? [])]));
+  return getNumbers(answer).every((number) => known.has(number));
+}
+
 /**
  * Contrôle la réponse de Gemini. Renvoie null si l'information est absente, et « unverified »
- * si une citation manque ou n'est pas dans les passages : la réponse ne doit pas être affichée.
+ * si une citation manque ou n'est pas dans les passages, ou si un nombre de la réponse n'est ni dans
+ * les passages cités ni dans la question : la réponse ne doit pas être affichée.
  */
-export function readAnswer(raw: unknown, passages: Passage[]): Answer | null | "unverified" {
+export function readAnswer(raw: unknown, passages: Passage[], question: string): Answer | null | "unverified" {
   if (typeof raw !== "object" || raw === null) return "unverified";
   const { found, answer, sources } = raw as { found?: unknown; answer?: unknown; sources?: unknown };
   if (found === false) return null;
   if (found !== true || typeof answer !== "string" || !answer.trim() || !Array.isArray(sources)) return "unverified";
 
   const verified: AnswerSource[] = [];
+  const evidence = [question];
   for (const source of sources as ({ passage?: unknown; quote?: unknown } | null)[]) {
     const passage = typeof source?.passage === "number" ? passages[source.passage - 1] : undefined;
     const excerpt = passage && typeof source?.quote === "string" ? findExcerpt(source.quote, passage.content) : null;
     // Une affirmation reposerait sur une preuve inventée.
     if (!passage || !excerpt) return "unverified";
+    evidence.push(passage.resource_name, passage.content);
     // Deux passages voisins se recouvrent : la même phrase ne compte qu'une fois.
     if (verified.some((other) => other.resource_id === passage.resource_id && other.excerpt === excerpt)) continue;
     verified.push({ resource_id: passage.resource_id, resource_name: passage.resource_name, excerpt });
   }
-  return verified.length ? { answer: answer.trim(), sources: verified } : "unverified";
+  return verified.length && hasOnlyKnownNumbers(answer, evidence) ? { answer: answer.trim(), sources: verified } : "unverified";
 }

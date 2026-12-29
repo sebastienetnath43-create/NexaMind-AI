@@ -57,7 +57,13 @@ test("quand les passages ne répondent pas, n'enregistre pas le texte de Gemini"
 
 test("une réponse sans citation vérifiable n'est ni affichée ni enregistrée", async () => {
   mocks.generateJson.mockResolvedValue({ ...good, sources: [{ passage: 1, quote: "Le plafond est de 500 euros." }] });
-  expect(await askQuestion(ID, "Quel plafond ?")).toEqual({ ok: false, error: expect.stringContaining("citation introuvable") });
+  expect(await askQuestion(ID, "Quel plafond ?")).toEqual({ ok: false, error: expect.stringContaining("introuvable dans vos documents") });
+  expect(calls("save_exchange")).toEqual([]);
+});
+
+test("une réponse dont le montant n'est pas dans le document n'est ni affichée ni enregistrée", async () => {
+  mocks.generateJson.mockResolvedValue({ ...good, answer: "Le plafond est de 900 euros." });
+  expect((await askQuestion(ID, "Quel plafond ?")).ok).toBe(false);
   expect(calls("save_exchange")).toEqual([]);
 });
 

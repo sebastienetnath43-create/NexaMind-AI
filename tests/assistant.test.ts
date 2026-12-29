@@ -52,12 +52,12 @@ test("accepte une citation courte qui porte une information", () => {
 
 test("garde les sources vérifiées, sans doublon", () => {
   const quote = "Toute demande doit inclure un reçu.";
-  expect(readAnswer(reply([{ passage: 1, quote }, { passage: 1, quote }]), passages))
+  expect(readAnswer(reply([{ passage: 1, quote }, { passage: 1, quote }]), passages, "Quel plafond ?"))
     .toEqual({ answer: "30 euros.", sources: [{ resource_id: "d2", resource_name: "D2.md", excerpt: quote }] });
 });
 
 test("une information absente ne garde aucun texte de Gemini", () => {
-  expect(readAnswer({ found: false, answer: "Peut-être 12 jours.", sources: [] }, passages)).toBeNull();
+  expect(readAnswer({ found: false, answer: "Peut-être 12 jours.", sources: [] }, passages, "Combien de jours ?")).toBeNull();
 });
 
 test.each([
@@ -68,7 +68,35 @@ test.each([
   ["vide", reply([{ passage: 1, quote: "Toute demande doit inclure un reçu." }], " ")],
   ["mal formée", "texte"],
 ])("une réponse %s n'est pas affichable", (_, raw) => {
-  expect(readAnswer(raw, passages)).toBe("unverified");
+  expect(readAnswer(raw, passages, "Quel plafond ?")).toBe("unverified");
+});
+
+const check = (answer: string, content: string, question = "Combien ?") => {
+  const result = readAnswer({ found: true, answer, sources: [{ passage: 1, quote: content }] }, [{ resource_id: "x", resource_name: "Notes 2026.md", content }], question);
+  return result !== "unverified";
+};
+
+test.each([
+  ["un montant faux", "Le plafond est de 900 euros.", "Le plafond est de 30 euros."],
+  ["un nombre contenu dans un autre", "Il faut 500 euros.", "Il faut 1 500 euros."],
+  ["un nombre décimal différent", "Il faut 3 euros.", "Il faut 3,5 euros."],
+])("refuse une réponse avec %s, même si la citation est vraie", (_, answer, content) => {
+  expect(check(answer, content)).toBe(false);
+});
+
+test.each([
+  ["Jusqu’à 2 jours.", "Jusqu’à deux jours par semaine."],
+  ["Il faut 1000 euros.", "Il faut 1\u202f000 euros."],
+  ["Il faut 3,50 euros.", "Il faut 3.5 euros."],
+  ["À 9h30.", "La recrue arrive à 09 h 30."],
+  ["La règle de 2026 demande un reçu.", "Un reçu est demandé."],
+  ["Le vendredi après-midi.", "La revue a lieu le vendredi après-midi."],
+])("accepte « %s » quand le document dit « %s »", (answer, content) => {
+  expect(check(answer, content)).toBe(true);
+});
+
+test("accepte un nombre repris de la question", () => {
+  expect(check("Pour 4 personnes, il faut un reçu.", "Il faut un reçu.", "Et pour 4 personnes ?")).toBe(true);
 });
 
 test("un document ne peut pas imiter la structure de la demande", () => {
