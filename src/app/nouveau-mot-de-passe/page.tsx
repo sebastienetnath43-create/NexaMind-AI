@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
+import { isPasswordTooLong, PASSWORD_TOO_LONG } from "@/lib/auth-errors";
 import { hasRejectedRecoveryLink } from "@/lib/recovery-link";
 import { createClient } from "@/lib/supabase/client";
 
@@ -44,6 +45,7 @@ export default function NewPasswordPage() {
     event.preventDefault();
     setError("");
     if (password.length < 6) return setError("Le mot de passe doit contenir au moins 6 caractères.");
+    if (isPasswordTooLong(password)) return setError(PASSWORD_TOO_LONG);
     if (password !== confirmation) return setError("Les mots de passe ne correspondent pas.");
 
     setPending(true);

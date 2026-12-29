@@ -14,3 +14,10 @@ export function getSignupRefusal(code: string) {
   if (code === "signup_disabled") return "La création de compte est fermée pour le moment.";
   return null;
 }
+
+/** Supabase refuse un mot de passe de plus de 72 octets ; une lettre accentuée en compte deux. */
+export function isPasswordTooLong(password: string) {
+  return new TextEncoder().encode(password).length > 72;
+}
+
+export const PASSWORD_TOO_LONG = "Le mot de passe est trop long. Limitez-le à 72 caractères ; une lettre accentuée compte pour deux.";

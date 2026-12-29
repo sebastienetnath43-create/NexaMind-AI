@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
-import { getSignupRefusal } from "@/lib/auth-errors";
+import { getSignupRefusal, isPasswordTooLong, PASSWORD_TOO_LONG } from "@/lib/auth-errors";
 import { getSafeInternalPath } from "@/lib/safe-path";
 import { createClient } from "@/lib/supabase/client";
 
@@ -43,6 +43,10 @@ export function AuthForm({ mode, children }: { mode: AuthMode; children?: React.
     }
     if (password.length < 6) {
       setError("Le mot de passe doit contenir au moins 6 caractères.");
+      return;
+    }
+    if (isSignup && isPasswordTooLong(password)) {
+      setError(PASSWORD_TOO_LONG);
       return;
     }
 
