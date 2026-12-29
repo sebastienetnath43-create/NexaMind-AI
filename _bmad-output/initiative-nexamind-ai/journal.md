@@ -2,6 +2,12 @@
 
 Une entrée par lot validé, la plus récente en premier. Le détail est dans les fichiers `sprint-0X-suivi.md` ; les lots antérieurs au 29 décembre 2026 au soir sont dans ces suivis et dans l’historique Git.
 
+## 2026-12-29 — Clôture des sprints 1 à 6
+
+- **Fait :** 24 stories sur 30 marquées terminées, après confirmation de leurs critères d’acceptation par le demandeur.
+- **Reporté au sprint 7 :** le critère d’E02-S5 sur les citations d’un document retiré, qui dépend de l’assistant.
+- **Suite :** sprint 7, l’assistant répond avec ses sources (E04-S5, E04-S6, E04-S7), à la séquence 9.
+
 ## 2026-12-29 — Relecture du code et corrections
 
 - **Fait :** relecture de toutes les stories développées, complétée par des relecteurs indépendants ; 13 corrections (dont celle d’un test) et 4 ajouts de tests, sans nouvelle fonctionnalité. La plus importante : un lien de récupération non validé pouvait ouvrir le changement de mot de passe d’un compte déjà connecté (E01-S5).

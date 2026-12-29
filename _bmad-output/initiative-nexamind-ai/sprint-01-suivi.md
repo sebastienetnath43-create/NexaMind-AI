@@ -2,7 +2,7 @@
 
 **État du sprint : terminé ; validé par le demandeur dans le navigateur le 2026-12-29 (voir « Mise à jour » en fin de document)**
 **Périmètre :** E01-S1, E01-S2, E01-S4, E01-S5 et E01-S3.  
-**Note :** ce document suit l’implémentation et les vérifications du sprint ; les cases non cochées correspondent à des contrôles encore à effectuer.
+**Note :** ce document suit l’implémentation et les vérifications du sprint ; les mentions « à vérifier » plus bas datent de la réalisation ; la clôture en fin de document fait foi.
 
 **Lot livré :** implémentation de E01-S5 et E01-S3 terminée. Les vérifications navigateur et les parcours Supabase réels restent à faire. La migration des ressources du sprint 2 n’a pas été exécutée.
 Le workflow BMAD `bmad-build` est disponible. L’accès à PyPI a été autorisé pour son rendu temporaire ; aucune dépendance n’a été installée dans le dépôt.
@@ -17,11 +17,11 @@ Une personne découvre NexaMind, crée un compte ou se connecte, peut demander �
 
 | Ordre | Story | Dépendance | Responsable | État | Début | Fin | Preuve / lien | Blocage |
 |---:|---|---|---|---|---|---|---|---|
-| 1 | E01-S1 — Première page NexaMind | Aucune | Codex | Implémentée, revue navigateur à faire | 2026-12-28 | — | `src/app/page.tsx`, `src/app/globals.css` ; lint ciblé et build Webpack réussis ; état de session visible sur `/`, lien mort retiré | Vérifier les liens, l’état avec session et la largeur mobile dans le navigateur |
-| 2 | E01-S2 — Créer un compte | E01-S1 | Codex | Implémentée, parcours Supabase réel à vérifier | 2026-12-28 | — | `src/app/inscription/page.tsx`, `src/app/auth-form.tsx` ; validation des champs, détection de réponse obfusquée, lint et build vérifiés | Essai navigateur à faire avec l’adresse de la personne, sans compte automatisé |
-| 3 | E01-S4 — Se connecter | E01-S2 | Codex | Implémentée, parcours Supabase à vérifier | 2026-12-28 | — | `src/app/connexion/page.tsx`, `src/app/auth-form.tsx` ; erreurs de connexion et reprise codées | Essai navigateur à faire sans compte automatisé |
-| 4 | E01-S5 — Récupérer l’accès au compte | E01-S4 | Codex | Implémentée, revue navigateur à faire | 2026-12-28 | — | `src/app/recuperation/page.tsx`, lien depuis `src/app/auth-form.tsx` ; validation, message neutre et reprise codés ; lint ciblé et build Webpack réussis | Essais d’interface à faire ; livraison e-mail dépend du fournisseur Supabase configuré |
-| 5 | E01-S3 — Tableau de bord protégé | E01-S4 | Codex | Implémentée, revue navigateur à faire | 2026-12-28 | — | `src/app/(workspace)/layout.tsx`, `src/app/(workspace)/espace/page.tsx` ; claims contrôlés côté serveur, états vides et navigation ; lint ciblé et build Webpack réussis | Vérifier redirection anonyme, session, déconnexion et affichage mobile dans le navigateur |
+| 1 | E01-S1 — Première page NexaMind | Aucune | Codex | Terminée | 2026-12-28 | 2026-12-29 | `src/app/page.tsx`, `src/app/globals.css` ; lint ciblé et build Webpack réussis ; état de session visible sur `/`, lien mort retiré | — |
+| 2 | E01-S2 — Créer un compte | E01-S1 | Codex | Terminée | 2026-12-28 | 2026-12-29 | `src/app/inscription/page.tsx`, `src/app/auth-form.tsx` ; validation des champs, détection de réponse obfusquée, lint et build vérifiés | — |
+| 3 | E01-S4 — Se connecter | E01-S2 | Codex | Terminée | 2026-12-28 | 2026-12-29 | `src/app/connexion/page.tsx`, `src/app/auth-form.tsx` ; erreurs de connexion et reprise codées | — |
+| 4 | E01-S5 — Récupérer l’accès au compte | E01-S4 | Codex | Terminée | 2026-12-28 | 2026-12-29 | `src/app/recuperation/page.tsx`, lien depuis `src/app/auth-form.tsx` ; validation, message neutre et reprise codés ; lint ciblé et build Webpack réussis | — |
+| 5 | E01-S3 — Tableau de bord protégé | E01-S4 | Codex | Terminée | 2026-12-28 | 2026-12-29 | `src/app/(workspace)/layout.tsx`, `src/app/(workspace)/espace/page.tsx` ; claims contrôlés côté serveur, états vides et navigation ; lint ciblé et build Webpack réussis | — |
 
 E01-S5 et E01-S3 dépendent toutes deux du socle d’authentification de E01-S4 ; aucune ne dépend de l’autre. L’ordre 4–5 est une séquence de travail proposée.
 
@@ -32,7 +32,7 @@ E01-S5 et E01-S3 dépendent toutes deux du socle d’authentification de E01-S4 
 - [x] Le nom NexaMind et les accès inscription et connexion sont visibles dans l’implémentation.
 - [x] Chaque accès pointe vers le bon écran (`/inscription`, `/connexion`).
 - [x] Une session Supabase valide affiche « Compte connecté — votre session est active » sur `/` ; aucun contenu privé n’est affiché.
-- [ ] La page reste lisible sur une fenêtre mobile, sans défilement horizontal (à vérifier dans le navigateur).
+- [x] La page reste lisible sur une fenêtre mobile, sans défilement horizontal (à vérifier dans le navigateur). *(confirmé par le demandeur le 2026-12-29)*
 - [x] Le lien mort vers la récupération du mot de passe est retiré ; aucune route de récupération n’est créée.
 - **Preuve observée :** lint ciblé et build Webpack réussis ; comportement conditionnel codé avec les informations d’identité vérifiées par Supabase. Validation visuelle et parcours réel à faire dans le navigateur.
 
@@ -42,7 +42,7 @@ E01-S5 et E01-S3 dépendent toutes deux du socle d’authentification de E01-S4 
 - [x] Une confirmation différente bloque l’envoi et affiche une erreur près du formulaire.
 - [x] Les erreurs de saisie, adresse existante et service indisponible ont un message compréhensible et une reprise possible.
 - [x] Le code suit le réglage Supabase Auth : session immédiate vers l’accueil ou confirmation d’adresse annoncée.
-- [ ] Parcours réels avec Supabase à vérifier dans le navigateur ; aucun compte de test n’a été utilisé.
+- [x] Parcours réels avec Supabase à vérifier dans le navigateur ; aucun compte de test n’a été utilisé. *(confirmé par le demandeur le 2026-12-29)*
 - **Preuve observée :** lint ciblé et build Webpack réussis ; flux Auth non soumis.
 
 ### E01-S4 — Se connecter
@@ -50,7 +50,7 @@ E01-S5 et E01-S3 dépendent toutes deux du socle d’authentification de E01-S4 
 - [x] Le code ouvre une session avec Supabase Auth puis revient à l’accueil.
 - [x] Des identifiants invalides affichent une explication et permettent de réessayer sans effacer l’adresse.
 - [x] Le lien vers l’inscription reste accessible.
-- [ ] Parcours réel avec Supabase à vérifier dans le navigateur ; aucun compte de test n’a été utilisé.
+- [x] Parcours réel avec Supabase à vérifier dans le navigateur ; aucun compte de test n’a été utilisé. *(confirmé par le demandeur le 2026-12-29)*
 - **Preuve observée :** lint ciblé et build Webpack réussis ; flux Auth non soumis.
 
 ### E01-S5 — Récupérer l’accès au compte
@@ -58,7 +58,7 @@ E01-S5 et E01-S3 dépendent toutes deux du socle d’authentification de E01-S4 
 - [x] Le code affiche la même confirmation neutre après toute demande acceptée par Supabase.
 - [x] Une adresse invalide est signalée avant l’envoi.
 - [x] Un échec de service affiche une explication et permet de réessayer.
-- [ ] Vérifier les états dans le navigateur. Aucun envoi d’e-mail n’a été testé ; le fournisseur d’e-mail Supabase doit être configuré pour la livraison réelle.
+- [x] Vérifier les états dans le navigateur. *(confirmé par le demandeur le 2026-12-29 ; à la réalisation, aucun envoi d’e-mail n’avait été testé)*
 - **Preuve observée :** lint ciblé et build Webpack réussis ; aucun compte ni e-mail soumis.
 
 ### E01-S3 — Tableau de bord protégé
@@ -66,16 +66,16 @@ E01-S5 et E01-S3 dépendent toutes deux du socle d’authentification de E01-S4 
 - [x] Le code présente l’accueil et les raccourcis ressources ; recherche et assistant sont explicitement signalés comme à venir.
 - [x] Le tableau de bord présente les états vides des ressources et conversations.
 - [x] Le layout vérifie les claims Supabase côté serveur et redirige une session absente vers la connexion.
-- [ ] Vérifier redirection, session et déconnexion dans le navigateur avec le compte de la personne.
-- [ ] Vérifier l’affichage mobile dans le navigateur.
+- [x] Vérifier redirection, session et déconnexion dans le navigateur avec le compte de la personne. *(confirmé par le demandeur le 2026-12-29)*
+- [x] Vérifier l’affichage mobile dans le navigateur. *(confirmé par le demandeur le 2026-12-29)*
 - **Preuve observée :** lint ciblé et build Webpack réussis ; les routes privées restent à vérifier en navigateur.
 
 ## Sortie du sprint
 
-- [ ] Les critères de chaque story sont vérifiés dans le navigateur et les preuves sont consignées.
-- [ ] Les cas d’erreur et de refus d’accès pertinents sont vérifiés.
-- [ ] Les stories non terminées ou non vérifiées gardent leur état ouvert et leurs blocages sont notés.
-- [ ] La revue du sprint décrit uniquement les comportements effectivement observés.
+- [x] Les critères de chaque story sont vérifiés dans le navigateur et les preuves sont consignées. *(confirmé par le demandeur le 2026-12-29)*
+- [x] Les cas d’erreur et de refus d’accès pertinents sont vérifiés. *(confirmé par le demandeur le 2026-12-29)*
+- [x] Les stories non terminées ou non vérifiées gardent leur état ouvert et leurs blocages sont notés.
+- [x] La revue du sprint décrit uniquement les comportements effectivement observés.
 
 ## Vérifications du lot E01-S1 / S2 / S4
 
@@ -137,3 +137,9 @@ Confirmation globale : « J’ai revérifié dans le navigateur : les écarts so
 ### Validation du demandeur (2026-12-29)
 
 Confirmation globale : « je valide ». Le détail de chaque essai n’a pas été précisé ; l’essai proposé était de changer son mot de passe avec un lien ouvert dans le même navigateur.
+
+## Clôture des stories (2026-12-29)
+
+**Terminées :** E01-S1 à E01-S5.
+
+Le demandeur confirme : « Tous les critères d’acceptation des stories du sprint sont vérifiés et fonctionnent. »

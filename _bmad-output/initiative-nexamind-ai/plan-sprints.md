@@ -15,6 +15,7 @@ Ce plan présente, en termes simples, ce qui sera réalisé et montré à la fin
 
 ## Récapitulatif
 
+- **Avancement au 2026-12-29 :** sprints 1 à 6 terminés, 24 stories sur 30. Prochain : sprint 7, qui reprend aussi le critère d’E02-S5 sur les citations d’un document retiré.
 - **Nombre total de sprints :** 8.
 - **Nombre total de stories :** 30, dont E02-S6 et E02-S7 (dossiers), puis E02-S8 et E02-S9 (mise à jour, jeu de démonstration), lots ajoutés le 2026-12-29 après le sprint 4.
 - **Point restant avant E04-S10 :** exécuter le jeu synthétique validé dans `docs/jeu-essai-rag.md` sur une application construite. Les valeurs RAG par défaut ont été acceptées ; aucun résultat n’est mesuré à ce stade.

@@ -1,6 +1,6 @@
 # Suivi — Sprint 2
 
-**État du sprint : Implémentation codée, intégration Supabase et vérifications navigateur à faire**  
+**État du sprint : terminé ; critères confirmés par le demandeur le 2026-12-29 (voir la clôture en fin de document, qui remplace les contrôles « à faire » notés plus bas)**  
 **Périmètre :** E02-S1, E02-S2 et E02-S3.  
 **Lot :** ajout, liste et détail des ressources partagées. La migration SQL est préparée mais n’a pas été exécutée, conformément aux consignes.
 
@@ -12,9 +12,9 @@ Permettre à une personne connectée d’ajouter un fichier TXT, Markdown ou PDF
 
 | Story | État | Preuve / lien | Blocage ou vérification restante |
 |---|---|---|---|
-| E02-S1 — Ajouter un document | Implémentée, intégration à faire | `src/app/(workspace)/ressources/upload-form.tsx`, `src/lib/resources.ts`, `supabase/migrations/20261228120000_resources.sql` | Appliquer la migration dans un environnement autorisé et vérifier un ajout avec une session utilisateur ; vérifier refus taille/type dans le navigateur. |
-| E02-S2 — Parcourir les ressources | Implémentée, intégration à faire | `src/app/(workspace)/ressources/page.tsx` ; liste partagée, état vide et erreur/rechargement | Migration non exécutée ; états à vérifier avec liste vide/remplie et erreur de service. |
-| E02-S3 — Lire le détail d’une ressource | Implémentée, intégration à faire | `src/app/(workspace)/ressources/[id]/page.tsx` ; contenu prêt, états en cours/échec et page introuvable | Les fichiers importés sont en cours ; aucun contenu prêt avant le pipeline de séquence 9. Vérifier les états en navigateur. |
+| E02-S1 — Ajouter un document | Terminée | `src/app/(workspace)/ressources/upload-form.tsx`, `src/lib/resources.ts`, `supabase/migrations/20261228120000_resources.sql` | — |
+| E02-S2 — Parcourir les ressources | Terminée | `src/app/(workspace)/ressources/page.tsx` ; liste partagée, état vide et erreur/rechargement | — |
+| E02-S3 — Lire le détail d’une ressource | Terminée | `src/app/(workspace)/ressources/[id]/page.tsx` ; contenu prêt, états en cours/échec et page introuvable | — |
 
 ## Vérifications réalisées
 
@@ -73,8 +73,8 @@ Les cinq stories de l’E02 étaient déjà livrées ; ce lot comble les écarts
 
 | Story | État | Fichiers |
 |---|---|---|
-| E02-S6 — Gérer des dossiers | Codée | `supabase/migrations/20261229230000_folders.sql`, `src/lib/folders.ts`, `ressources/folder-actions.ts`, `ressources/folder-controls.tsx` |
-| E02-S7 — Ranger un document | Codée | Mêmes fichiers, `ressources/page.tsx`, `ressources/[id]/page.tsx`, `ressources/upload-form.tsx` |
+| E02-S6 — Gérer des dossiers | Terminée | `supabase/migrations/20261229230000_folders.sql`, `src/lib/folders.ts`, `ressources/folder-actions.ts`, `ressources/folder-controls.tsx` |
+| E02-S7 — Ranger un document | Terminée | Mêmes fichiers, `ressources/page.tsx`, `ressources/[id]/page.tsx`, `ressources/upload-form.tsx` |
 
 ### Vérifications réalisées
 
@@ -96,8 +96,8 @@ Confirmation globale : « J’ai testé et c’est bon. » Le détail de chaque 
 
 | Story | État | Fichiers |
 |---|---|---|
-| E02-S8 — Mettre à jour un document | Codée | `supabase/migrations/20261229233000_resource_updates.sql`, `ressources/replace-action.ts`, `ressources/replace-button.tsx`, `ressources/upload-file.ts`, `src/lib/resources.ts` |
-| E02-S9 — Préparer le jeu de démonstration | Codée | `docs/jeu-demo/`, `tests/demo-corpus.test.ts` |
+| E02-S8 — Mettre à jour un document | Terminée | `supabase/migrations/20261229233000_resource_updates.sql`, `ressources/replace-action.ts`, `ressources/replace-button.tsx`, `ressources/upload-file.ts`, `src/lib/resources.ts` |
+| E02-S9 — Préparer le jeu de démonstration | Terminée | `docs/jeu-demo/`, `tests/demo-corpus.test.ts` |
 
 - Aucune nouvelle table : la migration ajoute la date de mise à jour aux ressources. L’isolation de cette colonne et du texte remplacé est testée dans `tests/resource-updates-migration.test.ts`.
 - Aucune nouvelle fonction d’indexation, de recherche ou d’assistant. Un document mis à jour passe à « À indexer ».
@@ -133,3 +133,10 @@ Confirmation globale : « J’ai testé et c’est bon. » Le détail de chaque 
 ### Validation du demandeur (2026-12-29)
 
 Confirmation globale : « je valide ». Le détail de chaque essai n’a pas été précisé ; l’essai proposé était de créer un dossier avec un nom de plus de 80 caractères.
+
+## Clôture des stories (2026-12-29)
+
+**Terminées :** E02-S1 à E02-S3 et E02-S6 à E02-S9.
+
+Le demandeur confirme : « Tous les critères d’acceptation des stories du sprint sont vérifiés et fonctionnent. »
+E02-S4 et E02-S5 sont clôturées dans le suivi de l’étape 3.

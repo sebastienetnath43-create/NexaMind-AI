@@ -4,10 +4,10 @@
 
 | Story | État | Fichiers |
 |---|---|---|
-| E03-S1 — Rechercher par mots-clés | Codée | `src/app/(workspace)/recherche/`, `src/lib/search.ts` |
-| E03-S2 — Comprendre les résultats | Codée : extrait, aucun résultat, erreur avec requête conservée | `recherche/search-form.tsx`, `recherche/[id]/page.tsx` |
-| E05-S1 — Enregistrer une recherche | Codée | `supabase/migrations/20261229150000_search_history.sql` |
-| E05-S2 — Reprendre une recherche | Codée | `src/app/(workspace)/historique/page.tsx` |
+| E03-S1 — Rechercher par mots-clés | Terminée | `src/app/(workspace)/recherche/`, `src/lib/search.ts` |
+| E03-S2 — Comprendre les résultats | Terminée : extrait, aucun résultat, erreur avec requête conservée | `recherche/search-form.tsx`, `recherche/[id]/page.tsx` |
+| E05-S1 — Enregistrer une recherche | Terminée | `supabase/migrations/20261229150000_search_history.sql` |
+| E05-S2 — Reprendre une recherche | Terminée | `src/app/(workspace)/historique/page.tsx` |
 | E02-S5 — Retirer (suite) | Passages supprimés ; ancien résultat signalé indisponible | Même migration |
 
 ## Choix
@@ -44,3 +44,9 @@
 - [x] `20261230090000_search_compound_words.sql` exécutée avec succès sur le vrai Supabase.
 - [x] Lot validé (confirmation globale).
 - [x] Recherche de `D2-remboursements.md` essayée dans l’application : conforme.
+
+## Clôture des stories (2026-12-29)
+
+**Terminées :** E03-S1, E03-S2, E05-S1 et E05-S2.
+
+Le demandeur confirme : « Tous les critères d’acceptation des stories du sprint sont vérifiés et fonctionnent. »

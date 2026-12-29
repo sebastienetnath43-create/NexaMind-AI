@@ -4,11 +4,11 @@
 
 | Story | État | Fichiers |
 |---|---|---|
-| E04-S2 — Découper en passages | Codée ; nombre affiché dans le détail du document | Migration de l’étape 4, `ressources/[id]/page.tsx` |
-| E04-S11 — Indexer les passages | Codée ; reprise sans doublon | `src/lib/gemini.ts`, `ressources/actions.ts`, `index-document.ts` |
-| E04-S3 — Rechercher par sens | Codée | `supabase/migrations/20261229180000_semantic_search.sql` |
-| E04-S12 — Combiner mots et sens | Codée ; fusion par rang, sans doublon | Même migration |
-| E04-S4 — Écarter les passages éloignés | Codée ; seuil 0,63 | `src/lib/search.ts` |
+| E04-S2 — Découper en passages | Terminée ; nombre affiché dans le détail du document | Migration de l’étape 4, `ressources/[id]/page.tsx` |
+| E04-S11 — Indexer les passages | Terminée ; reprise sans doublon | `src/lib/gemini.ts`, `ressources/actions.ts`, `index-document.ts` |
+| E04-S3 — Rechercher par sens | Terminée | `supabase/migrations/20261229180000_semantic_search.sql` |
+| E04-S12 — Combiner mots et sens | Terminée ; fusion par rang, sans doublon | Même migration |
+| E04-S4 — Écarter les passages éloignés | Terminée ; seuil 0,63 | `src/lib/search.ts` |
 
 ## Choix
 
@@ -55,3 +55,9 @@ Demandés par le demandeur avant l’assistant IA, pour appliquer AD-6 (limites 
 - [x] `20261229210000_daily_limits.sql` exécutée avec succès sur le vrai Supabase.
 - [x] Lot revérifié dans le navigateur (confirmation globale).
 - L’essai avec le plafond à 0 n’a pas été confirmé séparément ; ce cas est couvert par les tests automatiques.
+
+## Clôture des stories (2026-12-29)
+
+**Terminées :** E04-S2, E04-S11, E04-S3, E04-S12 et E04-S4.
+
+Le demandeur confirme : « Tous les critères d’acceptation des stories du sprint sont vérifiés et fonctionnent. »
