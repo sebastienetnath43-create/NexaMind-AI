@@ -52,3 +52,34 @@ test("une seconde préparation simultanée ne réécrit pas un document déjà p
   expect(await prepareResource(ID)).toEqual({ ok: true });
   expect(state.updates).toEqual([{ values: { status: "ready", content: "Bonjour" }, filters: GUARDS }]);
 });
+
+test("un fichier lisible devient prêt avec son texte", async () => {
+  expect(await prepareResource(ID)).toEqual({ ok: true });
+  expect(state.updates).toEqual([{ values: { status: "ready", content: "Bonjour" }, filters: GUARDS }]);
+});
+
+test("un fichier sans texte passe en échec avec une explication", async () => {
+  state.file = new Blob(["  \n "]);
+  expect(await prepareResource(ID)).toEqual({ ok: false, error: expect.stringContaining("Aucun texte lisible") });
+  expect(state.updates).toEqual([{ values: { status: "failed" }, filters: GUARDS }]);
+});
+
+test("un fichier introuvable passe en échec et propose de réessayer", async () => {
+  state.file = null;
+  expect(await prepareResource(ID)).toEqual({ ok: false, error: expect.stringContaining("Réessayez") });
+  expect(state.updates).toEqual([{ values: { status: "failed" }, filters: GUARDS }]);
+});
+
+test("un document modifié ou retiré entre-temps est signalé", async () => {
+  state.saved = null;
+  expect(await prepareResource(ID)).toEqual({ ok: false, error: expect.stringContaining("entre-temps") });
+});
+
+test("un document déjà prêt, absent ou d'un autre compte n'est pas modifié", async () => {
+  state.reads = [{ name: "note.txt", storage_path: PATH, status: "ready" }];
+  expect(await prepareResource(ID)).toEqual({ ok: true });
+  state.reads = [];
+  expect((await prepareResource(ID)).ok).toBe(false);
+  expect((await prepareResource("abc")).ok).toBe(false);
+  expect(state.updates).toEqual([]);
+});
