@@ -2,6 +2,14 @@
 
 Une entrée par lot validé, la plus récente en premier. Le détail est dans les fichiers `sprint-0X-suivi.md` ; les lots antérieurs au 29 décembre 2026 au soir sont dans ces suivis et dans l’historique Git.
 
+## 2026-12-29 — Relecture du code de l’assistant IA et corrections
+
+- **Fait :** relecture des stories E04 par quatre relecteurs indépendants ; 7 corrections et un ajout de tests, sans nouvelle fonctionnalité. La plus importante : une réponse dont un nombre n’est pas dans ses sources n’est plus affichée (E04-S5, E04-S8).
+- **Base de données :** `20261231150000_index_expected_file.sql` et `20261231180000_named_documents.sql` exécutées par le demandeur.
+- **Vérifié :** 415 tests, lint, types et build réussis ; aucune clé dans les fichiers envoyés au navigateur. Indexation, refus hors sujet et 15 questions du jeu d’essai repris par le demandeur : 10/10 bonnes réponses et 5/5 refus, sans message d’erreur.
+- **Laissé de côté :** pas de plafond Gemini commun à tous les comptes, à revoir avant une ouverture au public ; effet d’un PDF très lourd non mesuré.
+- **Suite :** mise en ligne (séquence 12).
+
 ## 2026-12-29 — Mesure de qualité de l’assistant
 
 - **Fait :** les 15 questions du jeu d’essai posées et jugées (E04-S10). 30 stories sur 30.

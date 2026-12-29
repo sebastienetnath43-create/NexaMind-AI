@@ -93,6 +93,26 @@ Une relecture du commit 4cf8ec9, faite après sa validation, a trouvé 10 défau
 - Contrôle rapide `tests-ia.md` : 10/10. Le second compte, avec D1 seulement, n’obtient rien des documents du premier.
 - Gemini a été surchargé pendant les essais ; les questions ont été relancées, numéros non relevés.
 
+## Corrections après relecture du code IA — 2026-12-29
+
+**État : terminé et essayé par le demandeur le 2026-12-29.** Aucune clé exposée et aucun accès aux passages d’un autre compte trouvés.
+
+| Story | Correction | Commit |
+|---|---|---|
+| E04-S5, E04-S8 | Chaque nombre écrit en chiffres dans une réponse doit être dans les passages cités, le nom du document ou la question | `ac97087` |
+| E04-S11 | Les vecteurs d’un fichier remplacé entre-temps sont refusés | `deac7d9` |
+| E04-S5 | Une citation faite seulement de petits mots est refusée | `d072224` |
+| E04-S4, E04-S8 | Un nom de document d’un seul mot ne contourne plus le seuil | `c1eb2c5` |
+| E04-S5 | Un mot composé coupé en fin de ligne est retrouvé | `c6acf89` |
+| E04-S6 | Les anciennes questions envoyées à Gemini sont limitées à 500 caractères | `c644370` |
+| E04-S7 | Sept points au plus dans un résumé, imposés par le code | `bfba6e0` |
+| E04-S4, S5, S7, S11 | Tests de la clé du serveur, des plafonds, du seuil et de la longueur | `fd7e786` |
+
+- [x] Migrations `20261231150000_index_expected_file.sql` et `20261231180000_named_documents.sql` exécutées.
+- [x] `Notes.txt` ajouté : « Prêt » ; « Quel est le prix des notes de musique ? » : information absente (captures). Document retiré ensuite.
+- [x] 15 questions reposées : 10/10 bonnes réponses, 5/5 refus, aucun message d’erreur (réponse du demandeur). Le plafond de 50 questions par jour a été atteint pendant l’essai.
+- Limites : une erreur sans nombre, ou un mauvais nombre présent ailleurs dans le passage cité, peut encore passer ; un calcul juste peut être refusé.
+
 ## Observations traitées
 
 - Fait avant la mesure (capture du 2026-12-29, D1 à D5 seulement) : retirer du compte de test `salles-consigne-cachee.md`, `guide-accueil.md` et `Sécheresse_hivernale.pdf`. `remboursements.txt` n’est plus dans la liste (capture du 2026-12-29).

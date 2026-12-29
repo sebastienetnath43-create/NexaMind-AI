@@ -77,3 +77,11 @@ Mesure du 29 décembre 2026, de 15 h 10 à 15 h 18, faite par le demandeur dans 
 - Verdict : **cible atteinte** pour les deux mesures
 
 Limite : le seuil de similarité a été réglé avec ce même jeu. Ce résultat ne prouve pas la même qualité sur d’autres documents.
+
+### Seconde mesure, après les corrections de la relecture
+
+Mesure du 29 décembre 2026, après 16 h 13, faite par le demandeur avec le même jeu, le vrai Gemini et le vrai Supabase.
+
+- Bonnes réponses : **10 / 10** ; refus corrects : **5 / 5** ; aucun message d’erreur signalé
+- Jugements : donnés par le demandeur, sans relevé question par question ni vérification séparée des sources
+- Verdict : **cible atteinte**, le contrôle plus strict des réponses n’a bloqué aucune bonne réponse
