@@ -4,7 +4,7 @@ Une entrée par lot validé, la plus récente en premier. Le détail est dans le
 
 ## 2026-12-29 — Clôture des sprints 1 à 6
 
-- **Fait :** 24 stories sur 30 marquées terminées, après confirmation de leurs critères d’acceptation par le demandeur.
+- **Fait :** 24 stories sur 30 marquées terminées, après confirmation de leurs critères d’acceptation par le demandeur ; clôture validée par le demandeur le 2026-12-29.
 - **Reporté au sprint 7 :** le critère d’E02-S5 sur les citations d’un document retiré, qui dépend de l’assistant.
 - **Suite :** sprint 7, l’assistant répond avec ses sources (E04-S5, E04-S6, E04-S7), à la séquence 9.
 
