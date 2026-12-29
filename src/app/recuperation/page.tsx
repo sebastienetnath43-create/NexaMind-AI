@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { FormEvent, useState } from "react";
+import { revealsAccount } from "@/lib/auth-errors";
 import { createClient } from "@/lib/supabase/client";
 
 export default function RecoveryPage() {
@@ -26,8 +27,8 @@ export default function RecoveryPage() {
       const { error: requestError } = await supabase.auth.resetPasswordForEmail(address, {
         redirectTo: `${window.location.origin}/nouveau-mot-de-passe`,
       });
-      if (requestError) throw requestError;
-      setNotice("Si un compte est associé à cette adresse, un e-mail de récupération va être envoyé.");
+      if (requestError && !revealsAccount(requestError.code)) throw requestError;
+      setNotice("Si un compte est associé à cette adresse, un e-mail de récupération va être envoyé. Si vous ne recevez rien, attendez une minute puis réessayez.");
     } catch {
       setError("La demande n’a pas abouti. Vérifiez votre connexion puis réessayez.");
     } finally {
