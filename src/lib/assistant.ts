@@ -114,12 +114,15 @@ function splitWords(text: string) {
 }
 
 const MIN_QUOTE_WORDS = 2;
+/** « de la » se trouve partout et ne prouve rien : il faut au moins un nombre ou un mot de quatre lettres. */
+const MEANINGFUL_WORD = /\p{N}|\p{L}{4}/u;
 
 /**
  * Retrouve une citation de Gemini dans le passage et renvoie le texte du document lui-même,
  * ou null si elle n'y est pas. Seuls la ponctuation, les accents et les majuscules peuvent différer.
  */
 export function findExcerpt(quote: string, content: string): string | null {
+  if (!splitWords(quote).some(({ word }) => MEANINGFUL_WORD.test(word))) return null;
   const source = splitWords(content);
   const excerpts: string[] = [];
   let from = 0;

@@ -24,7 +24,7 @@ test("accepte une citation abrégée et un texte aux accents décomposés", () =
   expect(findExcerpt("la réservation", "Avant 🙂 : la réser-\nvation.")).toBe("la réser- vation.");
 });
 
-test.each(["Le plafond est de 500 euros", "un", "", "…"])("refuse la citation « %s »", (quote) => {
+test.each(["Le plafond est de 500 euros", "un", "", "…", "est de", "de … un"])("refuse la citation « %s »", (quote) => {
   expect(findExcerpt(quote, passages[0].content)).toBeNull();
 });
 
@@ -36,6 +36,11 @@ test.each([
   ["un morceau d'un seul mot", "Le plafond est de … 500", "Le plafond est de 30 euros. Le code est 500."],
 ])("ne confond pas la citation avec %s", (_, quote, content) => {
   expect(findExcerpt(quote, content)).toBeNull();
+});
+
+test("accepte une citation courte qui porte une information", () => {
+  expect(findExcerpt("30 euros", passages[0].content)).toBe("30 euros.");
+  expect(findExcerpt("un reçu", passages[0].content)).toBe("un reçu.");
 });
 
 test("garde les sources vérifiées, sans doublon", () => {
