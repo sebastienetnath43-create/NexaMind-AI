@@ -35,3 +35,12 @@ test("laisse passer une session valide", async () => {
   getClaims.mockResolvedValue({ data: { claims: { sub: "alice" } }, error: null });
   expect((await visit("/espace")).headers.get("location")).toBeNull();
 });
+
+test("laisse une action serveur vérifier elle-même la session expirée", async () => {
+  getClaims.mockResolvedValue({ data: null, error: null });
+  const request = (method: string, headers: Record<string, string>) =>
+    updateSession(new NextRequest("http://localhost:3000/ressources", { method, headers }));
+  expect((await request("POST", { "next-action": "abc" })).headers.get("location")).toBeNull();
+  expect((await request("POST", {})).status).toBe(307);
+  expect((await request("GET", { "next-action": "abc" })).status).toBe(307);
+});

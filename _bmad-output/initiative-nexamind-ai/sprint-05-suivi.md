@@ -39,3 +39,19 @@ Le seuil écarte les sujets sans rapport. Il ne suffit pas à repérer une infor
 - [x] Exécuter `20261229180000_semantic_search.sql`.
 - [x] Indexer `Sécheresse_hivernale.pdf`, puis le retrouver avec « manque d’eau en hiver ».
 - [x] Ajouter un document : il doit passer à « Prêt ».
+
+## Mise à jour — plafonds journaliers (2026-12-29)
+
+Demandés par le demandeur avant l’assistant IA, pour appliquer AD-6 (limites d’usage explicites).
+
+- Par compte et par jour (heure de Paris) : 100 recherches par le sens, 500 passages indexés. Ce sont des valeurs de départ, modifiables dans la table `usage_limits`.
+- Au-delà : la recherche continue par mots ; l’indexation s’arrête, garde le travail fait et reprend le lendemain.
+- Une demande est comptée avant l’appel : un échec de Gemini compte aussi.
+- Si le compteur ne répond pas, Gemini n’est pas appelé.
+- Fichiers : `supabase/migrations/20261229210000_daily_limits.sql`, `src/lib/usage.ts`, `recherche/actions.ts`, `ressources/actions.ts`.
+
+### Validation du demandeur (2026-12-29)
+
+- [x] `20261229210000_daily_limits.sql` exécutée avec succès sur le vrai Supabase.
+- [x] Lot revérifié dans le navigateur (confirmation globale).
+- L’essai avec le plafond à 0 n’a pas été confirmé séparément ; ce cas est couvert par les tests automatiques.

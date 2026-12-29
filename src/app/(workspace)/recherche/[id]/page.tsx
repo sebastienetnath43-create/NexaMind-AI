@@ -23,7 +23,7 @@ export default async function SearchResultsPage({ params }: { params: Promise<{ 
     <SearchForm key={id} initialQuery={search.query} />
     <section className="search-results" aria-labelledby="results-title">
       <h2 id="results-title">{getResultCount(results.length)} pour « {search.query} »</h2>
-      {!search.used_meaning && <p className="muted-note">Cette recherche a porté sur les mots seulement. Relancez-la pour chercher aussi par le sens.</p>}
+      {!search.used_meaning && <p className="muted-note">Cette recherche a porté sur les mots seulement : la recherche par le sens était indisponible, ou votre limite du jour était atteinte. Vous pourrez la relancer plus tard.</p>}
       {results.length === MAX_SEARCH_RESULTS && <p className="muted-note">Seuls les {MAX_SEARCH_RESULTS} documents les plus pertinents sont affichés. Ajoutez un mot pour préciser.</p>}
       {results.length === 0 ? <div className="state-card"><span className="empty-icon" aria-hidden="true">⌕</span><h3>Aucun passage pertinent trouvé</h3><p>Reformulez avec d’autres mots, ou ajoutez un document qui en parle.</p><Link className="button button-secondary" href="/ressources">Ajouter un document</Link></div>
         : results.map((result) => <article className="search-result" key={result.position}>

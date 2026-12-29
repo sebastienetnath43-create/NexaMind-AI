@@ -37,8 +37,11 @@ export async function updateSession(request: NextRequest) {
   const { data } = await supabase.auth.getClaims();
 
   // Redirige avant l'envoi de la page ; chaque page interne revérifie la session.
+  // Une action serveur n'est pas redirigée ici : le navigateur ne saurait pas lire la réponse.
+  // Elle revérifie la session et renvoie elle-même vers la connexion.
   const { pathname, search } = request.nextUrl;
-  if (!data?.claims?.sub && isProtectedPath(pathname)) {
+  const isServerAction = request.method === "POST" && request.headers.has("next-action");
+  if (!data?.claims?.sub && isProtectedPath(pathname) && !isServerAction) {
     const loginUrl = new URL("/connexion", request.url);
     loginUrl.searchParams.set("next", `${pathname}${search}`);
     const redirectResponse = NextResponse.redirect(loginUrl);

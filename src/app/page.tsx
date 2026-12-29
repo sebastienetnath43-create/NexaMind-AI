@@ -25,6 +25,7 @@ async function SessionIndicator() {
   return (
     <div className="session-controls">
       <p className="session-indicator" role="status"><span aria-hidden="true" /> Compte connecté — votre session est active.</p>
+      <Link className="button button-primary" href="/espace">Ouvrir mon espace</Link>
       <SignOutButton />
     </div>
   );

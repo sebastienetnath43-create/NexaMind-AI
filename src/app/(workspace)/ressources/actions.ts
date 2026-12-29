@@ -5,6 +5,7 @@ import { embedTexts, GeminiError } from "@/lib/gemini";
 import { buildResourceName, isResourceId, RESOURCE_BUCKET } from "@/lib/resources";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requireAuthenticatedClient } from "@/lib/supabase/server";
+import { consumeDailyUsage } from "@/lib/usage";
 
 export type ActionResult = { ok: true } | { ok: false; error: string };
 
@@ -70,6 +71,12 @@ export async function indexResource(id: string): Promise<IndexResult> {
   const { data: passages, error: passagesError } = await supabase.from("resource_passages")
     .select("position,content").eq("resource_id", id).is("embedding", null).order("position").limit(INDEX_BATCH_SIZE);
   if (passagesError) return failure(UNAVAILABLE);
+
+  if (passages.length) {
+    const usage = await consumeDailyUsage(supabase, "passage", passages.length);
+    if (usage === "unavailable") return failure(UNAVAILABLE);
+    if (usage === "limit") return failure("Votre limite d’indexation du jour est atteinte. Le travail déjà fait est conservé : reprenez demain.");
+  }
 
   try {
     const vectors = passages.length ? await embedTexts(passages.map((passage) => passage.content), "RETRIEVAL_DOCUMENT") : [];

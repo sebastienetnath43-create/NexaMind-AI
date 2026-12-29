@@ -1,6 +1,6 @@
 # Suivi — Sprint 1
 
-**État du sprint : Implémentation terminée, vérifications navigateur à faire**
+**État du sprint : terminé ; validé par le demandeur dans le navigateur le 2026-12-29 (voir « Mise à jour » en fin de document)**
 **Périmètre :** E01-S1, E01-S2, E01-S4, E01-S5 et E01-S3.  
 **Note :** ce document suit l’implémentation et les vérifications du sprint ; les cases non cochées correspondent à des contrôles encore à effectuer.
 
@@ -91,3 +91,30 @@ E01-S5 et E01-S3 dépendent toutes deux du socle d’authentification de E01-S4 
 
 **E01-S1 — Première page NexaMind** est la première story prête à réaliser. Elle n’a pas de dépendance. Son périmètre et ses critères sont détaillés dans [le ticket E01-S1](tickets/epic-acces-tableau-de-bord/tickets/story-page-depart-nexamind.md). Elle n’est pas développée dans le cadre de cette préparation.
 
+## Mise à jour — fin du sprint 1 et du parcours sans IA (2026-12-29)
+
+Lot choisi : les critères encore non remplis des stories sans IA. Plan : [plan-finitions-parcours-standard.md](plan-finitions-parcours-standard.md).
+
+| Story | Ajout | Fichiers |
+|---|---|---|
+| E01-S1 — Première page | Avec une session ouverte, bouton « Ouvrir mon espace » | `src/app/page.tsx` |
+| E01-S3 — Tableau de bord | Salutation avec le nom, ajout de document toujours visible, 3 dernières recherches à reprendre, menu entièrement visible sur mobile | `espace/page.tsx`, `profile-name.tsx`, `src/lib/profile.ts` |
+| E01-S4 — Se connecter | Message quand la session est absente ou expirée, y compris pendant une action (renommer, rechercher) | `src/app/connexion/page.tsx`, `src/lib/supabase/proxy.ts` |
+| E02-S3, E05-S2 — États d’erreur | Pages « introuvable » et « erreur » en français, avec reprise et identifiant de suivi | `(workspace)/error.tsx`, `(workspace)/not-found.tsx`, `src/app/not-found.tsx` |
+
+- Aucune migration ni réglage Supabase. Le nom vient du compte (saisi à l’inscription).
+- Reste dépendant de l’assistant (séquence 9) : conversations récentes, ouverture de l’assistant depuis un résultat.
+
+### Vérifications réalisées
+
+- Tests (119), lint, types et build réussis.
+- Parcours dans Edge avec un faux Supabase local : redirection, message de session, salutation, reprise d’une recherche, pages introuvables, page d’erreur puis reprise, accueil vide, panne des recherches, session expirée pendant un renommage et une recherche, largeur mobile de 375 px.
+
+### Validation du demandeur (2026-12-29)
+
+Confirmation globale : « J’ai revérifié dans le navigateur : les écarts sont corrigés. » Le détail de chaque essai n’a pas été précisé ; la liste proposée était :
+
+- Accueil : nom affiché, recherches récentes, ajout de document.
+- Ouvrir `/ressources` sans session : message, connexion, puis retour sur les ressources.
+- Se déconnecter dans un autre onglet, puis renommer un document : retour à la connexion.
+- Ouvrir une adresse de ressource inexistante.

@@ -89,6 +89,7 @@ h1,h2,h3 { font-weight: 700; }
 .auth-submit:disabled { opacity: .7; cursor: wait; }
 .form-message { margin: 15px 0 0; padding: 10px 12px; border-radius: 8px; font-size: 12px; line-height: 1.5; }
 .form-error { color: #9e2531; background: #fff1f1; border: 1px solid #f3d4d7; }
+.form-info { color: #233fa8; background: #eaf0ff; border: 1px solid #d3defc; }
 .form-success { color: #176444; background: #eef9f3; border: 1px solid #d1ecdd; }
 .auth-switch { margin: 19px 0 0; color: var(--muted); text-align: center; font-size: 12px; }
 .auth-security { margin-top: 23px; padding-top: 16px; border-top: 1px solid #edf0f5; color: #8792a6; text-align: center; font-size: 11px; }
@@ -195,6 +196,10 @@ h1,h2,h3 { font-weight: 700; }
 .search-form .search-help { margin: 9px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .search-links a,.search-result a { color: var(--blue); text-decoration: none; font-size: 13px; font-weight: 650; }
 .search-links { margin: 22px 0 0; }
+.workspace-shortcut { margin-top: 14px; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.workspace-stack { min-width: 0; display: grid; align-content: start; gap: 16px; }
+.state-card h1 { margin: 12px 0 0; font-size: 20px; }
+.state-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
 .search-results { margin-top: 29px; display: grid; gap: 11px; }
 .search-results > h2 { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
 .search-results .muted-note { margin: 0; }
@@ -225,7 +230,7 @@ h1,h2,h3 { font-weight: 700; }
   .workspace-layout { grid-template-columns: 1fr; }
   .workspace-sidebar { position: static; height: auto; padding: 12px 16px; display: grid; grid-template-columns: 1fr; gap: 10px; border-right: 0; border-bottom: 1px solid var(--line); }
   .workspace-brand { margin: 0 4px; }
-  .workspace-nav { display: flex; gap: 2px; overflow-x: auto; }
+  .workspace-nav { display: flex; flex-wrap: wrap; gap: 2px; }
   .workspace-nav a,.workspace-nav .nav-disabled { min-height: 38px; padding: 0 9px; gap: 6px; white-space: nowrap; font-size: 12px; }
   .workspace-profile { padding: 9px 4px 0; display: flex; align-items: center; border-top: 1px solid #edf0f5; }
   .workspace-profile .session-sign-out { margin-left: auto; }
